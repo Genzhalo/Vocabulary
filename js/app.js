@@ -1,6 +1,7 @@
 import { TOPICS, WORDS } from './words.js';
 import { INTERVALS, LEARNED_BOX, dayNumber, schedule, shuffle, splitByDue, streak } from './srs.js';
 import { TEXTS, cleanText, ownParagraphs, tokenize } from './texts.js';
+import { LESSONS } from './grammar.js';
 import { lookup } from './glossary.js';
 import { articleHint } from './hints.js';
 import { load, parseBackup, save, serialize } from './store.js';
@@ -135,19 +136,19 @@ function sizeClass(text) {
   return longest > 10 || text.length > 16 ? 'medium' : '';
 }
 
-function sessionHeader(done, total) {
+function sessionHeader(done, total, exit = '#/') {
   return h('header', { class: 'session-header' },
-    h('a', { class: 'close', href: '#/' }, 'Завершити'),
+    h('a', { class: 'close', href: exit }, 'Завершити'),
     h('progress', { max: total, value: done, 'aria-label': 'Прогрес заняття' }),
     h('span', { class: 'counter' }, `${done} / ${total}`));
 }
 
-function finish(title, text, again) {
+function finish(title, text, again, back = { href: '#/', label: 'На головну' }) {
   show(h('section', { class: 'finish' },
     h('div', { class: 'plate' }, h('h1', { class: 'plate-word medium' }, title)),
     h('p', {}, text),
     h('button', { class: 'primary', type: 'button', onclick: again }, 'Ще одне заняття'),
-    h('a', { class: 'secondary', href: '#/' }, 'На головну')));
+    h('a', { class: 'secondary', href: back.href }, back.label)));
 }
 
 function emptySession(text) {
@@ -230,7 +231,8 @@ function home() {
       h('a', { class: 'mode', href: '#/articles' },
         h('strong', {}, 'Артиклі'),
         h('span', { class: 'shields' }, shield('der'), shield('die'), shield('das'))),
-      mode('#/sentences', 'Речення', 'Склади зі слів')),
+      mode('#/sentences', 'Речення', 'Склади зі слів'),
+      mode('#/grammar', 'Граматика', `${count(LESSONS.length, 'урок', 'уроки', 'уроків')} із вправами`)),
     h('h2', {}, 'Теми'),
     h('p', { class: 'note' }, 'Число показує, скільки слів уже вивчено.'),
     h('ul', { class: 'topics' }, [{ id: 'all', title: 'Усі теми' }, ...topics()].map(topicRow)));
@@ -452,6 +454,107 @@ function sentencesSession() {
   function next() {
     if (queue.length) task(queue[0]);
     else finish('Fertig!', `${firstTry} з ${total} речень з першої спроби.`, sentencesSession);
+  }
+  next();
+}
+
+// ---------- Граматика ----------
+
+/** «Ich *bin* müde» → текст, у якому «bin» виділено. */
+const rich = (text) => text.split('*').map((part, i) => (i % 2 ? h('strong', {}, part) : part));
+
+function grammarList() {
+  show(
+    h('header', { class: 'page-header' },
+      h('h1', {}, 'Граматика'),
+      h('a', { class: 'secondary', href: '#/' }, 'На головну')),
+    h('p', { class: 'note' }, 'Число показує твій найкращий результат у вправах.'),
+    h('ul', { class: 'texts' }, LESSONS.map((lesson) => {
+      const best = state.grammar[lesson.id];
+      return h('li', {}, h('a', { href: `#/grammar/${lesson.id}` },
+        h('span', { class: 'text-title', lang: 'de' }, lesson.title),
+        h('span', { class: 'text-note' }, `${lesson.titleUk}, ${lesson.level}`),
+        best === undefined ? null : h('span', { class: 'text-done' }, `${best} / ${lesson.quiz.length}`)));
+    })));
+}
+
+function lessonBlock(block) {
+  if (block.type === 'heading') return h('h2', {}, block.text);
+  if (block.type === 'text') return h('p', {}, rich(block.text));
+  if (block.type === 'example') {
+    return h('div', { class: 'lesson-example' },
+      h('div', {}, h('p', { lang: 'de' }, block.de), h('p', { class: 'note' }, block.uk)),
+      canSpeak ? h('button', { class: 'link', type: 'button', onclick: () => speak(block.de) }, 'Послухати') : null);
+  }
+  const [head, ...rows] = block.rows;
+  return h('div', { class: 'table-scroll', tabindex: '0', role: 'group', 'aria-label': 'Таблиця' }, h('table', {},
+    h('thead', {}, h('tr', {}, head.map((cell) => h('th', { scope: 'col' }, rich(cell))))),
+    h('tbody', {}, rows.map(([first, ...cells]) => h('tr', {},
+      h('th', { scope: 'row' }, rich(first)),
+      cells.map((cell) => h('td', {}, rich(cell))))))));
+}
+
+function lessonPage(id) {
+  const index = LESSONS.findIndex((l) => l.id === id);
+  if (index < 0) return grammarList();
+  const lesson = LESSONS[index];
+  const following = LESSONS[index + 1];
+  show(
+    h('header', { class: 'session-header' },
+      h('a', { class: 'close', href: '#/grammar' }, 'До списку'),
+      h('span', { class: 'counter reader-place' }, `Урок ${index + 1} з ${LESSONS.length}`)),
+    h('article', { class: 'lesson' },
+      h('h1', {}, h('span', { lang: 'de' }, lesson.title), h('small', {}, lesson.titleUk)),
+      lesson.blocks.map(lessonBlock)),
+    h('a', { class: 'primary', href: `#/grammar-quiz/${id}` }, 'До вправ'),
+    following ? h('a', { class: 'secondary', href: `#/grammar/${following.id}` }, 'Наступний урок') : null);
+}
+
+function grammarQuiz(id) {
+  const lesson = LESSONS.find((l) => l.id === id);
+  if (!lesson) return grammarList();
+  const exit = `#/grammar/${id}`;
+  const queue = shuffle(lesson.quiz);
+  const total = queue.length;
+  const missed = new Set();
+  let done = 0;
+
+  function question(item) {
+    show(
+      sessionHeader(done, total, exit),
+      h('p', { class: 'quiz-sentence', lang: 'de' }, item.sentence.replace('___', '____')),
+      h('div', { class: 'actions' }, shuffle(item.options).map((option) =>
+        h('button', { class: 'secondary option', type: 'button', lang: 'de', onclick: () => result(item, option) }, option))));
+  }
+
+  function result(item, chosen) {
+    const correct = chosen === item.answer;
+    countAnswer();
+    queue.shift();
+    if (correct) done += 1;
+    else {
+      missed.add(item);
+      queue.push(item);
+    }
+    const [before, after] = item.sentence.split('___');
+    show(
+      sessionHeader(done, total, exit),
+      h('div', { class: `sentence-result ${correct ? 'right' : 'wrong'}`, role: 'status' },
+        h('strong', {}, correct ? 'Правильно' : 'Правильний варіант'),
+        h('p', { class: 'sentence', lang: 'de' }, before, h('mark', {}, item.answer), after),
+        correct ? null : h('p', { class: 'attempt' }, 'У тебе: ', h('span', { lang: 'de' }, chosen)),
+        h('p', { class: 'why' }, item.why)),
+      h('div', { class: 'actions' },
+        speakButton((before + item.answer + after).replace(/\(.*?\)/g, '')),
+        h('button', { class: 'primary', type: 'button', onclick: next }, 'Далі')));
+  }
+
+  function next() {
+    if (queue.length) return question(queue[0]);
+    const score = total - missed.size;
+    state.grammar[id] = Math.max(state.grammar[id] ?? 0, score);
+    persist();
+    finish('Fertig!', `${score} з ${total} з першої спроби.`, () => grammarQuiz(id), { href: '#/grammar', label: 'До списку уроків' });
   }
   next();
 }
@@ -862,12 +965,17 @@ function render() {
   const [page, param] = route().split('/');
   const isReader = page === 'read' && Boolean(param) && param !== 'new';
   const read = isReader ? () => reader(param) : param === 'new' ? () => editText() : library;
-  const session = { cards: cardsSession, articles: articlesSession, sentences: sentencesSession }[page];
-  const view = session ?? { read, words: dictionary, edit: () => editWord(param), 'edit-text': () => editText(param), settings }[page] ?? home;
+  const session = {
+    cards: cardsSession,
+    articles: articlesSession,
+    sentences: sentencesSession,
+    'grammar-quiz': () => grammarQuiz(param),
+  }[page];
+  const view = session ?? { read, grammar: param ? () => lessonPage(param) : grammarList, words: dictionary, edit: () => editWord(param), 'edit-text': () => editText(param), settings }[page] ?? home;
   if (canSpeak) speechSynthesis.cancel();
 
-  document.body.classList.toggle('in-session', Boolean(session) || isReader);
-  const section = { edit: 'words', 'edit-text': 'read' }[page] ?? page;
+  document.body.classList.toggle('in-session', Boolean(session) || isReader || (page === 'grammar' && Boolean(param)));
+  const section = { edit: 'words', 'edit-text': 'read', grammar: '' }[page] ?? page;
   for (const tab of tabs.children) {
     if (tab.hash === `#/${section}`) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');

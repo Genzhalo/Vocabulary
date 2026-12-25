@@ -28,6 +28,7 @@ export function normalize(data) {
     texts: Array.isArray(source.texts) ? source.texts.filter(isOwnText) : [],
     saved: Array.isArray(source.saved) ? source.saved.filter(isText) : [], // слова зі словника застосунку, які додано до «Моїх слів»
     read: cleanMap(source.read, (v) => v === true),
+    grammar: cleanMap(source.grammar, isCount), // найкращий результат вправ кожного уроку
     topic: isText(source.topic) ? source.topic : 'all',
     direction: source.direction === 'uk' ? 'uk' : 'de',
   };

@@ -10,6 +10,7 @@ const FILES = [
   'css/styles.css',
   'js/app.js',
   'js/glossary.js',
+  'js/grammar.js',
   'js/hints.js',
   'js/srs.js',
   'js/store.js',
