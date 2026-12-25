@@ -1,5 +1,7 @@
 import { TOPICS, WORDS } from './words.js';
 import { INTERVALS, LEARNED_BOX, dayNumber, schedule, shuffle, splitByDue, streak } from './srs.js';
+import { TEXTS, tokenize } from './texts.js';
+import { lookup } from './glossary.js';
 import { articleHint } from './hints.js';
 import { load, parseBackup, save, serialize } from './store.js';
 
@@ -28,7 +30,7 @@ function h(tag, props = {}, ...children) {
 }
 
 function show(...children) {
-  app.replaceChildren(...children.filter(Boolean));
+  app.replaceChildren(...children.flat().filter(Boolean));
 }
 
 let toastTimer;
@@ -53,17 +55,29 @@ const wordsCount = (n) => count(n, 'слово', 'слова', 'слів');
 const daysCount = (n) => count(n, 'день', 'дні', 'днів');
 
 const allWords = () => [...WORDS, ...state.own];
-const topicWords = (id) => (id === 'all' ? allWords() : allWords().filter((w) => w.topic === id));
+const myWords = () => [...state.own, ...WORDS.filter((w) => state.saved.includes(w.id))];
+
+function topicWords(id) {
+  if (id === 'all') return allWords();
+  return id === 'own' ? myWords() : WORDS.filter((w) => w.topic === id);
+}
 const hasGender = (w) => w.article !== '' && w.forms !== 'nur Plural';
 const isLearned = (w) => (state.cards[w.id]?.box ?? 0) >= LEARNED_BOX;
 const fullForm = (w) => (w.article ? `${w.article} ${w.de}` : w.de);
 
 function topics() {
-  return state.own.length ? [...TOPICS, { id: 'own', title: 'Мої слова' }] : TOPICS;
+  return myWords().length ? [...TOPICS, { id: 'own', title: 'Мої слова' }] : TOPICS;
 }
 
 function currentTopic() {
   return topics().find((t) => t.id === state.topic) ?? { id: 'all', title: 'Усі теми' };
+}
+
+function removeOwnWord(word) {
+  state.own = state.own.filter((w) => w !== word);
+  delete state.cards[word.id];
+  delete state.articles[word.id];
+  persist();
 }
 
 function countAnswer() {
@@ -437,6 +451,140 @@ function sentencesSession() {
   next();
 }
 
+// ---------- Читання ----------
+
+function library() {
+  const partLink = (part, note) => h('li', {}, h('a', { href: `#/read/${part.id}` },
+    h('span', { class: 'text-title', lang: 'de' }, part.title),
+    h('span', { class: 'text-note' }, note),
+    state.read[part.id] ? h('span', { class: 'text-done' }, 'прочитано') : null));
+
+  show(
+    h('header', { class: 'page-header' }, h('h1', {}, 'Читання')),
+    h('p', { class: 'note' }, 'Торкнися слова в тексті, щоб побачити переклад і зберегти його у «Мої слова».'),
+    h('h2', {}, 'Короткі статті'),
+    h('ul', { class: 'texts' }, TEXTS.filter((t) => !t.isBook)
+      .map((t) => partLink(t.parts[0], `${t.titleUk}, ${t.level}`))),
+    TEXTS.filter((t) => t.isBook).flatMap((t) => [
+      h('h2', {}, h('span', { lang: 'de' }, t.title)),
+      h('p', { class: 'note' }, `Маленька книжка «${t.titleUk}», ${t.level}`),
+      h('ul', { class: 'texts' }, t.parts.map((part, i) => partLink(part, `Розділ ${i + 1}. ${part.titleUk}`))),
+    ]));
+}
+
+/** Слово з «Моїх слів», яке відповідає словниковій статті, якщо його вже збережено. */
+function findSaved(entry) {
+  return myWords().find((w) => w === entry || (w.de === entry.de && w.article === entry.article));
+}
+
+function saveFromText(entry, sentence) {
+  const today = dayNumber();
+  let { id } = entry;
+  if (id) state.saved.push(id);
+  else {
+    id = `own-${Date.now()}`;
+    const { article, de, forms, uk } = entry;
+    state.own.unshift({ id, topic: 'own', article, de, forms, uk, ex: sentence.de, exUk: sentence.uk });
+  }
+  // Збережене слово має з’явитися вже в наступному занятті.
+  state.cards[id] ??= { box: 0, due: today };
+  persist();
+}
+
+function removeSaved(word) {
+  if (word.topic === 'own') return removeOwnWord(word);
+  state.saved = state.saved.filter((id) => id !== word.id);
+  persist();
+}
+
+function reader(partId) {
+  const text = TEXTS.find((t) => t.parts.some((p) => p.id === partId));
+  if (!text) return library();
+  const index = text.parts.findIndex((p) => p.id === partId);
+  const part = text.parts[index];
+  const nextPart = text.parts[index + 1];
+  const wordButtons = [];
+  const sheet = h('section', { class: 'sheet', 'aria-label': 'Переклад слова', hidden: true });
+
+  const markSaved = () => {
+    for (const { button, entry } of wordButtons) button.classList.toggle('saved', Boolean(findSaved(entry)));
+  };
+
+  function close() {
+    sheet.hidden = true;
+    for (const { button } of wordButtons) button.classList.remove('active');
+  }
+
+  function open(button, entry, sentence) {
+    for (const other of wordButtons) other.button.classList.toggle('active', other.button === button);
+    const saved = findSaved(entry);
+    const toggle = () => {
+      if (saved) removeSaved(saved);
+      else saveFromText(entry, sentence);
+      markSaved();
+      open(button, entry, sentence);
+    };
+    sheet.replaceChildren(...[
+      h('div', { class: 'sheet-head' },
+        entry.article ? shield(entry.article) : null,
+        h('strong', { class: 'sheet-word', lang: 'de' }, entry.de),
+        h('button', { class: 'sheet-close', type: 'button', onclick: close }, 'Закрити')),
+      formsLine(entry),
+      h('p', { class: 'sheet-meaning', role: 'status' }, entry.uk),
+      h('p', { class: 'note' }, sentence.uk),
+      h('div', { class: 'speak-row' },
+        speakButton(fullForm(entry)),
+        entry.isName ? null : h('button', { class: saved ? 'secondary' : 'primary', type: 'button', onclick: toggle },
+          saved ? 'Прибрати з моїх слів' : 'Зберегти слово')),
+    ].filter(Boolean));
+    sheet.hidden = false;
+    // Панель не повинна закривати слово, якого торкнулися.
+    const overlap = button.getBoundingClientRect().bottom + 16 - sheet.getBoundingClientRect().top;
+    if (overlap > 0) scrollBy({ top: overlap });
+  }
+
+  const sentenceNodes = (sentence) => [...tokenize(sentence.de).map(({ text: token, isWord }) => {
+    if (!isWord) return token;
+    const entry = lookup(token);
+    const button = h('button', { class: 'w', type: 'button', onclick: () => open(button, entry, sentence) }, token);
+    wordButtons.push({ button, entry });
+    return button;
+  }), ' '];
+
+  const paragraph = (sentences) => {
+    const translation = h('p', { class: 'paragraph-uk', hidden: true }, sentences.map((s) => s.uk).join(' '));
+    const toggle = h('button', { class: 'link', type: 'button', 'aria-expanded': 'false', onclick: () => {
+      translation.hidden = !translation.hidden;
+      toggle.textContent = translation.hidden ? 'Переклад' : 'Сховати переклад';
+      toggle.setAttribute('aria-expanded', String(!translation.hidden));
+    } }, 'Переклад');
+    return h('div', { class: 'paragraph' },
+      h('p', { lang: 'de' }, sentences.flatMap(sentenceNodes)),
+      translation,
+      h('div', { class: 'paragraph-tools' }, toggle,
+        canSpeak ? h('button', { class: 'link', type: 'button',
+          onclick: () => speak(sentences.map((s) => s.de).join(' ')) }, 'Послухати') : null));
+  };
+
+  const finishPart = () => {
+    state.read[part.id] = true;
+    persist();
+    location.hash = nextPart ? `#/read/${nextPart.id}` : '#/read';
+  };
+
+  show(
+    h('header', { class: 'session-header' },
+      h('a', { class: 'close', href: '#/read' }, 'До списку'),
+      h('span', { class: 'counter reader-place' }, text.isBook ? `Розділ ${index + 1} з ${text.parts.length}` : text.level)),
+    h('article', { class: 'reader' },
+      h('h1', { lang: 'de' }, part.title),
+      part.paragraphs.map(paragraph)),
+    h('button', { class: 'primary', type: 'button', onclick: finishPart },
+      nextPart ? 'Наступний розділ' : 'Прочитано'),
+    sheet);
+  markSaved();
+}
+
 // ---------- Словник ----------
 
 let search = '';
@@ -450,7 +598,9 @@ function dictionary() {
 
   function fill() {
     const query = fold(search.trim());
-    const found = [...state.own, ...WORDS].filter((w) => fold(`${fullForm(w)} ${w.uk}`).includes(query));
+    const mine = myWords();
+    const rest = WORDS.filter((w) => !mine.includes(w));
+    const found = [...mine, ...rest].filter((w) => fold(`${fullForm(w)} ${w.uk}`).includes(query));
     summary.textContent = found.length ? wordsCount(found.length) : 'Нічого не знайдено. Можеш додати це слово сам.';
     list.replaceChildren(...found.map((w) => h('li', {}, h('details', {},
       h('summary', {},
@@ -497,10 +647,7 @@ function editWord(id) {
   };
 
   const remove = () => {
-    state.own = state.own.filter((w) => w !== existing);
-    delete state.cards[existing.id];
-    delete state.articles[existing.id];
-    persist();
+    removeOwnWord(existing);
     toast('Слово видалено.');
     location.hash = '#/words';
   };
@@ -594,11 +741,12 @@ const route = () => location.hash.replace(/^#\/?/, '');
 
 function render() {
   const [page, param] = route().split('/');
+  const read = param ? () => reader(param) : library;
   const session = { cards: cardsSession, articles: articlesSession, sentences: sentencesSession }[page];
-  const view = session ?? { words: dictionary, edit: () => editWord(param), settings }[page] ?? home;
+  const view = session ?? { read, words: dictionary, edit: () => editWord(param), settings }[page] ?? home;
   if (canSpeak) speechSynthesis.cancel();
 
-  document.body.classList.toggle('in-session', Boolean(session));
+  document.body.classList.toggle('in-session', Boolean(session) || (page === 'read' && Boolean(param)));
   const section = page === 'edit' ? 'words' : page;
   for (const tab of tabs.children) {
     if (tab.hash === `#/${section}`) tab.setAttribute('aria-current', 'page');

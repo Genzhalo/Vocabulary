@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { TOPICS, WORDS } from '../js/words.js';
 import { dayNumber, schedule, splitByDue, streak } from '../js/srs.js';
+import { TEXTS, tokenize } from '../js/texts.js';
+import { lookup } from '../js/glossary.js';
 import { articleHint } from '../js/hints.js';
 import { normalize, parseBackup, serialize } from '../js/store.js';
 
@@ -51,6 +53,27 @@ test('підказки пояснюють артикль', () => {
   assert.match(hint('Mädchen'), /-chen/);
   assert.match(hint('Montag'), /Дні тижня/);
   assert.equal(hint('Tisch'), '');
+});
+
+test('кожне речення в текстах має переклад, а кожне слово є у словнику', () => {
+  const ids = TEXTS.flatMap((t) => t.parts.map((p) => p.id));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const { parts } of TEXTS) {
+    for (const sentence of parts.flatMap((p) => p.paragraphs.flat())) {
+      assert.ok(sentence.de && sentence.uk, sentence.de);
+      for (const { text } of tokenize(sentence.de).filter((t) => t.isWord)) {
+        assert.ok(lookup(text)?.uk, `«${text}» у реченні: ${sentence.de}`);
+      }
+    }
+  }
+});
+
+test('форма слова з тексту веде до словникової', () => {
+  assert.equal(lookup('fährt').de, 'fahren');
+  assert.equal(lookup('Kaffeehäusern').de, 'Kaffeehaus');
+  assert.equal(lookup('Café').article, 'das');
+  assert.equal(lookup('Jeden').de, 'jeder');
+  assert.equal(lookup('Straße').id, 'Straße');
 });
 
 test('копія прогресу відновлюється, а сміття відкидається', () => {

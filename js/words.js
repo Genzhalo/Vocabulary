@@ -118,7 +118,7 @@ der|Monat|Monate|місяць|Der Monat hat dreißig Tage.|У місяці тр�
 das|Jahr|Jahre|рік|Das Jahr hat zwölf Monate.|У році дванадцять місяців.
 die|Stunde|Stunden|година (тривалість)|Ich warte schon eine Stunde.|Я чекаю вже годину.
 die|Minute|Minuten|хвилина|Der Film beginnt in einer Minute.|Фільм починається за хвилину.
-die|Uhr|Uhren|годинник|Die Uhr an der Wand ist kaputt.|Годинник на стіні зламаний.
+die|Uhr|Uhren|годинник; година (на годиннику)|Die Uhr an der Wand ist kaputt.|Годинник на стіні зламаний.
 die|Zeit|Zeiten|час|Ich habe heute keine Zeit.|Я сьогодні не маю часу.
 der|Morgen|Morgen|ранок|Der Morgen ist kalt.|Ранок холодний.
 der|Mittag|Mittage|полудень|Wir essen am Mittag zusammen.|Опівдні ми їмо разом.

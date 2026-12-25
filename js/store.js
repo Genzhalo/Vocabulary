@@ -22,6 +22,8 @@ export function normalize(data) {
     articles: cleanMap(source.articles, (a) => isObject(a) && isCount(a.right) && isCount(a.wrong)),
     days: cleanMap(source.days, isCount),
     own: Array.isArray(source.own) ? source.own.filter(isOwnWord).map((w) => ({ ...w, topic: 'own' })) : [],
+    saved: Array.isArray(source.saved) ? source.saved.filter(isText) : [], // слова зі словника застосунку, які додано до «Моїх слів»
+    read: cleanMap(source.read, (v) => v === true),
     topic: isText(source.topic) ? source.topic : 'all',
     direction: source.direction === 'uk' ? 'uk' : 'de',
   };

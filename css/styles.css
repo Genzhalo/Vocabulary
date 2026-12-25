@@ -308,6 +308,48 @@ progress::-moz-progress-bar { background: var(--das); }
 .finish { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
 .finish > p { font-size: 1.125rem; }
 
+/* Читання */
+.texts { border-radius: 12px; background: var(--surface); overflow: hidden; }
+.texts li + li { border-top: 1px solid var(--line); }
+.texts a { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: center; padding: 0.75rem 1rem; }
+.texts a:focus-visible { outline-offset: -3px; }
+.text-title { font: 700 1.375rem/1.2 var(--sign-font); }
+.text-note { grid-column: 1; color: var(--muted); }
+.text-done { grid-area: 1 / 2 / span 2; color: var(--right); font-weight: 600; }
+.reader-place { margin-left: auto; }
+.reader { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1rem; }
+.reader h1 { font: 700 2.5rem/1.05 var(--sign-font); }
+.paragraph > p { font-size: 1.3125rem; line-height: 1.65; }
+.paragraph > .paragraph-uk { margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.45; color: var(--muted); }
+.paragraph-tools { display: flex; gap: 1.5rem; }
+.link { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.w { display: inline; margin: 0 -2px; padding: 1px 2px; border: 0; border-radius: 4px; background: none; font: inherit; }
+.w.saved { box-shadow: inset 0 -3px var(--sign); border-radius: 0; }
+.w.active { background: var(--sign); color: var(--sign-ink); }
+.sheet {
+  position: fixed;
+  z-index: 1;
+  inset: auto 0 0;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(env(safe-area-inset-bottom) + 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-top: 6px solid var(--sign);
+  background: var(--surface);
+}
+[hidden] { display: none !important; }
+.sheet-head { display: flex; align-items: center; gap: 0.625rem; }
+.sheet-word { flex: 1; font: 700 1.75rem/1.1 var(--sign-font); overflow-wrap: anywhere; }
+.sheet-close { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted); font-weight: 600; }
+.sheet-meaning { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.sheet .speak-row { align-items: stretch; margin-top: 0.25rem; }
+.sheet .speak { flex: 1; }
+.sheet .primary, .sheet .secondary { flex: 2; min-height: 2.75rem; padding-block: 0.5rem; }
+/* Запас, щоб останній абзац можна було прокрутити над панеллю. */
+#app:has(.sheet:not([hidden])) { padding-bottom: 20rem; }
+
 /* Словник і форми */
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .page-header .secondary { width: auto; min-height: 2.75rem; padding-block: 0.5rem; }
