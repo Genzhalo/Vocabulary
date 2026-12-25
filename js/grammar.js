@@ -409,6 +409,232 @@ Euer втрачає e перед закінченням: eu*re* Mutter.
 ? Heute ist es ___ als gestern. | wärmer | warmer | mehr warm :: warm отримує умлаут: wärmer.
 ? Welcher Berg ist ___? | am höchsten | am hochsten | höher als :: hoch — höher — am höchsten.
 `],
+  ['praeteritum', 'B1', 'Präteritum', 'Простий минулий час', `
+Präteritum — це минулий час оповідань, новин і книжок. У розмові його вживають переважно для sein, haben і модальних дієслів.
+| | machen | kommen | haben | sein
+| ich | mach*te* | kam | hatte | war
+| du | mach*test* | kam*st* | hattest | warst
+| er, sie, es | mach*te* | kam | hatte | war
+| wir | mach*ten* | kam*en* | hatten | waren
+| ihr | mach*tet* | kam*t* | hattet | wart
+| sie, Sie | mach*ten* | kam*en* | hatten | waren
+Форми для ich та er завжди однакові. Правильні дієслова мають *-te*, а неправильні змінюють голосну.
+# Модальні дієслова
+Умлаут зникає: können — k*o*nnte, müssen — m*u*sste, dürfen — d*u*rfte.
+> Er ging nach Hause und machte das Licht an. | Він пішов додому й увімкнув світло.
+> Ich konnte gestern nicht kommen. | Я не міг учора прийти.
+? Früher ___ wir in Lwiw. | wohnten | wohnen | gewohnt :: wohnen — правильне: wohnte, wir wohnten.
+? Der Zug ___ zu spät. | kam | kamte | kommte :: kommen — неправильне: kam, без закінчення.
+? Als Kind ___ ich Angst vor Hunden. | hatte | habte | hattet :: haben — ich hatte.
+? Wir ___ lange warten. | mussten | müssten | musste :: Умлаут зникає: müssen — mussten.
+? Sie ___ die Tür und ging hinaus. | öffnete | öffnet | öffneten :: Основа на -n після приголосного: öffnete.
+? Er ___ einen Brief. | schrieb | schreibte | schriebte :: schreiben — schrieb.
+? Ich ___ das nicht. | wusste | wisste | weißte :: wissen — wusste.
+? ___ ihr gestern im Kino? | Wart | Waren | Warst :: ihr wart.
+`],
+  ['plusquamperfekt', 'B1', 'Plusquamperfekt', 'Передминулий час', `
+Коли одна минула дія сталася *раніше* за іншу, для першої беремо Plusquamperfekt: *hatte* або *war* + Partizip II.
+| | haben | sein
+| ich | hatte gegessen | war gegangen
+| er, sie, es | hatte gegessen | war gegangen
+| wir | hatten gegessen | waren gegangen
+Правило вибору haben чи sein таке саме, як у Perfekt.
+Часто трапляється зі сполучником *nachdem* (після того як).
+> Nachdem wir gegessen hatten, gingen wir spazieren. | Після того як ми поїли, ми пішли гуляти.
+> Der Zug war schon abgefahren, als ich ankam. | Коли я прибув, поїзд уже поїхав.
+? Nachdem er gegessen ___, ging er schlafen. | hatte | hat | war :: Перша дія раніша: hatte gegessen.
+? Der Film ___ schon begonnen, als wir kamen. | hatte | war | wurde :: beginnen утворює минулий час із haben.
+? Sie ___ schon gegangen, als ich anrief. | war | hatte | ist :: gehen — рух, тому war gegangen.
+? Nachdem ich die Prüfung ___, feierten wir. | bestanden hatte | hatte bestanden | bestanden habe :: У підрядному реченні hatte стоїть у кінці.
+? Ich war müde, weil ich schlecht ___. | geschlafen hatte | hatte geschlafen | geschlafen war :: Причина раніша: geschlafen hatte, дієслово в кінці.
+? Als wir ankamen, ___ alle schon gegessen. | hatten | waren | haben :: essen — haben: hatten gegessen.
+? Er fand den Schlüssel, den er ___. | verloren hatte | verloren war | verlieren hatte :: Partizip II від verlieren — verloren.
+`],
+  ['adjektive', 'B1', 'Adjektivendungen', 'Закінчення прикметників', `
+Прикметник після sein закінчення не має: Das Auto ist *neu*. Перед іменником — має завжди.
+# Після der, die, das
+| | хто? що? | кого? що? | кому?
+| чол. | der neu*e* | den neu*en* | dem neu*en*
+| жін. | die neu*e* | die neu*e* | der neu*en*
+| сер. | das neu*e* | das neu*e* | dem neu*en*
+| мн. | die neu*en* | die neu*en* | den neu*en*
+Є лише два закінчення: *-e* та *-en*. У Dativ і в множині — завжди -en.
+# Після ein, kein, mein
+| | хто? що? | кого? що? | кому?
+| чол. | ein neu*er* | einen neu*en* | einem neu*en*
+| жін. | eine neu*e* | eine neu*e* | einer neu*en*
+| сер. | ein neu*es* | ein neu*es* | einem neu*en*
+| мн. | keine neu*en* | keine neu*en* | keinen neu*en*
+Ein не показує роду, тому рід показує прикметник: ein neu*er* Tisch, ein neu*es* Buch.
+# Без артикля
+Прикметник бере закінчення артикля: kalt*es* Wasser, frisch*e* Milch, mit groß*er* Freude.
+> Ich habe einen neuen Kollegen. | У мене новий колега.
+> Das kleine Mädchen lacht. | Маленька дівчинка сміється.
+? Das ist ein ___ Film. | guter | gute | guten :: ein + чоловічий рід: guter.
+? Ich kaufe den ___ Mantel. | roten | rote | roter :: Akkusativ чоловічого роду: -en.
+? Sie wohnt in einer ___ Wohnung. | kleinen | kleine | kleiner :: Dativ — завжди -en.
+? Wir haben ein ___ Auto. | neues | neue | neuen :: ein + середній рід: neues.
+? Die ___ Kinder spielen draußen. | kleinen | kleine | kleiner :: Множина після die: -en.
+? Ich trinke gern ___ Wasser. | kaltes | kalte | kalt :: Без артикля: das Wasser — kaltes.
+? Die ___ Frau ist meine Nachbarin. | alte | alten | alter :: die + жіночий рід: -e.
+? Er hat keine ___ Schuhe. | warmen | warme | warmer :: Множина після keine: -en.
+`],
+  ['relativsaetze', 'B1', 'Relativsätze', 'Означальні речення', `
+Українське «який» — це *der, die, das*. Рід беремо від іменника, до якого слово належить, а відмінок — від ролі в самому підрядному реченні. Дієслово стоїть у кінці.
+| | хто? що? | кого? що? | кому?
+| чол. | der | den | dem
+| жін. | die | die | der
+| сер. | das | das | dem
+| мн. | die | die | denen
+> Das ist der Mann, der hier arbeitet. | Це чоловік, який тут працює.
+> Das ist der Mann, den ich kenne. | Це чоловік, якого я знаю.
+Прийменник стоїть *перед* займенником.
+> Die Frau, mit der ich spreche, ist Ärztin. | Жінка, з якою я розмовляю, — лікарка.
+Для місця можна вжити *wo*: die Stadt, wo ich wohne. Після alles, etwas, nichts — *was*.
+? Das ist die Frau, ___ nebenan wohnt. | die | der | den :: Жіночий рід, хто? — die.
+? Der Film, ___ wir gesehen haben, war lang. | den | der | dem :: Чоловічий рід, кого? що? — den.
+? Das Buch, ___ auf dem Tisch liegt, gehört mir. | das | der | was :: Середній рід, що? — das.
+? Der Freund, ___ ich geholfen habe, heißt Jan. | dem | den | der :: helfen + Dativ: dem.
+? Die Leute, mit ___ ich arbeite, sind nett. | denen | den | die :: mit + Dativ множини: denen.
+? Kennst du jemanden, der ___? | Ukrainisch spricht | spricht Ukrainisch | sprechen Ukrainisch :: Дієслово в кінці.
+? Das ist alles, ___ ich weiß. | was | das | die :: Після alles — was.
+? Die Firma, für ___ sie arbeitet, ist groß. | die | der | den :: für + Akkusativ, жіночий рід: die.
+`],
+  ['konjunktiv', 'B1', 'Konjunktiv II', 'Умовний спосіб', `
+Для бажань, порад, ввічливих прохань і нереальних умов. Найчастіше це *würde* + інфінітив, а sein, haben і модальні дієслова мають власні форми.
+| | würde | sein | haben | können
+| ich | würde | wäre | hätte | könnte
+| du | würdest | wärst | hättest | könntest
+| er, sie, es | würde | wäre | hätte | könnte
+| wir | würden | wären | hätten | könnten
+| ihr | würdet | wärt | hättet | könntet
+| sie, Sie | würden | wären | hätten | könnten
+> Könnten Sie mir bitte helfen? | Чи не могли б ви мені допомогти?
+> Du solltest mehr schlafen. | Тобі варто більше спати.
+# Нереальна умова
+> Wenn ich Zeit hätte, würde ich mehr lesen. | Якби я мав час, я б більше читав.
+Нездійснене минуле: *hätte* або *wäre* + Partizip II.
+> Ich hätte dich angerufen. | Я б тобі зателефонував.
+? Wenn ich reich ___, würde ich reisen. | wäre | würde | war :: Нереальна умова: sein — wäre.
+? Ich ___ gern ein Glas Wasser. | hätte | hatte | habe würde :: Ввічливе замовлення: ich hätte gern.
+? ___ Sie mir bitte sagen, wo der Bahnhof ist? | Könnten | Konnten | Können würden :: Ввічливе прохання: könnten, з умлаутом.
+? An deiner Stelle ___ ich zum Arzt gehen. | würde | wäre | hätte :: würde + інфінітив.
+? Wenn wir mehr Geld ___, würden wir umziehen. | hätten | hatten | wären :: «Якби мали» — hätten.
+? Du ___ weniger arbeiten. | solltest | sollst würdest | wärst :: Порада — solltest.
+? Ohne dich ___ ich den Zug verpasst. | hätte | wäre | würde :: Минуле: hätte + Partizip II (verpassen — haben).
+`],
+  ['passiv', 'B1', 'Passiv', 'Пасивний стан', `
+Коли важлива дія, а не той, хто її робить: *werden* + Partizip II.
+| Час | Приклад
+| Präsens | Das Haus *wird gebaut*.
+| Präteritum | Das Haus *wurde gebaut*.
+| Perfekt | Das Haus *ist gebaut worden*.
+| з модальним | Das Haus *muss gebaut werden*.
+Виконавця додаємо з *von* + Dativ.
+> Der Brief wurde von meiner Mutter geschrieben. | Лист написала моя мама.
+> Hier wird Deutsch gesprochen. | Тут розмовляють німецькою.
+Українською найприродніше перекладати безособово: «будують», «написали».
+Для результату вживаємо sein: Die Tür *ist* geschlossen — двері зачинені.
+? Das Auto ___ gerade repariert. | wird | ist | hat :: Дія триває: wird repariert.
+? Die Brücke ___ 1990 gebaut. | wurde | wird | hatte :: Минуле: wurde gebaut.
+? Der Kuchen wurde ___ meiner Oma gebacken. | von | mit | bei :: Виконавець — von + Dativ.
+? Die Rechnung muss heute bezahlt ___. | werden | worden | sein werden :: Після модального: Partizip II + werden.
+? In Österreich ___ Deutsch gesprochen. | wird | werden | spricht :: Однина: wird gesprochen.
+? Das Fenster ist gestern geöffnet ___. | worden | geworden | werden :: Perfekt пасиву: ist … worden.
+? Die Fenster ___ jeden Tag geputzt. | werden | wird | worden :: Множина: werden.
+`],
+  ['infinitiv-zu', 'B1', 'Infinitiv mit zu', 'Інфінітив із zu', `
+Після багатьох дієслів і висловів друге дієслово стоїть у кінці з *zu*: versuchen, anfangen, vergessen, hoffen, Lust haben, es ist wichtig.
+> Ich versuche, jeden Tag zu lernen. | Я намагаюся вчитися щодня.
+> Es ist wichtig, genug zu schlafen. | Важливо достатньо спати.
+У відокремлюваних дієслів zu стає *всередину*: auf*zu*stehen, an*zu*rufen.
+Без zu — після модальних дієслів, а також після gehen, bleiben, sehen, hören, lassen.
+# Три корисні конструкції
+| Конструкція | Значення
+| um … zu | щоб
+| ohne … zu | не роблячи чогось
+| statt … zu | замість того щоб
+> Ich lerne Deutsch, um hier zu arbeiten. | Я вчу німецьку, щоб тут працювати.
+Um … zu — лише коли підмет однаковий. Якщо підмети різні, беремо *damit*.
+> Ich spreche langsam, damit du mich verstehst. | Я говорю повільно, щоб ти мене зрозумів.
+? Ich habe keine Lust, heute ___. | zu kochen | kochen | koche zu :: Після Lust haben — zu + інфінітив.
+? Er muss morgen ___. | arbeiten | zu arbeiten | arbeitet :: Після модального дієслова zu немає.
+? Vergiss nicht, mich ___! | anzurufen | zu anrufen | anrufen zu :: Відокремлюване: zu всередині.
+? Sie spart Geld, ___ ein Auto zu kaufen. | um | damit | für :: Мета з тим самим підметом: um … zu.
+? Ich erkläre es noch einmal, ___ alle es verstehen. | damit | um | ohne :: Різні підмети: damit.
+? Er ging, ohne etwas ___. | zu sagen | sagen | sagte :: ohne … zu + інфінітив.
+? Wir gehen heute ___. | schwimmen | zu schwimmen | um schwimmen :: Після gehen zu не потрібне.
+`],
+  ['genitiv', 'B1', 'Genitiv', 'Родовий відмінок', `
+Відповідає на питання *wessen?* (чий?).
+| | означений | неозначений
+| чол. | *des* Mann*es* | ein*es* Mann*es*
+| жін. | *der* Frau | ein*er* Frau
+| сер. | *des* Kind*es* | ein*es* Kind*es*
+| мн. | *der* Kinder | —
+Чоловічий і середній рід отримують *-s* або *-es*. Короткі слова частіше мають -es.
+> Das ist das Auto meines Bruders. | Це машина мого брата.
+> Die Farbe der Tür gefällt mir. | Мені подобається колір дверей.
+Імена просто отримують *-s* без апострофа: Annas Buch, Pauls Schwester.
+# Прийменники з Genitiv
+*wegen* (через), *während* (під час), *trotz* (попри), *statt* (замість), *innerhalb* (у межах).
+> Trotz des Regens gingen wir spazieren. | Попри дощ, ми пішли гуляти.
+У розмові замість Genitiv часто чути *von* + Dativ: das Auto von meinem Bruder.
+? Das ist die Tasche ___ Lehrerin. | der | die | des :: Жіночий рід у Genitiv: der.
+? Der Name ___ Kindes ist Leo. | des | der | dem :: Середній рід у Genitiv: des Kindes.
+? Wegen ___ Wetters blieben wir zu Hause. | des | dem | der :: wegen + Genitiv: des Wetters.
+? Am Ende des ___ bin ich müde. | Tages | Tag | Tagen :: der Tag у Genitiv: des Tages.
+? Das ist ___ Fahrrad. | Annas | Anna's | der Anna :: Ім’я + s без апострофа.
+? Während ___ Pause trinke ich Kaffee. | der | die | des :: die Pause у Genitiv: der Pause.
+? Die Eltern meiner ___ wohnen in Linz. | Freundin | Freundins | Freundinnens :: Жіночий рід закінчення не отримує.
+`],
+  ['verben-praepositionen', 'B1', 'warten auf, denken an …', 'Дієслова з прийменниками', `
+Багато дієслів мають сталий прийменник. Його треба вчити разом із дієсловом, бо з українським він часто не збігається.
+| Дієслово | Переклад
+| warten auf + Akk. | чекати на
+| denken an + Akk. | думати про
+| sich freuen auf + Akk. | чекати з радістю
+| sich freuen über + Akk. | радіти чомусь
+| sich interessieren für + Akk. | цікавитися
+| sprechen über + Akk. | говорити про
+| träumen von + Dat. | мріяти про
+| Angst haben vor + Dat. | боятися
+| teilnehmen an + Dat. | брати участь у
+# Про речі: da- і wo-
+Про людей: Ich warte *auf ihn*. Про речі: Ich warte *darauf*. Перед голосною вставляємо r: da*r*auf, wo*r*an.
+> Worauf wartest du? — Auf den Bus. | На що ти чекаєш? — На автобус.
+> Auf wen wartest du? — Auf Anna. | На кого ти чекаєш? — На Анну.
+? Ich warte ___ den Bus. | auf | für | an :: warten auf + Akkusativ.
+? Sie interessiert sich ___ Musik. | für | mit | an :: sich interessieren für.
+? Denkst du oft ___ deine Heimat? | an | über | von :: denken an + Akkusativ.
+? ___ freust du dich? – Auf den Urlaub. | Worauf | Auf wen | Darauf :: Питаємо про річ: worauf.
+? Er träumt ___ einem eigenen Haus. | von | über | an :: träumen von + Dativ.
+? Magst du Fußball? – Nein, ich interessiere mich nicht ___. | dafür | für ihn | wofür :: Про річ: dafür.
+? ___ hast du gesprochen? – Mit meinem Chef. | Mit wem | Womit | Damit :: Про людину: mit wem.
+? Viele Kinder haben Angst ___ Hunden. | vor | von | an :: Angst haben vor + Dativ.
+`],
+  ['temporal', 'B1', 'als, wenn, bevor …', 'Час у підрядних реченнях', `
+| Сполучник | Значення
+| als | коли (один раз у минулому)
+| wenn | коли (щоразу або в майбутньому)
+| während | поки, тоді як
+| bevor | перш ніж
+| nachdem | після того як
+| seitdem, seit | відколи
+| bis | доки, поки не
+Дієслово в підрядному реченні завжди в кінці.
+> Als ich klein war, wohnten wir auf dem Land. | Коли я був малим, ми жили в селі.
+> Immer wenn es regnete, blieben wir zu Hause. | Щоразу, коли йшов дощ, ми лишалися вдома.
+> Ich warte hier, bis du kommst. | Я чекатиму тут, поки ти не прийдеш.
+*Wann* уживаємо лише в запитаннях: Ich weiß nicht, wann er kommt.
+? ___ ich zehn war, bekam ich einen Hund. | Als | Wenn | Wann :: Один раз у минулому: als.
+? ___ ich nach Hause komme, koche ich immer Tee. | Wenn | Als | Wann :: Щоразу: wenn.
+? Weißt du, ___ der Zug fährt? | wann | wenn | als :: Непряме запитання про час: wann.
+? Wasch dir die Hände, ___ du isst. | bevor | nachdem | seitdem :: Перш ніж — bevor.
+? ___ er das Buch gelesen hatte, gab er es zurück. | Nachdem | Bevor | Bis :: Спершу прочитав: nachdem + Plusquamperfekt.
+? ___ sie in Wien lebt, geht sie oft ins Theater. | Seitdem | Bis | Bevor :: Відколи — seitdem.
+? Warte bitte, ___ ich fertig bin. | bis | seit | als :: Поки не — bis.
+`],
 ];
 
 function parse(source) {

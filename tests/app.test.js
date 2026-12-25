@@ -18,7 +18,7 @@ test('кожне слово заповнене і не повторюється'
     assert.ok(w.de && w.uk && w.ex && w.exUk, w.de);
     assert.ok(!w.exUk.includes('|'), w.de);
     assert.ok(!w.article || w.forms, `${w.de}: немає множини`);
-    assert.ok(TOPICS.some((t) => t.id === w.topic), w.de);
+    assert.ok(TOPICS.some((t) => t.id === w.topic && t.level), w.de);
   }
 });
 

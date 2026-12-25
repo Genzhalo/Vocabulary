@@ -1,6 +1,7 @@
 // Словник. Один рядок — одне слово, поля розділені знаком «|»:
 //   іменник:  артикль | слово | множина (– якщо немає) | переклад | речення | переклад речення
 //   інше:     -       | слово | форми (або порожньо)   | переклад | речення | переклад речення
+// Теми рівня B1 мають id, що починається з «b1-».
 // Слово в межах словника має бути унікальним: за ним зберігається прогрес.
 
 const RAW = [
@@ -316,9 +317,175 @@ das|Feuer|Feuer|вогонь|Das Feuer ist noch warm.|Вогонь ще тепл
 -|vielleicht||можливо|Vielleicht komme ich später.|Можливо, я прийду пізніше.
 -|zusammen||разом|Wir lernen oft zusammen.|Ми часто вчимося разом.
 `],
+  ['b1-work', 'Робота і кар’єра', `
+die|Bewerbung|Bewerbungen|заява на роботу|Ich habe meine Bewerbung gestern abgeschickt.|Я вчора надіслав свою заяву на роботу.
+das|Vorstellungsgespräch|Vorstellungsgespräche|співбесіда|Vor dem Vorstellungsgespräch war ich sehr nervös.|Перед співбесідою я дуже нервував.
+der|Lebenslauf|Lebensläufe|резюме|Ihr Lebenslauf ist wirklich beeindruckend.|Ваше резюме справді вражає.
+die|Stelle|Stellen|посада, місце|Die Stelle ist leider schon besetzt.|Ця посада, на жаль, уже зайнята.
+das|Gehalt|Gehälter|зарплата|Mit dem Gehalt bin ich zufrieden.|Зарплатою я задоволений.
+die|Erfahrung|Erfahrungen|досвід|Sie hat viel Erfahrung in diesem Bereich.|Вона має великий досвід у цій галузі.
+die|Ausbildung|Ausbildungen|професійне навчання|Er macht eine Ausbildung zum Koch.|Він навчається на кухаря.
+der|Arbeitgeber|Arbeitgeber|роботодавець|Mein Arbeitgeber bezahlt den Sprachkurs.|Мій роботодавець оплачує мовний курс.
+der|Vertrag|Verträge|договір|Lesen Sie den Vertrag bitte genau durch.|Уважно прочитайте, будь ласка, договір.
+die|Kündigung|Kündigungen|звільнення, розірвання договору|Die Kündigung muss schriftlich erfolgen.|Звільнення має бути оформлене письмово.
+die|Besprechung|Besprechungen|нарада|Die Besprechung dauert höchstens eine Stunde.|Нарада триває щонайбільше годину.
+die|Aufgabe|Aufgaben|завдання|Diese Aufgabe ist schwieriger als gedacht.|Це завдання складніше, ніж здавалося.
+die|Verantwortung|Verantwortungen|відповідальність|Sie übernimmt gern Verantwortung.|Вона охоче бере на себе відповідальність.
+die|Fähigkeit|Fähigkeiten|здібність, уміння|Diese Fähigkeit ist im Beruf wichtig.|Це вміння важливе в професії.
+die|Überstunde|Überstunden|понаднормова година|Er macht jede Woche Überstunden.|Він щотижня працює понаднормово.
+der|Erfolg|Erfolge|успіх|Der Erfolg kam nicht über Nacht.|Успіх прийшов не за одну ніч.
+`],
+  ['b1-office', 'Установи й документи', `
+die|Behörde|Behörden|державна установа|Die Behörde ist freitags geschlossen.|Ця установа зачинена щоп’ятниці.
+der|Antrag|Anträge|заява, клопотання|Den Antrag können Sie online stellen.|Заяву можна подати онлайн.
+das|Formular|Formulare|бланк, формуляр|Füllen Sie bitte dieses Formular aus.|Заповніть, будь ласка, цей бланк.
+die|Unterschrift|Unterschriften|підпис|Hier fehlt noch Ihre Unterschrift.|Тут ще бракує вашого підпису.
+der|Ausweis|Ausweise|посвідчення|Haben Sie Ihren Ausweis dabei?|Ваше посвідчення при вас?
+die|Genehmigung|Genehmigungen|дозвіл|Ohne Genehmigung darf man hier nicht bauen.|Без дозволу тут не можна будувати.
+die|Versicherung|Versicherungen|страхування, страховка|Die Versicherung übernimmt die Kosten.|Страхова покриває витрати.
+die|Bescheinigung|Bescheinigungen|довідка|Ich brauche eine Bescheinigung vom Arzt.|Мені потрібна довідка від лікаря.
+die|Frist|Fristen|термін, строк|Die Frist endet am Montag.|Термін спливає в понеділок.
+die|Gebühr|Gebühren|збір, плата|Die Gebühr beträgt dreißig Euro.|Збір становить тридцять євро.
+die|Anmeldung|Anmeldungen|реєстрація|Die Anmeldung ist nur online möglich.|Реєстрація можлива лише онлайн.
+das|Konto|Konten|рахунок (у банку)|Ich möchte ein Konto eröffnen.|Я хочу відкрити рахунок.
+die|Steuer|Steuern|податок|Die Steuern sind dieses Jahr gestiegen.|Цього року податки зросли.
+der|Aufenthalt|Aufenthalte|перебування|Wie lange dauert Ihr Aufenthalt?|Як довго триватиме ваше перебування?
+die|Staatsangehörigkeit|Staatsangehörigkeiten|громадянство|Welche Staatsangehörigkeit haben Sie?|Яке у вас громадянство?
+die|Unterlagen|nur Plural|документи, папери|Bringen Sie alle Unterlagen mit.|Принесіть із собою всі документи.
+`],
+  ['b1-society', 'Суспільство', `
+die|Gesellschaft|Gesellschaften|суспільство|Unsere Gesellschaft verändert sich schnell.|Наше суспільство швидко змінюється.
+die|Bevölkerung|Bevölkerungen|населення|Die Bevölkerung wächst seit Jahren.|Населення зростає вже багато років.
+die|Wahl|Wahlen|вибір, вибори|Die nächste Wahl findet im Herbst statt.|Наступні вибори відбудуться восени.
+das|Recht|Rechte|право|Jedes Kind hat das Recht auf Bildung.|Кожна дитина має право на освіту.
+die|Pflicht|Pflichten|обов’язок|Das ist nicht meine Pflicht.|Це не мій обов’язок.
+die|Freiheit|Freiheiten|свобода|Freiheit bedeutet für jeden etwas anderes.|Свобода для кожного означає щось своє.
+die|Meinung|Meinungen|думка|Meiner Meinung nach ist das falsch.|На мою думку, це неправильно.
+die|Bildung|–|освіта|Bildung ist der Schlüssel zum Erfolg.|Освіта — ключ до успіху.
+das|Ehrenamt|Ehrenämter|волонтерська діяльність|Sein Ehrenamt macht ihm viel Freude.|Волонтерство приносить йому багато радості.
+der|Verein|Vereine|товариство, клуб|Sie spielt Fußball in einem Verein.|Вона грає у футбол у клубі.
+die|Unterstützung|Unterstützungen|підтримка|Vielen Dank für Ihre Unterstützung!|Щиро дякую за вашу підтримку!
+die|Entscheidung|Entscheidungen|рішення|Diese Entscheidung war nicht leicht.|Це рішення було нелегким.
+die|Entwicklung|Entwicklungen|розвиток|Wir beobachten die Entwicklung genau.|Ми уважно стежимо за розвитком подій.
+die|Herkunft|Herkünfte|походження|Die Herkunft spielt hier keine Rolle.|Походження тут не має значення.
+die|Gewohnheit|Gewohnheiten|звичка|Alte Gewohnheiten ändert man nur langsam.|Старі звички змінюються лише поволі.
+der|Unterschied|Unterschiede|різниця|Der Unterschied ist kaum zu sehen.|Різницю майже не видно.
+`],
+  ['b1-environment', 'Довкілля', `
+die|Umwelt|Umwelten|довкілля|Plastik schadet der Umwelt.|Пластик шкодить довкіллю.
+der|Klimawandel|–|зміна клімату|Der Klimawandel betrifft uns alle.|Зміна клімату стосується нас усіх.
+die|Energie|Energien|енергія|Wir müssen mehr Energie sparen.|Ми мусимо більше заощаджувати енергію.
+der|Strom|Ströme|електрика, струм|Der Strom ist seit gestern weg.|Електрики немає від учора.
+der|Abfall|Abfälle|відходи, сміття|Jeder Haushalt produziert viel Abfall.|Кожне господарство створює багато відходів.
+die|Verschmutzung|Verschmutzungen|забруднення|Die Verschmutzung der Meere nimmt zu.|Забруднення морів зростає.
+das|Kraftwerk|Kraftwerke|електростанція|Das alte Kraftwerk wurde geschlossen.|Стару електростанцію закрили.
+die|Heizung|Heizungen|опалення|Die Heizung funktioniert seit Tagen nicht.|Опалення не працює вже кілька днів.
+die|Landwirtschaft|–|сільське господарство|Die Landwirtschaft leidet unter der Trockenheit.|Сільське господарство потерпає від посухи.
+die|Ernte|Ernten|урожай|Die Ernte war dieses Jahr schlecht.|Урожай цього року був поганий.
+das|Gewitter|Gewitter|гроза|Das Gewitter kam völlig überraschend.|Гроза прийшла зовсім несподівано.
+die|Überschwemmung|Überschwemmungen|повінь|Nach dem Regen gab es Überschwemmungen.|Після дощу були повені.
+die|Pflanze|Pflanzen|рослина|Diese Pflanze braucht wenig Licht.|Ця рослина потребує мало світла.
+der|Schutz|–|захист|Der Schutz der Natur geht alle an.|Захист природи стосується всіх.
+die|Ursache|Ursachen|причина|Die Ursache ist noch unbekannt.|Причина ще невідома.
+die|Folge|Folgen|наслідок|Die Folgen sind noch nicht klar.|Наслідки ще не зрозумілі.
+`],
+  ['b1-media', 'Медіа і технології', `
+die|Nachricht|Nachrichten|новина, повідомлення|Hast du meine Nachricht gelesen?|Ти прочитав моє повідомлення?
+die|Sendung|Sendungen|передача|Die Sendung läuft jeden Freitag.|Ця передача йде щоп’ятниці.
+die|Werbung|Werbungen|реклама|Die Werbung unterbricht ständig den Film.|Реклама постійно перериває фільм.
+der|Bildschirm|Bildschirme|екран|Ich sitze zu lange vor dem Bildschirm.|Я задовго сиджу перед екраном.
+das|Gerät|Geräte|пристрій|Schalten Sie bitte das Gerät aus.|Вимкніть, будь ласка, пристрій.
+die|Datei|Dateien|файл|Ich kann die Datei nicht öffnen.|Я не можу відкрити файл.
+das|Passwort|Passwörter|пароль|Ich habe mein Passwort vergessen.|Я забув свій пароль.
+der|Zugang|Zugänge|доступ|Der Zugang zum Internet ist kostenlos.|Доступ до інтернету безкоштовний.
+die|Verbindung|Verbindungen|з’єднання, зв’язок|Die Verbindung ist hier sehr schlecht.|Зв’язок тут дуже поганий.
+die|Umfrage|Umfragen|опитування|Laut einer Umfrage lesen junge Leute weniger.|Згідно з опитуванням, молодь читає менше.
+der|Zuschauer|Zuschauer|глядач|Die Zuschauer waren begeistert.|Глядачі були в захваті.
+das|Netzwerk|Netzwerke|мережа|Soziale Netzwerke verändern unseren Alltag.|Соціальні мережі змінюють наш побут.
+die|Erfindung|Erfindungen|винахід|Das Rad war eine geniale Erfindung.|Колесо було геніальним винаходом.
+die|Forschung|Forschungen|дослідження|Die Forschung braucht mehr Geld.|Наука потребує більше грошей.
+der|Vorteil|Vorteile|перевага|Das hat Vorteile und Nachteile.|Це має переваги й недоліки.
+der|Nachteil|Nachteile|недолік|Der einzige Nachteil ist der Preis.|Єдиний недолік — ціна.
+`],
+  ['b1-feelings', 'Почуття і стосунки', `
+das|Gefühl|Gefühle|почуття|Ich habe ein gutes Gefühl dabei.|У мене щодо цього добре відчуття.
+die|Angst|Ängste|страх|Er hat Angst vor großen Hunden.|Він боїться великих собак.
+die|Freude|Freuden|радість|Die Freude war riesig.|Радість була величезна.
+die|Enttäuschung|Enttäuschungen|розчарування|Man konnte ihre Enttäuschung sehen.|Було видно її розчарування.
+die|Hoffnung|Hoffnungen|надія|Wir geben die Hoffnung nicht auf.|Ми не втрачаємо надії.
+das|Vertrauen|–|довіра|Vertrauen wächst langsam.|Довіра зростає повільно.
+die|Beziehung|Beziehungen|стосунки|Ihre Beziehung hält schon zehn Jahre.|Їхні стосунки тривають уже десять років.
+der|Streit|Streite|сварка|Der Streit begann wegen einer Kleinigkeit.|Сварка почалася через дрібницю.
+das|Verhalten|–|поведінка|Sein Verhalten war nicht in Ordnung.|Його поведінка була неприйнятною.
+die|Eigenschaft|Eigenschaften|риса, властивість|Geduld ist eine seltene Eigenschaft.|Терпіння — рідкісна риса.
+die|Geduld|–|терпіння|Mit Kindern braucht man viel Geduld.|З дітьми потрібно багато терпіння.
+der|Mut|–|сміливість|Dafür braucht man viel Mut.|Для цього потрібно багато сміливості.
+die|Sehnsucht|Sehnsüchte|туга|Die Sehnsucht nach zu Hause blieb.|Туга за домом залишилася.
+die|Erinnerung|Erinnerungen|спогад|Das ist meine schönste Erinnerung.|Це мій найкращий спогад.
+der|Rat|Ratschläge|порада|Darf ich dir einen Rat geben?|Можна дати тобі пораду?
+das|Missverständnis|Missverständnisse|непорозуміння|Das war nur ein Missverständnis.|Це було лише непорозуміння.
+`],
+  ['b1-verbs', 'Дієслова B1', `
+-|sich bewerben|bewirbt sich, bewarb sich, hat sich beworben|подаватися на роботу (um + Akk.)|Sie bewirbt sich um eine neue Stelle.|Вона подається на нову посаду.
+-|sich erinnern|erinnert sich, erinnerte sich, hat sich erinnert|пам’ятати, згадувати (an + Akk.)|Erinnerst du dich an unseren ersten Tag?|Пам’ятаєш наш перший день?
+-|sich freuen|freut sich, freute sich, hat sich gefreut|радіти (über, auf + Akk.)|Ich freue mich auf das Wochenende.|Я з нетерпінням чекаю вихідних.
+-|sich kümmern|kümmert sich, kümmerte sich, hat sich gekümmert|дбати (um + Akk.)|Er kümmert sich um seine kranke Mutter.|Він дбає про свою хвору маму.
+-|sich gewöhnen|gewöhnt sich, gewöhnte sich, hat sich gewöhnt|звикати (an + Akk.)|Man gewöhnt sich an alles.|До всього звикаєш.
+-|sich entscheiden|entscheidet sich, entschied sich, hat sich entschieden|вирішувати, обирати (für + Akk.)|Ich habe mich für den roten Mantel entschieden.|Я вибрав червоне пальто.
+-|sich beschweren|beschwert sich, beschwerte sich, hat sich beschwert|скаржитися (über + Akk.)|Der Gast beschwert sich über das Essen.|Гість скаржиться на їжу.
+-|teilnehmen|nimmt teil, nahm teil, hat teilgenommen|брати участь (an + Dat.)|Zwanzig Personen nehmen am Kurs teil.|У курсі беруть участь двадцять осіб.
+-|vorschlagen|schlägt vor, schlug vor, hat vorgeschlagen|пропонувати|Ich schlage eine kurze Pause vor.|Я пропоную коротку перерву.
+-|ablehnen|lehnt ab, lehnte ab, hat abgelehnt|відхиляти|Die Firma hat den Vorschlag abgelehnt.|Фірма відхилила пропозицію.
+-|vermeiden|vermeidet, vermied, hat vermieden|уникати|Diesen Fehler kann man leicht vermeiden.|Цієї помилки легко уникнути.
+-|entwickeln|entwickelt, entwickelte, hat entwickelt|розробляти, розвивати|Das Team entwickelt eine neue App.|Команда розробляє новий застосунок.
+-|behaupten|behauptet, behauptete, hat behauptet|стверджувати|Er behauptet, dass er nichts wusste.|Він стверджує, що нічого не знав.
+-|überzeugen|überzeugt, überzeugte, hat überzeugt|переконувати|Deine Argumente überzeugen mich nicht.|Твої аргументи мене не переконують.
+-|sich leisten|leistet sich, leistete sich, hat sich geleistet|дозволяти собі (фінансово)|Ein Auto kann ich mir nicht leisten.|Я не можу дозволити собі авто.
+-|verzichten|verzichtet, verzichtete, hat verzichtet|відмовлятися, обходитися без (auf + Akk.)|Sie verzichtet seit einem Jahr auf Fleisch.|Вона вже рік не їсть м’яса.
+-|erlauben|erlaubt, erlaubte, hat erlaubt|дозволяти|Meine Eltern haben mir das nie erlaubt.|Мої батьки ніколи мені цього не дозволяли.
+-|verbieten|verbietet, verbot, hat verboten|забороняти|Das Rauchen ist hier verboten.|Курити тут заборонено.
+-|verbessern|verbessert, verbesserte, hat verbessert|покращувати|Ich möchte meine Aussprache verbessern.|Я хочу покращити свою вимову.
+-|beeinflussen|beeinflusst, beeinflusste, hat beeinflusst|впливати|Das Wetter beeinflusst meine Laune.|Погода впливає на мій настрій.
+`],
+  ['b1-adjectives', 'Прикметники B1', `
+-|zuverlässig|zuverlässiger, am zuverlässigsten|надійний|Unsere neue Kollegin ist sehr zuverlässig.|Наша нова колега дуже надійна.
+-|neugierig|neugieriger, am neugierigsten|допитливий, цікавий|Kinder sind von Natur aus neugierig.|Діти допитливі від природи.
+-|ehrlich|ehrlicher, am ehrlichsten|чесний|Sei bitte ehrlich zu mir!|Будь зі мною чесним!
+-|enttäuscht|enttäuschter, am enttäuschtesten|розчарований|Wir waren vom Ergebnis enttäuscht.|Ми були розчаровані результатом.
+-|aufgeregt|aufgeregter, am aufgeregtesten|схвильований|Vor der Prüfung war sie aufgeregt.|Перед іспитом вона хвилювалася.
+-|zufrieden|zufriedener, am zufriedensten|задоволений|Der Kunde ist mit allem zufrieden.|Клієнт усім задоволений.
+-|selbstständig|selbstständiger, am selbstständigsten|самостійний|Sie arbeitet seit Mai selbstständig.|Від травня вона працює сама на себе.
+-|notwendig|notwendiger, am notwendigsten|необхідний|Eine Anmeldung ist nicht notwendig.|Реєструватися не обов’язково.
+-|gefährlich|gefährlicher, am gefährlichsten|небезпечний|Diese Kreuzung ist besonders gefährlich.|Це перехрестя особливо небезпечне.
+-|gemeinsam||спільний, разом|Wir haben viele gemeinsame Freunde.|У нас багато спільних друзів.
+-|öffentlich||громадський, публічний|Ich fahre mit öffentlichen Verkehrsmitteln.|Я їжджу громадським транспортом.
+-|günstig|günstiger, am günstigsten|вигідний, недорогий|Das war ein günstiges Angebot.|Це була вигідна пропозиція.
+-|kompliziert|komplizierter, am kompliziertesten|складний|Die Anleitung ist unnötig kompliziert.|Інструкція надміру складна.
+-|vernünftig|vernünftiger, am vernünftigsten|розсудливий|Das klingt nach einer vernünftigen Lösung.|Це схоже на розумне рішення.
+-|verantwortlich||відповідальний|Wer ist für das Projekt verantwortlich?|Хто відповідає за проєкт?
+-|überrascht|überraschter, am überraschtesten|здивований|Alle waren von der Nachricht überrascht.|Усіх здивувала ця новина.
+`],
+  ['b1-connectors', 'Сполучники і вставні слова', `
+-|trotzdem||попри це, все одно|Es regnet, trotzdem gehe ich joggen.|Іде дощ, але я все одно йду бігати.
+-|deshalb||тому|Ich war krank, deshalb blieb ich zu Hause.|Я хворів, тому залишився вдома.
+-|außerdem||крім того|Außerdem brauchen wir noch Milch.|Крім того, нам ще потрібне молоко.
+-|obwohl||хоча|Er arbeitet, obwohl er Urlaub hat.|Він працює, хоча у нього відпустка.
+-|während||під час; тоді як|Während des Films hat er geschlafen.|Під час фільму він спав.
+-|seitdem||відтоді|Seitdem habe ich ihn nicht gesehen.|Відтоді я його не бачив.
+-|sobald||щойно, як тільки|Ich rufe an, sobald ich da bin.|Я зателефоную, щойно буду на місці.
+-|jedoch||однак|Der Plan ist gut, jedoch sehr teuer.|План добрий, однак дуже дорогий.
+-|allerdings||щоправда|Das Zimmer ist schön, allerdings etwas laut.|Кімната гарна, щоправда, трохи гучна.
+-|einerseits … andererseits||з одного боку … з іншого|Einerseits möchte ich reisen, andererseits fehlt mir das Geld.|З одного боку, я хочу подорожувати, з іншого — бракує грошей.
+-|sowohl … als auch||як …, так і …|Sie spricht sowohl Deutsch als auch Englisch.|Вона розмовляє як німецькою, так і англійською.
+-|weder … noch||ні …, ні …|Ich trinke weder Kaffee noch Tee.|Я не п’ю ні кави, ні чаю.
+-|je … desto||що …, то …|Je mehr ich übe, desto besser spreche ich.|Що більше я вправляюся, то краще говорю.
+-|im Gegensatz zu||на відміну від|Im Gegensatz zu mir kocht er gern.|На відміну від мене, він любить готувати.
+-|zum Beispiel||наприклад|Ich mag Obst, zum Beispiel Äpfel.|Я люблю фрукти, наприклад яблука.
+-|anscheinend||очевидно, мабуть|Anscheinend hat niemand den Brief gelesen.|Мабуть, ніхто не прочитав листа.
+`],
 ];
 
-export const TOPICS = RAW.map(([id, title]) => ({ id, title }));
+export const TOPICS = RAW.map(([id, title]) => ({ id, title, level: id.startsWith('b1-') ? 'B1' : 'A1–A2' }));
 
 export const WORDS = RAW.flatMap(([topic, , text]) =>
   text.trim().split('\n').map((line) => {
