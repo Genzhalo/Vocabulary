@@ -300,7 +300,7 @@ die|Zitrone|Zitronen|лимон: Zitrone
 =können: kannst, könnt, könnte, könnten, konnten
 =müssen: musst, müsst, müsste, müssten, mussten
 =wollen: willst, wollten
-=wissen: weißt, wisst, wussten
+=wissen: Wissen, weißt, wisst, wussten
 =nehmen: nimmst
 =lesen: liest
 =essen: isst
@@ -771,9 +771,10 @@ function build() {
     } else {
       const [article, de, forms, uk] = head.split('|');
       entry = { article: article === '-' ? '' : article, de, forms, uk };
-      // Якщо слово згодом з’явилося у words.js, беремо статтю звідти, щоб його не зберегли двічі.
+      // Якщо слово згодом з’явилося у words.js, беремо статтю звідти, щоб його не зберегли двічі,
+      // але лишаємо тутешній переклад: він пояснює слово саме для читання.
       const same = known.get(de);
-      if (same?.article === entry.article) entry = same;
+      if (same?.article === entry.article) entry = { ...same, uk };
       else entries.push(entry);
     }
     const surfaces = split < 0 ? [entry.de] : line.slice(split + 2).split(', ');
