@@ -12,7 +12,10 @@ function cleanMap(map, isValid) {
 
 const isOwnWord = (w) =>
   isObject(w) && [w.id, w.article, w.de, w.forms, w.uk, w.ex, w.exUk].every(isText) &&
-  w.id.startsWith('own-') && w.de !== '' && w.uk !== '' && ['', 'der', 'die', 'das'].includes(w.article);
+  (w.seen === undefined || isText(w.seen)) && w.id.startsWith('own-') && w.de !== '' && w.uk !== '' && ['', 'der', 'die', 'das'].includes(w.article);
+
+const isOwnText = (t) =>
+  isObject(t) && [t.id, t.title, t.body].every(isText) && t.id.startsWith('text-') && t.body !== '';
 
 /** Приводить будь-які дані (з пам’яті чи з файлу) до правильної форми. */
 export function normalize(data) {
@@ -22,6 +25,9 @@ export function normalize(data) {
     articles: cleanMap(source.articles, (a) => isObject(a) && isCount(a.right) && isCount(a.wrong)),
     days: cleanMap(source.days, isCount),
     own: Array.isArray(source.own) ? source.own.filter(isOwnWord).map((w) => ({ ...w, topic: 'own' })) : [],
+    texts: Array.isArray(source.texts) ? source.texts.filter(isOwnText) : [],
+    saved: Array.isArray(source.saved) ? source.saved.filter(isText) : [], // слова зі словника застосунку, які додано до «Моїх слів»
+    read: cleanMap(source.read, (v) => v === true),
     topic: isText(source.topic) ? source.topic : 'all',
     direction: source.direction === 'uk' ? 'uk' : 'de',
   };
