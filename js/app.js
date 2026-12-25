@@ -58,22 +58,30 @@ const wordsCount = (n) => count(n, 'слово', 'слова', 'слів');
 const daysCount = (n) => count(n, 'день', 'дні', 'днів');
 
 const allWords = () => [...WORDS, ...state.own];
+const LEVELS = [
+  { id: 'level-a', title: 'Усі теми A1–A2', level: 'A1–A2' },
+  { id: 'level-b1', title: 'Усі теми B1', level: 'B1' },
+].map((l) => ({ ...l, topics: TOPICS.filter((t) => t.level === l.level) }));
+
 const myWords = () => [...state.own, ...WORDS.filter((w) => state.saved.includes(w.id))];
 
 function topicWords(id) {
   if (id === 'all') return allWords();
+  const level = LEVELS.find((l) => l.id === id);
+  if (level) return level.topics.flatMap((t) => topicWords(t.id));
   return id === 'own' ? myWords() : WORDS.filter((w) => w.topic === id);
 }
 const hasGender = (w) => w.article !== '' && w.forms !== 'nur Plural';
 const isLearned = (w) => (state.cards[w.id]?.box ?? 0) >= LEARNED_BOX;
 const fullForm = (w) => (w.article ? `${w.article} ${w.de}` : w.de);
 
-function topics() {
-  return myWords().length ? [...TOPICS, { id: 'own', title: 'Мої слова' }] : TOPICS;
+function generalTopics() {
+  const all = { id: 'all', title: 'Усі слова' };
+  return myWords().length ? [all, { id: 'own', title: 'Мої слова' }] : [all];
 }
 
 function currentTopic() {
-  return topics().find((t) => t.id === state.topic) ?? { id: 'all', title: 'Усі теми' };
+  return [...generalTopics(), ...LEVELS, ...TOPICS].find((t) => t.id === state.topic) ?? LEVELS[0];
 }
 
 function removeOwnWord(word) {
@@ -235,7 +243,11 @@ function home() {
       mode('#/grammar', 'Граматика', `${count(LESSONS.length, 'урок', 'уроки', 'уроків')} із вправами`)),
     h('h2', {}, 'Теми'),
     h('p', { class: 'note' }, 'Число показує, скільки слів уже вивчено.'),
-    h('ul', { class: 'topics' }, [{ id: 'all', title: 'Усі теми' }, ...topics()].map(topicRow)));
+    h('ul', { class: 'topics' }, generalTopics().map(topicRow)),
+    LEVELS.flatMap((level) => [
+      h('h3', {}, `Рівень ${level.level}`),
+      h('ul', { class: 'topics' }, [level, ...level.topics].map(topicRow)),
+    ]));
 }
 
 // ---------- Флеш-картки ----------
@@ -463,19 +475,24 @@ function sentencesSession() {
 /** «Ich *bin* müde» → текст, у якому «bin» виділено. */
 const rich = (text) => text.split('*').map((part, i) => (i % 2 ? h('strong', {}, part) : part));
 
+function lessonRow(lesson) {
+  const best = state.grammar[lesson.id];
+  return h('li', {}, h('a', { href: `#/grammar/${lesson.id}` },
+    h('span', { class: 'text-title', lang: 'de' }, lesson.title),
+    h('span', { class: 'text-note' }, `${lesson.titleUk}, ${lesson.level}`),
+    best === undefined ? null : h('span', { class: 'text-done' }, `${best} / ${lesson.quiz.length}`)));
+}
+
 function grammarList() {
   show(
     h('header', { class: 'page-header' },
       h('h1', {}, 'Граматика'),
       h('a', { class: 'secondary', href: '#/' }, 'На головну')),
     h('p', { class: 'note' }, 'Число показує твій найкращий результат у вправах.'),
-    h('ul', { class: 'texts' }, LESSONS.map((lesson) => {
-      const best = state.grammar[lesson.id];
-      return h('li', {}, h('a', { href: `#/grammar/${lesson.id}` },
-        h('span', { class: 'text-title', lang: 'de' }, lesson.title),
-        h('span', { class: 'text-note' }, `${lesson.titleUk}, ${lesson.level}`),
-        best === undefined ? null : h('span', { class: 'text-done' }, `${best} / ${lesson.quiz.length}`)));
-    })));
+    ['A1–A2', 'B1'].flatMap((level) => [
+      h('h2', {}, `Рівень ${level}`),
+      h('ul', { class: 'texts' }, LESSONS.filter((l) => (l.level === 'B1') === (level === 'B1')).map(lessonRow)),
+    ]));
 }
 
 function lessonBlock(block) {

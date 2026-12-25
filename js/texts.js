@@ -188,6 +188,114 @@ Nach der Prüfung gibt sie ihm die kleine Geige. | Після іспиту во�
 „Für Ihre ersten Schüler“, sagt sie. | «Для ваших перших учнів», — каже вона.
 `],
   ]),
+  article('homeoffice', 'B1', 'Arbeiten von zu Hause', 'Робота з дому', `
+Früher fuhr Katrin jeden Morgen eine Stunde mit dem Zug ins Büro. | Раніше Катрін щоранку їхала годину поїздом до офісу.
+Heute steht ihr Schreibtisch im Schlafzimmer. | Сьогодні її письмовий стіл стоїть у спальні.
+Seit zwei Jahren arbeitet sie an drei Tagen pro Woche von zu Hause. | Уже два роки вона три дні на тиждень працює з дому.
+
+Die Vorteile liegen auf der Hand. | Переваги очевидні.
+Sie spart Zeit und Geld, und sie kann sich besser konzentrieren. | Вона заощаджує час і гроші та може краще зосередитися.
+Außerdem isst sie mittags mit ihren Kindern, was ihr besonders wichtig ist. | Крім того, вона обідає з дітьми, що для неї особливо важливо.
+
+Trotzdem ist nicht alles einfach. | І все ж не все просто.
+Katrin vermisst die Gespräche mit den Kollegen in der Kaffeepause. | Катрін бракує розмов із колегами під час перерви на каву.
+Manchmal arbeitet sie abends weiter, obwohl sie eigentlich frei hat. | Іноді ввечері вона працює далі, хоча насправді вже вільна.
+„Wenn das Büro nur zwei Schritte entfernt ist, fällt es schwer, Feierabend zu machen“, sagt sie. | «Коли офіс лише за два кроки, важко закінчити робочий день», — каже вона.
+
+Deshalb hat sie sich eine Regel gegeben. | Тому вона встановила собі правило.
+Um sechs Uhr klappt sie den Computer zu und geht eine Runde spazieren. | О шостій вона закриває комп’ютер і йде трохи прогулятися.
+„Das ist mein neuer Heimweg“, erklärt sie und lacht. | «Це моя нова дорога додому», — пояснює вона і сміється.
+`),
+  article('foodsharing', 'B1', 'Zu gut für den Müll', 'Надто добре для смітника', `
+Es ist kurz nach acht, und die Bäckerei schließt gerade. | Щойно минула восьма, і пекарня саме зачиняється.
+In den Regalen liegen noch dreißig Brötchen und fünf Brote. | На полицях ще лежать тридцять булочок і п’ять хлібин.
+Früher wurden sie weggeworfen. | Раніше їх викидали.
+Heute werden sie von Emre abgeholt. | Сьогодні їх забирає Емре.
+
+Emre ist Student und engagiert sich in einem Verein, der Lebensmittel rettet. | Емре — студент і бере участь у роботі товариства, яке рятує продукти.
+Zweimal pro Woche fährt er mit dem Fahrrad zu Geschäften, die ihm unverkaufte Waren geben. | Двічі на тиждень він їздить велосипедом до магазинів, які віддають йому непродані товари.
+Danach verteilt er alles an Nachbarn und Familien, die wenig Geld haben. | Потім він роздає все сусідам і родинам, які мають мало грошей.
+
+„Am Anfang haben manche Leute gedacht, dass sie mir etwas wegnehmen“, erzählt er. | «Спочатку дехто думав, що щось у мене забирає», — розповідає він.
+„Aber es geht nicht nur um Armut, sondern auch um Respekt vor dem Essen.“ | «Але йдеться не лише про бідність, а й про повагу до їжі».
+
+In vielen Haushalten landet zu viel im Müll. | У багатьох домах забагато їжі потрапляє у смітник.
+Dabei könnte man das oft leicht vermeiden. | Хоча цього часто можна легко уникнути.
+Emre empfiehlt, vor dem Einkaufen in den Kühlschrank zu schauen und eine Liste zu schreiben. | Емре радить перед покупками зазирнути в холодильник і написати список.
+„Und wenn ein Joghurt einen Tag zu alt ist, sollte man erst einmal daran riechen.“ | «А якщо йогурт прострочений на один день, варто спершу його понюхати».
+`),
+  article('dialekt', 'B1', 'Verstehen Sie Dialekt?', 'Ви розумієте діалект?', `
+Als Maksym nach Österreich zog, hatte er schon zwei Jahre Deutsch gelernt. | Коли Максим переїхав до Австрії, він уже два роки вчив німецьку.
+Er fühlte sich gut vorbereitet. | Він почувався добре підготовленим.
+Doch am ersten Arbeitstag verstand er fast kein Wort. | Проте першого робочого дня він не зрозумів майже ні слова.
+
+„Magst a Semmel?“, fragte ihn ein Kollege. | «Хочеш булочку?» — запитав його колега.
+Maksym wusste nicht, dass eine Semmel ein Brötchen ist. | Максим не знав, що «Semmel» — це булочка.
+Er kannte auch nicht das Wort „Jänner“, das man in Österreich statt „Januar“ sagt. | Не знав він і слова «Jänner», яке в Австрії кажуть замість «Januar».
+
+Zuerst war er enttäuscht und schämte sich sogar ein wenig. | Спершу він був розчарований і навіть трохи соромився.
+Dann bat er seine Kollegen, langsamer zu sprechen und ihm neue Wörter zu erklären. | Потім він попросив колег говорити повільніше й пояснювати йому нові слова.
+Die meisten freuten sich über sein Interesse. | Більшість зраділа його зацікавленню.
+
+Nach einigen Monaten hatte er ein kleines Heft voller Ausdrücke gesammelt. | За кілька місяців він зібрав маленький зошит, повний висловів.
+Heute sagt er selbst „Servus“, wenn er ins Büro kommt. | Сьогодні він сам каже «Servus», коли заходить до офісу.
+Er meint: „Eine Sprache lernt man nicht nur aus Büchern, sondern vor allem von Menschen.“ | Він вважає: «Мову вчать не лише з книжок, а передусім від людей».
+`),
+  book('brief', 'B1', 'Der Brief ohne Absender', 'Лист без відправника', [
+    ['Ein seltsamer Fund', 'Дивна знахідка', `
+Als Nina die alte Kommode kaufte, wollte sie nur Platz für ihre Pullover. | Коли Ніна купувала старий комод, вона хотіла лише місця для своїх светрів.
+Der Verkäufer auf dem Flohmarkt hatte zwanzig Euro verlangt, und das war günstig. | Продавець на блошиному ринку попросив двадцять євро, і це було недорого.
+
+Zu Hause merkte sie, dass sich die unterste Schublade nicht ganz schließen ließ. | Удома вона помітила, що найнижча шухляда не зачиняється до кінця.
+Sie zog sie heraus und fand dahinter einen Umschlag. | Вона витягла її та знайшла за нею конверт.
+Er war gelb vor Alter und nie geöffnet worden. | Він пожовк від старості, і його ніколи не відкривали.
+Auf der Vorderseite stand nur: „Für Clara“. | На лицьовому боці було написано лише: «Для Клари».
+
+Nina zögerte. | Ніна завагалася.
+Durfte man einen fremden Brief lesen, auch wenn er sehr alt war? | Чи можна читати чужий лист, навіть якщо він дуже старий?
+Schließlich siegte die Neugier. | Зрештою перемогла цікавість.
+`],
+    ['Für Clara', 'Для Клари', `
+„Liebe Clara“, begann der Brief, „wenn du das liest, bin ich schon in Triest.“ | «Люба Кларо, — починався лист, — коли ти це читатимеш, я вже буду в Трієсті».
+„Ich warte dort bis zum Ende des Sommers auf dich.“ | «Я чекатиму на тебе там до кінця літа».
+„Wenn du nicht kommst, werde ich verstehen, dass du dich anders entschieden hast.“ | «Якщо ти не приїдеш, я зрозумію, що ти вирішила інакше».
+„Dein Anton. Mai 1961.“ | «Твій Антон. Травень 1961 року».
+
+Nina las den Brief dreimal. | Ніна прочитала лист тричі.
+Clara hatte ihn offenbar nie bekommen. | Клара, очевидно, так його й не отримала.
+Vielleicht hatte sie ihr ganzes Leben lang geglaubt, dass Anton sie einfach verlassen hatte. | Можливо, вона все життя вважала, що Антон її просто покинув.
+Der Gedanke ließ Nina nicht mehr los. | Ця думка більше не відпускала Ніну.
+`],
+    ['Die Suche', 'Пошуки', `
+Am nächsten Samstag ging Nina wieder auf den Flohmarkt. | Наступної суботи Ніна знову пішла на блошиний ринок.
+Der Verkäufer erinnerte sich an die Kommode. | Продавець пам’ятав комод.
+„Die stammt aus einem Haus in der Mozartstraße“, sagte er. | «Він із будинку на Моцартштрасе», — сказав він.
+„Die Besitzerin ist ins Altersheim gezogen.“ | «Власниця переїхала до будинку для літніх людей».
+
+Nina rief in drei Altersheimen an, bevor sie Glück hatte. | Ніна зателефонувала до трьох таких будинків, перш ніж їй пощастило.
+„Ja, bei uns wohnt eine Clara“, sagte eine freundliche Stimme. | «Так, у нас живе одна Клара», — сказав привітний голос.
+„Sie bekommt selten Besuch. Kommen Sie doch am Sonntag vorbei!“ | «До неї рідко хтось приходить. Завітайте в неділю!»
+
+In der Nacht davor konnte Nina kaum schlafen. | У ніч перед цим Ніна майже не могла спати.
+Was wäre, wenn der Brief alte Wunden öffnete? | А що, як лист відкриє старі рани?
+`],
+    ['Triest', 'Трієст', `
+Clara saß am Fenster und trug eine blaue Strickjacke. | Клара сиділа біля вікна у синій в’язаній кофті.
+Als sie die Schrift auf dem Umschlag sah, wurde sie ganz still. | Побачивши почерк на конверті, вона зовсім затихла.
+Sie las langsam, und danach schaute sie lange in den Garten. | Вона читала повільно, а потім довго дивилася в сад.
+
+„Mein Vater hat den Brief wohl versteckt“, sagte sie schließlich. | «Мабуть, лист сховав мій батько», — сказала вона нарешті.
+„Er konnte Anton nie leiden.“ | «Він терпіти не міг Антона».
+Nina wusste nicht, was sie antworten sollte. | Ніна не знала, що відповісти.
+Aber dann begann Clara zu lächeln. | Але потім Клара почала усміхатися.
+
+„Wissen Sie, im August 1961 bin ich trotzdem nach Triest gefahren.“ | «Знаєте, у серпні 1961 року я все одно поїхала до Трієста».
+„Ich hatte keinen Brief, aber ich wusste, dass er das Meer liebte.“ | «Листа я не мала, але знала, що він любить море».
+„Am dritten Tag stand er am Hafen.“ | «На третій день він стояв у порту».
+Sie zeigte auf ein Foto an der Wand: ein junges Paar vor einem weißen Schiff. | Вона показала на фотографію на стіні: молода пара перед білим кораблем.
+„Wir waren zweiundfünfzig Jahre verheiratet.“ | «Ми були одружені п’ятдесят два роки».
+`],
+  ]),
 ];
 
 const parseBody = (body) => body.trim().split('\n\n').map((paragraph) =>

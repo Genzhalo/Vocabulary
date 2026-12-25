@@ -67,6 +67,7 @@ body {
 h1, h2, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
 h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 750; text-wrap: balance; }
 h2 { font-size: 1.25rem; font-weight: 700; margin-top: 1rem; }
+h3 { margin: 0.5rem 0 0; font-size: 1.0625rem; font-weight: 700; }
 ul { list-style: none; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
@@ -319,7 +320,7 @@ progress::-moz-progress-bar { background: var(--das); }
 .lesson-example .link { flex: none; }
 .table-scroll { overflow-x: auto; border-radius: 12px; background: var(--surface); }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+th, td { padding: 0.5rem; text-align: left; vertical-align: top; }
 tr + tr > *, tbody > tr:first-child > * { border-top: 1px solid var(--line); }
 thead th { font-weight: 700; }
 tbody th { font-weight: 400; color: var(--muted); }

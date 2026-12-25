@@ -595,12 +595,135 @@ der|Freitag|Freitage|п’ятниця
 !|Europa|Європа
 !|Berlin|Берлін
 !|Kyjiw|Київ: Kyjiw, Kiew
+
+der|Absender|Absender|відправник
+das|Altersheim|Altersheime|будинок для літніх людей: Altersheim, Altersheimen
+das|Alter|–|вік, старість
+der|Arbeitstag|Arbeitstage|робочий день
+die|Armut|–|бідність
+der|Ausdruck|Ausdrücke|вислів
+die|Bäckerei|Bäckereien|пекарня
+die|Besitzerin|Besitzerinnen|власниця
+der|Dialekt|Dialekte|діалект
+das|Einkaufen|–|покупки
+der|Feierabend|Feierabende|кінець робочого дня (Feierabend machen — закінчити роботу)
+der|Flohmarkt|Flohmärkte|блошиний ринок
+der|Fund|Funde|знахідка
+der|Gedanke|Gedanken|думка
+das|Gespräch|Gespräche|розмова
+das|Glück|–|щастя, удача
+der|Hafen|Häfen|порт
+der|Haushalt|Haushalte|домашнє господарство
+das|Heft|Hefte|зошит
+der|Heimweg|Heimwege|дорога додому
+das|Interesse|Interessen|зацікавлення, інтерес
+der|Jänner|Jänner|січень (в Австрії)
+der|Joghurt|Joghurts|йогурт
+die|Kaffeepause|Kaffeepausen|перерва на каву
+die|Kommode|Kommoden|комод
+die|Lebensmittel|nur Plural|продукти харчування: Lebensmittel, Lebensmitteln
+die|Liebe|–|любов (у листі Liebe … — люба …)
+die|Liste|Listen|список
+die|Neugier|–|цікавість
+das|Paar|Paare|пара
+die|Regel|Regeln|правило
+das|Regal|Regale|полиця, стелаж
+der|Respekt|–|повага
+die|Runde|Runden|коло (eine Runde spazieren — трохи прогулятися)
+das|Schiff|Schiffe|корабель
+die|Schrift|Schriften|почерк, письмо
+der|Schreibtisch|Schreibtische|письмовий стіл
+der|Schritt|Schritte|крок
+die|Schublade|Schubladen|шухляда
+die|Semmel|Semmeln|булочка (в Австрії та Баварії)
+die|Stimme|Stimmen|голос
+die|Strickjacke|Strickjacken|в’язана кофта
+der|Umschlag|Umschläge|конверт
+der|Verkäufer|Verkäufer|продавець
+die|Vorderseite|Vorderseiten|лицьовий бік
+die|Wand|Wände|стіна
+die|Ware|Waren|товар
+die|Wunde|Wunden|рана
+
+-|abholen|holt ab, holte ab, hat abgeholt|забирати
+-|bitten|bittet, bat, hat gebeten|просити
+-|empfehlen|empfiehlt, empfahl, hat empfohlen|радити, рекомендувати
+-|sich engagieren|engagiert sich, engagierte sich, hat sich engagiert|брати активну участь
+-|sich fühlen|fühlt sich, fühlte sich, hat sich gefühlt|почуватися
+-|sich konzentrieren|konzentriert sich, konzentrierte sich, hat sich konzentriert|зосереджуватися
+-|landen|landet, landete, ist gelandet|приземлятися; потрапляти кудись
+-|leiden|leidet, litt, hat gelitten|страждати (nicht leiden können — терпіти не могти)
+-|meinen|meint, meinte, hat gemeint|вважати, мати на увазі
+-|merken|merkt, merkte, hat gemerkt|помічати
+-|retten|rettet, rettete, hat gerettet|рятувати
+-|riechen|riecht, roch, hat gerochen|пахнути; нюхати
+-|sammeln|sammelt, sammelte, hat gesammelt|збирати
+-|sich schämen|schämt sich, schämte sich, hat sich geschämt|соромитися
+-|siegen|siegt, siegte, hat gesiegt|перемагати
+-|sparen|spart, sparte, hat gespart|заощаджувати
+-|spazieren gehen|geht spazieren, ging spazieren, ist spazieren gegangen|гуляти: spazieren
+-|stammen|stammt, stammte, hat gestammt|походити (aus — з)
+-|verlangen|verlangt, verlangte, hat verlangt|вимагати, просити (ціну)
+-|verlassen|verlässt, verließ, hat verlassen|покидати
+-|vermissen|vermisst, vermisste, hat vermisst|сумувати за кимось
+-|verstecken|versteckt, versteckte, hat versteckt|ховати
+-|verteilen|verteilt, verteilte, hat verteilt|роздавати, розподіляти
+-|vorbeikommen|kommt vorbei, kam vorbei, ist vorbeigekommen|заходити в гості: vorbei
+-|vorbereiten|bereitet vor, bereitete vor, hat vorbereitet|готувати
+-|wegnehmen|nimmt weg, nahm weg, hat weggenommen|відбирати
+-|wegwerfen|wirft weg, warf weg, hat weggeworfen|викидати
+-|zögern|zögert, zögerte, hat gezögert|вагатися
+-|zuklappen|klappt zu, klappte zu, hat zugeklappt|закривати (кришку): klappt
+
+-|entfernt||віддалений, на відстані
+-|fremd|fremder, am fremdesten|чужий, незнайомий
+-|freundlich|freundlicher, am freundlichsten|привітний
+-|seltsam|seltsamer, am seltsamsten|дивний
+-|unterste||найнижчий: unterste, untersten
+-|unverkauft||непроданий: unverkaufte, unverkauften
+-|verheiratet||одружений
+-|voll|voller, am vollsten|повний: voller
+-|ganz||увесь, цілий; зовсім: ganze, ganzen, ganzer, ganzes, ganzem
+-|blau||синій, блакитний: blaue, blauem, blaues
+-|weiß||білий; (я, він) знаю, знає — від wissen: weiße, weißen, weißer, weißes, weißem
+-|rot||червоний: rotem, rotes
+-|grün||зелений: grünen, grüner, grünes, grünem
+-|schwarz||чорний: schwarze, schwarzen, schwarzer, schwarzes
+-|gemeinsam||спільний, разом: gemeinsame, gemeinsamen, gemeinsamer, gemeinsames
+-|öffentlich||громадський, публічний: öffentliche, öffentlichen, öffentlicher, öffentliches
+
+-|allem||усьому (vor allem — передусім)
+-|anders||інакше
+-|weiter||далі
+-|dahinter||за цим, позаду
+-|davor||перед цим
+-|dreimal||тричі
+-|heraus||назовні
+-|mittags||опівдні
+-|offenbar||очевидно
+-|schließlich||нарешті, зрештою
+-|zweimal||двічі
+-|zweiundfünfzig||п’ятдесят два
+-|a||діалектне «ein»: a
+
+!|Anton|ім’я
+!|Clara|ім’я
+!|Emre|ім’я
+!|Katrin|ім’я
+!|Maksym|ім’я
+!|Mozartstraße|назва вулиці
+!|Nina|ім’я
+-|servus||привіт або бувай (в Австрії та Баварії)
+!|Triest|Трієст, місто в Італії
 `;
 
 const ADJECTIVE_ENDINGS = ['e', 'en', 'er', 'es', 'em'];
 
 /** Регулярні форми: gehen → gehe, gehst…; Haus → Hauses, Häusern; neu → neue, neuen… */
-function generatedForms({ article, de, forms }) {
+function generatedForms(entry) {
+  const { article } = entry;
+  const de = entry.de.replace(/^sich /, '');
+  const forms = entry.forms.replaceAll(' sich', '');
   if (de.includes(' ')) return [];
   if (article) {
     const genitive = article === 'die' ? [] : [`${de}s`, `${de}es`];
@@ -617,10 +740,11 @@ function generatedForms({ article, de, forms }) {
   if (parts.length === 3) {
     const [present, past, perfect] = parts;
     const participle = perfect.split(' ').at(-1);
-    if (present.includes(' ')) return [participle]; // відокремлюваний префікс: steht … auf
+    if (present.includes(' ')) return [de, participle]; // відокремлюваний префікс: steht … auf
     const stem = de.replace(/e?n$/, '');
     const weak = past.endsWith('te');
     return [
+      de,
       ...['e', 'st', 'est', 't', 'et'].map((ending) => stem + ending),
       present, present.replace(/t$/, 'st'),
       past, ...(weak ? ['n', 'st', 't'] : ['en', 'st', 't']).map((ending) => past + ending),
@@ -647,7 +771,10 @@ function build() {
     } else {
       const [article, de, forms, uk] = head.split('|');
       entry = { article: article === '-' ? '' : article, de, forms, uk };
-      entries.push(entry);
+      // Якщо слово згодом з’явилося у words.js, беремо статтю звідти, щоб його не зберегли двічі.
+      const same = known.get(de);
+      if (same?.article === entry.article) entry = same;
+      else entries.push(entry);
     }
     const surfaces = split < 0 ? [entry.de] : line.slice(split + 2).split(', ');
     for (const surface of surfaces) index.set(surface, entry);
