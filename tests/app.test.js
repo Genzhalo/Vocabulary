@@ -116,8 +116,18 @@ test('уроки граматики мають рівні таблиці та п
   assert.deepEqual(LESSONS.map((l) => l.id).sort(), written.sort());
   for (const { id, blocks, quiz } of LESSONS) {
     assert.ok(quiz.length >= 7, id);
+    assert.equal(blocks[0].type, 'text', `${id}: спершу пояснення, а не таблиця`);
+    assert.ok(blocks.some((b) => b.type === 'mistake'), id);
+    const breakdowns = blocks.filter((b) => b.type === 'breakdown');
+    assert.ok(breakdowns.length, id);
+    for (const { de, parts } of breakdowns) {
+      // Кожна названа частина справді є в реченні; «…» позначає пропуск, а «-» — основу слова.
+      for (const { part } of parts) {
+        for (const piece of part.split(/ … |, /)) assert.ok(de.toLowerCase().includes(piece.replace(/-$/, '').toLowerCase()), `${id}: ${part}`);
+      }
+    }
     for (const block of blocks) {
-      const text = block.rows?.flat() ?? [block.text ?? block.uk];
+      const text = block.rows?.flat() ?? [block.text ?? block.uk ?? block.why];
       for (const part of text) assert.equal(part.split('*').length % 2, 1, `${id}: ${part}`);
       if (block.rows) assert.equal(new Set(block.rows.map((row) => row.length)).size, 1, `${id}: ${block.rows[0]}`);
     }
