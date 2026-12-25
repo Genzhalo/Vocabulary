@@ -310,7 +310,7 @@ Ich gebe dem Kind *einen Apfel*: новина — яблуко, воно в кі
 ? Der Name ___ Vaters ist Karl. | meines | meinem | meiner :: Genitiv чоловічого роду: meines.
 ? Wo ist ___ Auto, Herr Lang? | Ihr | Ihre | Ihren :: Ввічливе «Ваше», середній рід: Ihr.
 `],
-  ['demonstrativ', 'A2', 'dieser, diese, dieses', 'Вказівні займенники «цей», «той»', `
+  ['demonstrativ', 'A1', 'dieser, diese, dieses', 'Вказівні займенники «цей», «той»', `
 Dieser — це «посилений» артикль. Коли der недостатньо, щоб зрозуміти, про котрий предмет мова, показуємо пальцем: dies*er* hier.
 Тому dieser стоїть *замість* артикля, а не поруч із ним, і бере на себе його закінчення: de*r* — diese*r*, de*n* — diese*n*, de*m* — diese*m*. Відмінювати його окремо не треба.
 Чому тоді «це мої діти» — das, а не diese? Бо *das* тут не стоїть біля іменника. Це самостійне слово «це», яким ми щось представляємо, і воно не змінюється, хоч би кого ми показували.
@@ -354,7 +354,7 @@ Dieser — це «посилений» артикль. Коли der недост
 ? Der Film? ___ habe ich schon gesehen. | Den | Der | Dem :: Що? Akkusativ чоловічого роду: den.
 ? Ich komme an ___ Tag nicht. | diesem | diesen | dieser :: Коли? an + Dativ: diesem.
 `],
-  ['welcher', 'A2', 'welcher, was für ein', '«Котрий» і «який»', `
+  ['welcher', 'A1', 'welcher, was für ein', '«Котрий» і «який»', `
 Німецька розрізняє два українські «який». Уяви полицю з трьома книжками. *Welches Buch?* — котру з цих трьох? Відповідь указує пальцем: *dieses*.
 А тепер полиці немає, і хтось каже, що купив книжку. *Was für ein Buch?* — що це за книжка, якого типу? Відповідь описує: *ein Kochbuch*.
 Звідси й артикль у відповіді. На welcher відповідаємо з *der* (вибір із відомого), на was für ein — з *ein* (опис чогось нового).
@@ -390,7 +390,7 @@ Welcher відмінюється, як dieser, бо стоїть на місці
 ? Was für ___ Hund hat sie? | einen | ein | einem :: Akkusativ чоловічого роду: einen.
 ? In ___ Haus wohnst du, in Nummer drei oder vier? | welchem | welches | welchen :: Де? Dativ середнього роду: welchem.
 `],
-  ['wer-wen-wem', 'A2', 'wer, wen, wem, wessen', 'Відмінювання «хто» і «що»', `
+  ['wer-wen-wem', 'A1', 'wer, wen, wem, wessen', 'Відмінювання «хто» і «що»', `
 Питальне слово ставить питання про *порожнє місце* в реченні. Тому воно стоїть у тому відмінку, який матиме відповідь.
 Wer kommt? — *Der* Chef. Wen siehst du? — *Den* Chef. Wem hilfst du? — *Dem* Chef. Кінцівки питання й відповіді збігаються, і це найкраща самоперевірка.
 Українською механізм такий самий: хто, кого, кому. Але пам’ятай, що дієслово може вимагати іншого відмінка, ніж українське: «кому ти телефонуєш?» — *Wen* rufst du an?
@@ -553,7 +553,7 @@ Jeder і alle описують ту саму групу, але дивлятьс
 ? Man ___ das nicht vergessen. | darf | dürfen | darfst :: man + третя особа однини: darf.
 ? Wenn man krank ist, kann ___ niemand die Schmerzen nehmen. | einem | man | einen :: Кому? Dativ від man: einem.
 `],
-  ['einer-keiner', 'B1', 'einer, keiner, meiner', 'Займенники замість іменника', `
+  ['einer-keiner', 'A2', 'einer, keiner, meiner', 'Займенники замість іменника', `
 Пригадай, що артикль ein інколи *не показує роду*: ein Tisch, ein Buch. Це не біда, бо поруч стоїть іменник.
 Але якщо іменник забрати, рід показати вже нікому. Тому ein сам отримує відсутню кінцівку: ein*er* (як der), ein*s* (як das). Те саме з kein, mein, dein.
 Українською схоже: «Це твій стіл?» — «Так, мій». Українське слово не змінюється, а німецьке додає закінчення: mein Tisch, але *meiner*.
@@ -756,7 +756,7 @@ Derselbe склеєне з двох слів: *der* + *selbe*. Перша час
 ? Fahren Sie bis ___ Rathaus. | zum | das | den :: Перед артиклем: bis zu, zu + dem = zum.
 ? Wir gehen den Fluss ___. | entlang | durch | um :: Уздовж: entlang стоїть після іменника.
 `],
-  ['praep-dativ', 'A2', 'aus, bei, mit, nach …', 'Прийменники з Dativ', `
+  ['praep-dativ', 'A1', 'aus, bei, mit, nach …', 'Прийменники з Dativ', `
 Ця група так само командує відмінком без жодних запитань: після aus, bei, mit, nach, seit, von, zu — *лише Dativ*. Навіть якщо є рух: Ich gehe *zu dem* Arzt.
 Це дивує, бо здається, що «куди» мало б означати Akkusativ. Але правило «куди — Akkusativ» діє тільки для дев’яти прийменників місця (in, an, auf …). Zu до них не належить.
 Чому zum і zur? У розмові коротке ненаголошене dem злилося з прийменником. Zu dem кажуть тоді, коли хочуть наголосити: «саме до того».
@@ -1300,7 +1300,7 @@ Futur вживаємо для *обіцянки, прогнозу* або *пр�
 ? ___ ihr zur Party kommen? | Werdet | Werden | Wirst :: Для ihr: werdet.
 ? Ich werde nicht ___. | kommen können | können kommen | gekommen können :: Модальне дієслово останнє.
 `],
-  ['indirekte-fragen', 'B1', 'Ich weiß nicht, ob …', 'Непрямі запитання', `
+  ['indirekte-fragen', 'A2', 'Ich weiß nicht, ob …', 'Непрямі запитання', `
 Пряме запитання стоїть само: *Wo ist der Bahnhof?* Непряме заховане в інше речення: Ich weiß nicht, *wo der Bahnhof ist*. Воно стало підрядним, а отже, працює звичайне правило: дієслово *в кінець*.
 Питальне слово тепер виконує подвійну роботу: питає і з’єднує дві частини, як сполучник.
 А якщо питального слова немає? «Kommt er?» не має чим приєднатися, тому потрібен місток — *ob*. Це українське «чи».

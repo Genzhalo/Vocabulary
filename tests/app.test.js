@@ -27,7 +27,7 @@ test('кожен рівень має обіцяну кількість слів'
     const topics = TOPICS.filter((t) => t.level === level).map((t) => t.id);
     return WORDS.filter((w) => topics.includes(w.topic)).length;
   };
-  assert.ok(size('A1') >= 600);
+  assert.ok(size('A1') >= 900);
   assert.ok(size('A2') >= 1000);
   assert.ok(size('B1') >= 1950);
 });
@@ -111,7 +111,7 @@ test('власні тексти потрапляють у копію, а пош�
 });
 
 test('уроки граматики мають рівні таблиці та повні вправи', () => {
-  const written = ['js/grammar.js', 'js/grammar-cases.js']
+  const written = ['js/grammar.js', 'js/grammar-cases.js', 'js/grammar-basics.js']
     .flatMap((file) => [...readFileSync(new URL(file, root), 'utf8').matchAll(/^  \['([\w-]+)', '[AB]\d'/gm)].map((m) => m[1]));
   assert.deepEqual(LESSONS.map((l) => l.id).sort(), written.sort());
   for (const { id, blocks, quiz } of LESSONS) {
