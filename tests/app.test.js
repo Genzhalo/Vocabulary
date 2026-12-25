@@ -111,7 +111,9 @@ test('власні тексти потрапляють у копію, а пош�
 });
 
 test('уроки граматики мають рівні таблиці та повні вправи', () => {
-  assert.equal(new Set(LESSONS.map((l) => l.id)).size, LESSONS.length);
+  const written = ['js/grammar.js', 'js/grammar-cases.js']
+    .flatMap((file) => [...readFileSync(new URL(file, root), 'utf8').matchAll(/^  \['([\w-]+)', '[AB]\d'/gm)].map((m) => m[1]));
+  assert.deepEqual(LESSONS.map((l) => l.id).sort(), written.sort());
   for (const { id, blocks, quiz } of LESSONS) {
     assert.ok(quiz.length >= 7, id);
     for (const block of blocks) {

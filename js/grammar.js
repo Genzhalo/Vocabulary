@@ -6,6 +6,8 @@
 //   ? речення з ___ | правильно | хибно… :: чому    вправа
 // *зірочки* виділяють важливе.
 
+import { CASES } from './grammar-cases.js';
+
 const RAW = [
   ['sein-haben', 'A1', 'sein і haben', 'Дієслова «бути» і «мати»', `
 У німецькому реченні дієслово є завжди. Українською кажемо «я втомлений», а німецькою обов’язково «я *є* втомлений»: Ich *bin* müde.
@@ -660,4 +662,20 @@ function parse(source) {
   return { blocks, quiz };
 }
 
-export const LESSONS = RAW.map(([id, level, title, titleUk, source]) => ({ id, level, title, titleUk, ...parse(source) }));
+// Розділи й порядок уроків у них, від простішого до складнішого. Новий урок треба додати сюди.
+const SECTIONS = [
+  ['Відмінки', ['artikel', 'plural', 'faelle', 'akkusativ', 'dativ', 'deklination', 'dativ-verben', 'zwei-objekte', 'genitiv', 'n-deklination']],
+  ['Займенники', ['personalpronomen', 'possessiv', 'possessiv-faelle', 'demonstrativ', 'wer-wen-wem', 'welcher', 'jeder-alle', 'reflexiv', 'man-es', 'einer-keiner', 'jemand-niemand', 'derselbe']],
+  ['Прийменники', ['praep-zeit', 'praep-akkusativ', 'praep-dativ', 'wechsel', 'legen-liegen', 'wohin', 'praep-zeit-2', 'praep-genitiv', 'verben-praepositionen', 'verben-praep-2', 'adjektive-praep']],
+  ['Прикметники', ['komparation', 'adjektive', 'adjektive-alle', 'adjektiv-substantiv']],
+  ['Дієслова', ['sein-haben', 'praesens', 'modalverben', 'trennbar', 'imperativ', 'perfekt', 'praeteritum', 'plusquamperfekt', 'futur', 'konjunktiv', 'passiv']],
+  ['Речення', ['wortstellung', 'fragen', 'negation', 'nebensatz', 'temporal', 'relativsaetze', 'relativ-genitiv', 'indirekte-fragen', 'infinitiv-zu']],
+];
+
+const byId = new Map([...RAW, ...CASES].map((lesson) => [lesson[0], lesson]));
+
+export const LESSONS = SECTIONS.flatMap(([section, ids]) => ids.map((id) => {
+  const [, level, title, titleUk, source] = byId.get(id);
+  return { id, section, level, title, titleUk, ...parse(source) };
+}));
+export const LESSON_SECTIONS = SECTIONS.map(([title]) => title);
