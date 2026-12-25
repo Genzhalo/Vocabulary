@@ -11,6 +11,7 @@ const FILES = [
   'js/app.js',
   'js/glossary.js',
   'js/grammar.js',
+  'js/grammar-cases.js',
   'js/hints.js',
   'js/srs.js',
   'js/store.js',

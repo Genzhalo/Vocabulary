@@ -1,7 +1,7 @@
 import { TOPICS, WORDS } from './words.js';
 import { INTERVALS, LEARNED_BOX, dayNumber, schedule, shuffle, splitByDue, streak } from './srs.js';
 import { TEXTS, cleanText, ownParagraphs, tokenize } from './texts.js';
-import { LESSONS } from './grammar.js';
+import { LESSONS, LESSON_SECTIONS } from './grammar.js';
 import { lookup } from './glossary.js';
 import { articleHint } from './hints.js';
 import { load, parseBackup, save, serialize } from './store.js';
@@ -496,9 +496,9 @@ function grammarList() {
       h('h1', {}, 'Граматика'),
       h('a', { class: 'secondary', href: '#/' }, 'На головну')),
     h('p', { class: 'note' }, 'Число показує твій найкращий результат у вправах.'),
-    LEVELS.flatMap(({ level }) => [
-      h('h2', {}, `Рівень ${level}`),
-      h('ul', { class: 'texts' }, LESSONS.filter((l) => l.level === level).map(lessonRow)),
+    LESSON_SECTIONS.flatMap((section) => [
+      h('h2', {}, section),
+      h('ul', { class: 'texts' }, LESSONS.filter((l) => l.section === section).map(lessonRow)),
     ]));
 }
 
