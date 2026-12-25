@@ -60,9 +60,9 @@ const daysCount = (n) => count(n, 'день', 'дні', 'днів');
 
 const allWords = () => [...WORDS, ...state.own];
 const LEVELS = [
-  { id: 'level-a1', title: 'Усі слова A1', level: 'A1' },
-  { id: 'level-a2', title: 'Усі слова A2', level: 'A2' },
-  { id: 'level-b1', title: 'Усі слова B1', level: 'B1' },
+  { id: 'level-a1', title: 'Рівень A1', level: 'A1' },
+  { id: 'level-a2', title: 'Рівень A2', level: 'A2' },
+  { id: 'level-b1', title: 'Рівень B1', level: 'B1' },
 ].map((l) => ({ ...l, topics: TOPICS.filter((t) => t.level === l.level) }));
 const WORDS_BY_TOPIC = new Map(TOPICS.map((t) => [t.id, []]));
 for (const word of WORDS) WORDS_BY_TOPIC.get(word.topic).push(word);
@@ -84,9 +84,15 @@ function generalTopics() {
   return myWords().length ? [all, { id: 'own', title: 'Мої слова' }] : [all];
 }
 
-function currentTopic() {
-  return [...generalTopics(), ...LEVELS, ...TOPICS].find((t) => t.id === state.topic) ?? LEVELS[0];
-}
+const findTopic = (id) => [...generalTopics(), ...LEVELS, ...TOPICS].find((t) => t.id === id);
+
+/** Тема щоденних занять. */
+const currentTopic = () => findTopic(state.topic) ?? LEVELS[0];
+
+/** Заняття, відкрите зі сторінки теми, повертає туди, а решта — на головну. */
+const sessionBack = (id) => (findTopic(id)
+  ? { href: `#/topic/${id}`, label: 'Назад до теми' }
+  : { href: '#/', label: 'На головну' });
 
 function removeOwnWord(word) {
   state.own = state.own.filter((w) => w !== word);
@@ -148,6 +154,21 @@ function sizeClass(text) {
   return longest > 10 || text.length > 16 ? 'medium' : '';
 }
 
+/** Рядок списку слів, який розгортається. */
+function wordRow(w) {
+  return h('li', {}, h('details', {},
+    h('summary', {},
+      w.article ? shield(w.article) : h('span', { class: 'shield none' }),
+      h('span', { class: 'word-de', lang: 'de' }, w.de),
+      h('span', { class: 'word-uk' }, w.uk)),
+    formsLine(w),
+    example(w),
+    h('div', { class: 'speak-row' },
+      speakButton(fullForm(w), 'Слово'),
+      w.ex ? speakButton(w.ex, 'Речення') : null,
+      w.topic === 'own' ? h('a', { class: 'speak', href: `#/edit/${w.id}` }, 'Змінити') : null)));
+}
+
 function sessionHeader(done, total, exit = '#/') {
   return h('header', { class: 'session-header' },
     h('a', { class: 'close', href: exit }, 'Завершити'),
@@ -155,19 +176,19 @@ function sessionHeader(done, total, exit = '#/') {
     h('span', { class: 'counter' }, `${done} / ${total}`));
 }
 
-function finish(title, text, again, back = { href: '#/', label: 'На головну' }) {
+function finish(title, text, again, back, againLabel = 'Ще одне заняття') {
   show(h('section', { class: 'finish' },
     h('div', { class: 'plate' }, h('h1', { class: 'plate-word medium' }, title)),
     h('p', {}, text),
-    h('button', { class: 'primary', type: 'button', onclick: again }, 'Ще одне заняття'),
+    h('button', { class: 'primary', type: 'button', onclick: again }, againLabel),
     h('a', { class: 'secondary', href: back.href }, back.label)));
 }
 
-function emptySession(text) {
+function emptySession(text, back) {
   show(h('section', { class: 'finish' },
     h('h1', {}, 'Тут поки порожньо'),
     h('p', {}, text),
-    h('a', { class: 'primary', href: '#/' }, 'Вибрати іншу тему')));
+    h('a', { class: 'primary', href: back.href }, back.label)));
 }
 
 // ---------- Головна ----------
@@ -216,21 +237,6 @@ function home() {
   const mode = (href, title, text) => h('a', { class: 'mode', href },
     h('strong', {}, title), h('span', {}, text));
 
-  const topicRow = ({ id, title }) => {
-    const list = topicWords(id);
-    const learned = list.filter(isLearned).length;
-    const select = () => {
-      state.topic = id;
-      persist();
-      home();
-      scrollTo(0, 0);
-    };
-    return h('li', {}, h('button', { type: 'button', 'aria-pressed': String(id === topic.id), onclick: select },
-      h('span', {}, title),
-      h('span', { class: 'topic-count' }, `${learned} / ${list.length}`),
-      h('progress', { max: list.length, value: learned, 'aria-hidden': 'true' })));
-  };
-
   show(
     h('header', { class: 'home-header' },
       h('h1', {}, topic.title),
@@ -246,37 +252,106 @@ function home() {
       mode('#/sentences', 'Речення', 'Склади зі слів'),
       mode('#/grammar', 'Граматика', `${count(LESSONS.length, 'урок', 'уроки', 'уроків')} із вправами`)),
     h('h2', {}, 'Теми'),
-    h('p', { class: 'note' }, 'Число показує, скільки слів уже вивчено.'),
-    h('ul', { class: 'topics' }, generalTopics().map(topicRow)),
-    LEVELS.flatMap((level) => [
-      h('h3', {}, `Рівень ${level.level}`),
-      h('ul', { class: 'topics' }, topicRow(level)),
-      h('details', { class: 'topic-group', open: level.topics.some((t) => t.id === topic.id) },
-        h('summary', {}, `Окремі теми (${level.topics.length})`),
-        h('ul', { class: 'topics' }, level.topics.map(topicRow))),
-    ]));
+    h('p', { class: 'note' }, 'Вибери рівень, щоб побачити його категорії і повторити слова.'),
+    topicList([...LEVELS, ...generalTopics()]));
+}
+
+// ---------- Рівні й категорії ----------
+
+function topicList(topics) {
+  const selected = currentTopic().id;
+  return h('ul', { class: 'topics' }, topics.map(({ id, title }) => {
+    const words = topicWords(id);
+    const learned = words.filter(isLearned).length;
+    return h('li', {}, h('a', { href: `#/topic/${id}`, 'aria-current': id === selected && 'true' },
+      h('span', {}, title),
+      h('span', { class: 'topic-count' }, `${learned} / ${words.length}`),
+      h('progress', { max: words.length, value: learned, 'aria-hidden': 'true' })));
+  }));
+}
+
+function topicPage(id) {
+  const topic = findTopic(id);
+  if (!topic) return home();
+  const words = topicWords(id);
+  const seen = words.filter((w) => state.cards[w.id]).length;
+  const parent = LEVELS.find((l) => l.level === topic.level && l !== topic);
+
+  const mode = (page, title, ...text) => h('a', { class: 'mode', href: `#/${page}/${id}` },
+    h('strong', {}, title), h('span', {}, ...text));
+  const select = () => {
+    state.topic = id;
+    persist();
+    location.hash = '#/';
+  };
+
+  show(
+    h('header', { class: 'session-header' },
+      h('a', { class: 'close', href: parent ? `#/topic/${parent.id}` : '#/' }, parent ? `Назад до ${parent.level}` : 'На головну')),
+    h('h1', {}, topic.title),
+    h('p', { class: 'note' }, `Вивчено ${words.filter(isLearned).length} з ${words.length}.`),
+    h('a', { class: 'plate start', href: `#/review/${id}` },
+      h('span', { class: 'plate-word medium' }, 'Повторити'),
+      h('span', { class: 'plate-sub' }, `Усі слова: ${words.length}`)),
+    h('div', { class: 'modes' },
+      mode('articles', 'Артиклі', 'der, die чи das'),
+      mode('sentences', 'Речення', 'Склади зі слів'),
+      seen > 0 && seen < words.length
+        ? mode('review-seen', 'Лише знайомі', `${wordsCount(seen)}, які вже були на картках`) : null),
+    id === currentTopic().id
+      ? h('p', { class: 'note' }, 'Цю тему вибрано для щоденних карток на головній.')
+      : h('button', { class: 'secondary', type: 'button', onclick: select }, 'Вибрати для щоденних карток'),
+    topic.topics ? [h('h2', {}, 'Категорії'), topicList(topic.topics)] : [],
+    topic.topics || id === 'all' ? [] : [
+      h('h2', {}, 'Слова'),
+      h('ul', { class: 'word-list' }, words.map(wordRow)),
+    ]);
 }
 
 // ---------- Флеш-картки ----------
 
+/** Щоденне заняття: слова, яким настав час, і трохи нових. */
 function cardsSession() {
-  const today = dayNumber();
   const words = topicWords(currentTopic().id);
-  const { due, fresh } = splitByDue(words, state.cards, today);
+  const { due, fresh } = splitByDue(words, state.cards, dayNumber());
   const repeats = shuffle(due).slice(0, CARDS_PER_SESSION);
   const room = Math.min(NEW_PER_SESSION, CARDS_PER_SESSION - repeats.length);
   let queue = [...repeats, ...shuffle(fresh).slice(0, room)];
-  // Усе повторено наперед: даємо позачергову практику, яка не зсуває розклад уперед.
-  const extra = queue.length === 0;
-  if (extra) queue = shuffle(words).slice(0, ROUND_LENGTH);
-  if (!queue.length) return emptySession('У цій темі ще немає слів.');
+  // Усе повторено наперед: даємо позачергову практику.
+  if (!queue.length) queue = shuffle(words).slice(0, ROUND_LENGTH);
+  const back = sessionBack();
+  if (!queue.length) return emptySession('У цій темі ще немає слів.', back);
+  flashcards(queue, back.href, () => finish('Fertig!',
+    `${wordsCount(queue.length)} пройдено. Застосунок сам покаже їх знову, коли прийде час.`, cardsSession, back));
+}
 
+/** Повторення на вимогу: усі слова теми частинами, незалежно від розкладу. */
+function reviewSession(id, onlySeen) {
+  const back = sessionBack(id);
+  const words = shuffle(topicWords(id).filter((w) => !onlySeen || state.cards[w.id]));
+  if (!words.length) return emptySession('Тут ще немає слів для повторення.', back);
+
+  function round(start) {
+    const end = Math.min(start + CARDS_PER_SESSION, words.length);
+    flashcards(words.slice(start, end), back.href, () => (end < words.length
+      ? finish('Weiter!', `Повторено ${end} з ${words.length}.`, () => round(end), back, 'Наступні слова')
+      : finish('Fertig!', `Повторено всі слова: ${words.length}.`, () => reviewSession(id, onlySeen), back, 'Повторити ще раз')));
+  }
+  round(0);
+}
+
+function flashcards(words, exit, onDone) {
+  const today = dayNumber();
+  const queue = [...words];
   const total = queue.length;
   let done = 0;
 
+  // Слово, повторене раніше строку, не відсуваємо ще далі: змінює розклад лише «Не знаю».
+  const isEarly = (word) => state.cards[word.id]?.due > today;
+
   const answer = (grade) => {
     const word = queue.shift();
-    if (!extra || grade === 'again') state.cards[word.id] = schedule(state.cards[word.id], grade, today);
+    if (!isEarly(word) || grade === 'again') state.cards[word.id] = schedule(state.cards[word.id], grade, today);
     countAnswer();
     if (grade === 'again') queue.splice(Math.min(3, queue.length), 0, word);
     else done += 1;
@@ -285,7 +360,7 @@ function cardsSession() {
 
   const gradeButton = (word, grade, label) => {
     const days = INTERVALS[schedule(state.cards[word.id], grade, today).box];
-    const when = grade === 'again' ? 'ще раз зараз' : extra ? 'далі' : `через ${days === 1 ? 'день' : daysCount(days)}`;
+    const when = grade === 'again' ? 'ще раз зараз' : isEarly(word) ? 'далі' : `через ${days === 1 ? 'день' : daysCount(days)}`;
     return h('button', { type: 'button', class: grade, onclick: () => answer(grade) },
       h('strong', {}, label), h('span', {}, when));
   };
@@ -294,7 +369,7 @@ function cardsSession() {
     const german = state.direction === 'de';
     const text = german ? word.de : word.uk;
     show(
-      sessionHeader(done, total),
+      sessionHeader(done, total, exit),
       h('div', { class: 'plate card', onclick: () => back(word) },
         german && word.article ? shield(word.article) : null,
         h('p', { class: `plate-word ${sizeClass(text)}`, lang: german ? 'de' : 'uk' }, text),
@@ -306,7 +381,7 @@ function cardsSession() {
 
   function back(word) {
     show(
-      sessionHeader(done, total),
+      sessionHeader(done, total, exit),
       h('div', { class: 'plate card turned' },
         word.article ? shield(word.article) : null,
         h('p', { class: `plate-word ${sizeClass(word.de)}`, lang: 'de' }, word.de),
@@ -325,16 +400,17 @@ function cardsSession() {
 
   function next() {
     if (queue.length) front(queue[0]);
-    else finish('Fertig!', `${wordsCount(total)} пройдено. Застосунок сам покаже їх знову, коли прийде час.`, cardsSession);
+    else onDone();
   }
   next();
 }
 
 // ---------- Артиклі ----------
 
-function articlesSession() {
-  const nouns = topicWords(currentTopic().id).filter(hasGender);
-  if (!nouns.length) return emptySession('У цій темі немає іменників, тож артиклі тренувати ні на чому.');
+function articlesSession(id) {
+  const back = sessionBack(id);
+  const nouns = topicWords(findTopic(id)?.id ?? currentTopic().id).filter(hasGender);
+  if (!nouns.length) return emptySession('У цій темі немає іменників, тож артиклі тренувати ні на чому.', back);
 
   // Частіше даємо слова, у яких було більше помилок.
   const weight = (w) => {
@@ -353,7 +429,7 @@ function articlesSession() {
 
   function question(word) {
     show(
-      sessionHeader(done, total),
+      sessionHeader(done, total, back.href),
       h('div', { class: 'plate card' },
         h('p', { class: `plate-word ${sizeClass(word.de)}`, lang: 'de' }, word.de),
         h('p', { class: 'plate-sub' }, word.uk)),
@@ -379,7 +455,7 @@ function articlesSession() {
 
     const hint = articleHint(word, allWords());
     show(
-      sessionHeader(done, total),
+      sessionHeader(done, total, back.href),
       h('div', { class: `plate card ${word.article}` },
         h('p', { class: `plate-word ${sizeClass(fullForm(word))}`, lang: 'de' }, fullForm(word)),
         formsLine(word),
@@ -394,19 +470,20 @@ function articlesSession() {
 
   function next() {
     if (queue.length) question(queue[0]);
-    else finish('Fertig!', `${total - missed.size} з ${total} артиклів з першої спроби.`, articlesSession);
+    else finish('Fertig!', `${total - missed.size} з ${total} артиклів з першої спроби.`, () => articlesSession(id), back);
   }
   next();
 }
 
 // ---------- Речення ----------
 
-function sentencesSession() {
-  const words = topicWords(currentTopic().id).filter((w) => {
+function sentencesSession(id) {
+  const back = sessionBack(id);
+  const words = topicWords(findTopic(id)?.id ?? currentTopic().id).filter((w) => {
     const length = w.ex.split(' ').length;
     return w.exUk && length > 2 && length <= MAX_TILES;
   });
-  if (!words.length) return emptySession('У цій темі ще немає речень.');
+  if (!words.length) return emptySession('У цій темі ще немає речень.', back);
 
   // Спершу речення зі словами, які вже траплялися на картках.
   const seen = words.filter((w) => state.cards[w.id]);
@@ -428,7 +505,7 @@ function sentencesSession() {
 
     function draw() {
       show(
-        sessionHeader(done, total),
+        sessionHeader(done, total, back.href),
         h('p', { class: 'prompt' }, word.exUk),
         h('div', { class: 'answer', 'aria-label': 'Твоє речення' }, picked.length
           ? picked.map((t) => tile(t, () => { picked = picked.filter((p) => p !== t); draw(); }))
@@ -457,7 +534,7 @@ function sentencesSession() {
       next();
     };
     show(
-      sessionHeader(done, total),
+      sessionHeader(done, total, back.href),
       h('p', { class: 'prompt' }, word.exUk),
       h('div', { class: `sentence-result ${correct ? 'right' : 'wrong'}`, role: 'status' },
         h('strong', {}, correct ? 'Правильно' : 'Правильний варіант'),
@@ -472,7 +549,7 @@ function sentencesSession() {
 
   function next() {
     if (queue.length) task(queue[0]);
-    else finish('Fertig!', `${firstTry} з ${total} речень з першої спроби.`, sentencesSession);
+    else finish('Fertig!', `${firstTry} з ${total} речень з першої спроби.`, () => sentencesSession(id), back);
   }
   next();
 }
@@ -861,17 +938,7 @@ function dictionary() {
   function addPage() {
     const shown = list.children.length;
     more.hidden = shown + WORDS_PER_PAGE >= found.length;
-    list.append(...found.slice(shown, shown + WORDS_PER_PAGE).map((w) => h('li', {}, h('details', {},
-      h('summary', {},
-        w.article ? shield(w.article) : h('span', { class: 'shield none' }),
-        h('span', { class: 'word-de', lang: 'de' }, w.de),
-        h('span', { class: 'word-uk' }, w.uk)),
-      formsLine(w),
-      example(w),
-      h('div', { class: 'speak-row' },
-        speakButton(fullForm(w), 'Слово'),
-        w.ex ? speakButton(w.ex, 'Речення') : null,
-        w.topic === 'own' ? h('a', { class: 'speak', href: `#/edit/${w.id}` }, 'Змінити') : null)))));
+    list.append(...found.slice(shown, shown + WORDS_PER_PAGE).map(wordRow));
   }
 
   show(
@@ -1005,15 +1072,17 @@ function render() {
   const read = isReader ? () => reader(param) : param === 'new' ? () => editText() : library;
   const session = {
     cards: cardsSession,
-    articles: articlesSession,
-    sentences: sentencesSession,
+    review: () => reviewSession(param),
+    'review-seen': () => reviewSession(param, true),
+    articles: () => articlesSession(param),
+    sentences: () => sentencesSession(param),
     'grammar-quiz': () => grammarQuiz(param),
   }[page];
-  const view = session ?? { read, grammar: param ? () => lessonPage(param) : grammarList, words: dictionary, edit: () => editWord(param), 'edit-text': () => editText(param), settings }[page] ?? home;
+  const view = session ?? { read, topic: () => topicPage(param), grammar: param ? () => lessonPage(param) : grammarList, words: dictionary, edit: () => editWord(param), 'edit-text': () => editText(param), settings }[page] ?? home;
   if (canSpeak) speechSynthesis.cancel();
 
   document.body.classList.toggle('in-session', Boolean(session) || isReader || (page === 'grammar' && Boolean(param)));
-  const section = { edit: 'words', 'edit-text': 'read', grammar: '' }[page] ?? page;
+  const section = { edit: 'words', 'edit-text': 'read', grammar: '', topic: '' }[page] ?? page;
   for (const tab of tabs.children) {
     if (tab.hash === `#/${section}`) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
