@@ -587,6 +587,19 @@ function lessonBlock(block) {
       h('div', {}, h('p', { lang: 'de' }, block.de), h('p', { class: 'note' }, block.uk)),
       canSpeak ? h('button', { class: 'link', type: 'button', onclick: () => speak(block.de) }, 'Послухати') : null);
   }
+  if (block.type === 'breakdown') {
+    return h('div', { class: 'breakdown' },
+      h('p', { class: 'sentence', lang: 'de' }, block.de),
+      h('p', { class: 'note' }, block.uk),
+      h('dl', {}, block.parts.map(({ part, role }) => h('div', {}, h('dt', { lang: 'de' }, part), h('dd', {}, role)))),
+      canSpeak ? h('button', { class: 'link', type: 'button', onclick: () => speak(block.de) }, 'Послухати') : null);
+  }
+  if (block.type === 'mistake') {
+    return h('div', { class: 'mistake' },
+      h('p', {}, h('del', { lang: 'de' }, block.wrong)),
+      h('p', {}, h('strong', { lang: 'de' }, block.right)),
+      h('p', { class: 'note' }, block.why));
+  }
   const [head, ...rows] = block.rows;
   return h('div', { class: 'table-scroll', tabindex: '0', role: 'group', 'aria-label': 'Таблиця' }, h('table', {},
     h('thead', {}, h('tr', {}, head.map((cell) => h('th', { scope: 'col' }, rich(cell))))),

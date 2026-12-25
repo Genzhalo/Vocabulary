@@ -313,6 +313,15 @@ progress::-moz-progress-bar { background: var(--das); }
 .lesson-example { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .lesson-example [lang='de'] { font: 700 1.375rem/1.2 var(--sign-font); }
 .lesson-example .link { flex: none; }
+.breakdown, .mistake { padding: 0.875rem 1rem; border-radius: 12px; background: var(--surface); }
+.breakdown .sentence { font-size: 1.5rem; margin-top: 0; }
+.breakdown dl { margin-top: 0.75rem; }
+.breakdown dl div { padding-block: 0.5rem; border-top: 1px solid var(--line); }
+.breakdown dt { font: 700 1.25rem/1.25 var(--sign-font); }
+.mistake del, .mistake strong { font: 700 1.25rem/1.3 var(--sign-font); }
+.mistake del { color: var(--wrong); }
+.mistake strong { color: var(--right); }
+.mistake .note { margin-top: 0.25rem; }
 .table-scroll { overflow-x: auto; border-radius: 12px; background: var(--surface); }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 0.5rem; text-align: left; vertical-align: top; }
