@@ -1,6 +1,6 @@
 import { TOPICS, WORDS } from './words.js';
 import { INTERVALS, LEARNED_BOX, dayNumber, schedule, shuffle, splitByDue, streak } from './srs.js';
-import { TEXTS, tokenize } from './texts.js';
+import { TEXTS, cleanText, ownParagraphs, tokenize } from './texts.js';
 import { lookup } from './glossary.js';
 import { articleHint } from './hints.js';
 import { load, parseBackup, save, serialize } from './store.js';
@@ -8,6 +8,8 @@ import { load, parseBackup, save, serialize } from './store.js';
 const NEW_PER_SESSION = 10;
 const CARDS_PER_SESSION = 20;
 const ROUND_LENGTH = 10;
+const MAX_TILES = 12;
+const MAX_TEXT_LENGTH = 30000;
 
 const app = document.getElementById('app');
 const tabs = document.getElementById('tabs');
@@ -123,7 +125,7 @@ function example(w) {
   if (!w.ex) return null;
   return h('div', { class: 'example' },
     h('p', { lang: 'de' }, w.ex),
-    h('p', { class: 'translation' }, w.exUk));
+    w.exUk ? h('p', { class: 'translation' }, w.exUk) : null);
 }
 
 /** Довгі слова зменшуємо, щоб вони не вилазили за межі таблички. */
@@ -379,7 +381,10 @@ function articlesSession() {
 // ---------- Речення ----------
 
 function sentencesSession() {
-  const words = topicWords(currentTopic().id).filter((w) => w.ex.split(' ').length > 2);
+  const words = topicWords(currentTopic().id).filter((w) => {
+    const length = w.ex.split(' ').length;
+    return w.exUk && length > 2 && length <= MAX_TILES;
+  });
   if (!words.length) return emptySession('У цій темі ще немає речень.');
 
   // Спершу речення зі словами, які вже траплялися на картках.
@@ -460,8 +465,14 @@ function library() {
     state.read[part.id] ? h('span', { class: 'text-done' }, 'прочитано') : null));
 
   show(
-    h('header', { class: 'page-header' }, h('h1', {}, 'Читання')),
+    h('header', { class: 'page-header' },
+      h('h1', {}, 'Читання'),
+      h('a', { class: 'secondary', href: '#/read/new' }, 'Додати текст')),
     h('p', { class: 'note' }, 'Торкнися слова в тексті, щоб побачити переклад і зберегти його у «Мої слова».'),
+    state.texts.length ? [
+      h('h2', {}, 'Мої тексти'),
+      h('ul', { class: 'texts' }, state.texts.map((t) => partLink(t, wordsCount(t.body.split(/\s+/).length)))),
+    ] : [],
     h('h2', {}, 'Короткі статті'),
     h('ul', { class: 'texts' }, TEXTS.filter((t) => !t.isBook)
       .map((t) => partLink(t.parts[0], `${t.titleUk}, ${t.level}`))),
@@ -472,22 +483,69 @@ function library() {
     ]));
 }
 
+function editText(id) {
+  const existing = state.texts.find((t) => t.id === id);
+  const title = h('input', { name: 'title', value: existing?.title ?? '', lang: 'de', autocomplete: 'off' });
+  const body = h('textarea', { name: 'body', rows: 12, lang: 'de', required: true, autocapitalize: 'off' }, existing?.body ?? '');
+
+  const submit = (event) => {
+    event.preventDefault();
+    const text = cleanText(body.value);
+    if (!/\p{L}/u.test(text)) return toast('Встав німецький текст.');
+    if (text.length > MAX_TEXT_LENGTH) {
+      return toast(`Текст задовгий: ${text.length} знаків із ${MAX_TEXT_LENGTH} можливих. Поділи його на частини.`);
+    }
+    const firstLine = text.split('\n')[0];
+    const saved = {
+      id: existing?.id ?? `text-${Date.now()}`,
+      title: cleanText(title.value) || (firstLine.length > 50 ? `${firstLine.slice(0, 50).trim()}…` : firstLine),
+      body: text,
+    };
+    const before = state.texts;
+    state.texts = existing ? before.map((t) => (t === existing ? saved : t)) : [saved, ...before];
+    if (!save(state)) {
+      state.texts = before;
+      return toast('Текст не вміщується в пам’ять. Видали якийсь зі старих.');
+    }
+    location.hash = `#/read/${saved.id}`;
+  };
+
+  const remove = () => {
+    if (!confirm('Видалити цей текст? Збережені з нього слова залишаться.')) return;
+    state.texts = state.texts.filter((t) => t !== existing);
+    delete state.read[existing.id];
+    persist();
+    location.hash = '#/read';
+  };
+
+  show(
+    h('header', { class: 'page-header' }, h('h1', {}, existing ? 'Змінити текст' : 'Новий текст')),
+    h('form', { onsubmit: submit },
+      h('label', {}, 'Назва (можна пропустити)', title),
+      h('label', {}, 'Німецький текст', body),
+      h('button', { class: 'primary', type: 'submit' }, existing ? 'Зберегти' : 'Зберегти й читати'),
+      existing ? h('button', { class: 'secondary danger', type: 'button', onclick: remove }, 'Видалити текст') : null,
+      h('a', { class: 'secondary', href: existing ? `#/read/${existing.id}` : '#/read' }, 'Скасувати')));
+}
+
+const translateUrl = (text) =>
+  `https://translate.google.com/?${new URLSearchParams({ sl: 'de', tl: 'uk', op: 'translate', text })}`;
+
 /** Слово з «Моїх слів», яке відповідає словниковій статті, якщо його вже збережено. */
 function findSaved(entry) {
   return myWords().find((w) => w === entry || (w.de === entry.de && w.article === entry.article));
 }
 
 function saveFromText(entry, sentence) {
-  const today = dayNumber();
   let { id } = entry;
   if (id) state.saved.push(id);
   else {
     id = `own-${Date.now()}`;
-    const { article, de, forms, uk } = entry;
-    state.own.unshift({ id, topic: 'own', article, de, forms, uk, ex: sentence.de, exUk: sentence.uk });
+    const { article, de, forms, uk, seen } = entry;
+    state.own.unshift({ id, topic: 'own', article, de, forms, uk, seen, ex: sentence.de, exUk: sentence.uk });
   }
   // Збережене слово має з’явитися вже в наступному занятті.
-  state.cards[id] ??= { box: 0, due: today };
+  state.cards[id] ??= { box: 0, due: dayNumber() };
   persist();
 }
 
@@ -498,7 +556,10 @@ function removeSaved(word) {
 }
 
 function reader(partId) {
-  const text = TEXTS.find((t) => t.parts.some((p) => p.id === partId));
+  const own = state.texts.find((t) => t.id === partId);
+  const text = own
+    ? { level: 'Мій текст', parts: [{ ...own, paragraphs: ownParagraphs(own.body) }] }
+    : TEXTS.find((t) => t.parts.some((p) => p.id === partId));
   if (!text) return library();
   const index = text.parts.findIndex((p) => p.id === partId);
   const part = text.parts[index];
@@ -506,8 +567,18 @@ function reader(partId) {
   const wordButtons = [];
   const sheet = h('section', { class: 'sheet', 'aria-label': 'Переклад слова', hidden: true });
 
+  // Слова, перекладені вручну, впізнаємо і за словниковою формою, і за тією, що була в тексті.
+  let ownEntries;
+  const resolve = (token) => lookup(token) ?? ownEntries.get(token);
+
   const markSaved = () => {
-    for (const { button, entry } of wordButtons) button.classList.toggle('saved', Boolean(findSaved(entry)));
+    const mine = myWords();
+    const keys = new Set(mine.map((w) => fullForm(w)));
+    ownEntries = new Map(state.own.flatMap((w) => [[w.de, w], [w.seen ?? w.de, w]]));
+    for (const { button, token } of wordButtons) {
+      const entry = resolve(token);
+      button.classList.toggle('saved', Boolean(entry) && keys.has(fullForm(entry)));
+    }
   };
 
   function close() {
@@ -515,14 +586,57 @@ function reader(partId) {
     for (const { button } of wordButtons) button.classList.remove('active');
   }
 
-  function open(button, entry, sentence) {
+  /** Слова немає у словнику: пропонуємо подивитися переклад і зберегти власний. */
+  function unknownWord(token, sentence, refresh) {
+    const isNoun = /^\p{Lu}/u.test(token);
+    const article = h('select', { 'aria-label': 'Артикль' },
+      [['', 'без артикля'], ['der', 'der'], ['die', 'die'], ['das', 'das']]
+        .map(([value, label]) => h('option', { value }, label)));
+    const de = h('input', { value: token, lang: 'de', 'aria-label': 'Слово німецькою', autocapitalize: 'off', autocomplete: 'off' });
+    const uk = h('input', { placeholder: 'Твій переклад', 'aria-label': 'Переклад', autocapitalize: 'off', autocomplete: 'off' });
+    const submit = (event) => {
+      event.preventDefault();
+      const entry = { article: article.value, de: cleanText(de.value), forms: '', uk: cleanText(uk.value), seen: token };
+      if (!entry.de || !entry.uk) return toast('Заповни слово і переклад.');
+      saveFromText(entry, sentence);
+      refresh();
+    };
+    return [
+      h('div', { class: 'sheet-head' },
+        h('strong', { class: 'sheet-word', lang: 'de' }, token),
+        h('button', { class: 'sheet-close', type: 'button', onclick: close }, 'Закрити')),
+      h('p', { class: 'note' }, 'Цього слова ще немає у словнику.'),
+      h('div', { class: 'speak-row' },
+        speakButton(token),
+        h('a', { class: 'speak', href: translateUrl(token), target: '_blank', rel: 'noopener noreferrer' }, 'Google Перекладач')),
+      h('form', { class: 'sheet-form', onsubmit: submit },
+        h('div', { class: 'speak-row' }, isNoun ? article : null, de),
+        uk,
+        h('button', { class: 'primary', type: 'submit' }, 'Зберегти слово')),
+    ];
+  }
+
+  function reveal(button) {
+    sheet.hidden = false;
+    // Панель не повинна закривати слово, якого торкнулися.
+    const overlap = button.getBoundingClientRect().bottom + 16 - sheet.getBoundingClientRect().top;
+    if (overlap > 0) scrollBy({ top: overlap });
+  }
+
+  function open(button, token, sentence) {
     for (const other of wordButtons) other.button.classList.toggle('active', other.button === button);
+    const entry = resolve(token);
+    if (!entry) {
+      const refresh = () => { markSaved(); open(button, token, sentence); };
+      sheet.replaceChildren(...unknownWord(token, sentence, refresh));
+      return reveal(button);
+    }
     const saved = findSaved(entry);
     const toggle = () => {
       if (saved) removeSaved(saved);
       else saveFromText(entry, sentence);
       markSaved();
-      open(button, entry, sentence);
+      open(button, token, sentence);
     };
     sheet.replaceChildren(...[
       h('div', { class: 'sheet-head' },
@@ -531,25 +645,31 @@ function reader(partId) {
         h('button', { class: 'sheet-close', type: 'button', onclick: close }, 'Закрити')),
       formsLine(entry),
       h('p', { class: 'sheet-meaning', role: 'status' }, entry.uk),
-      h('p', { class: 'note' }, sentence.uk),
+      sentence.uk ? h('p', { class: 'note' }, sentence.uk) : null,
       h('div', { class: 'speak-row' },
         speakButton(fullForm(entry)),
         entry.isName ? null : h('button', { class: saved ? 'secondary' : 'primary', type: 'button', onclick: toggle },
           saved ? 'Прибрати з моїх слів' : 'Зберегти слово')),
     ].filter(Boolean));
-    sheet.hidden = false;
-    // Панель не повинна закривати слово, якого торкнулися.
-    const overlap = button.getBoundingClientRect().bottom + 16 - sheet.getBoundingClientRect().top;
-    if (overlap > 0) scrollBy({ top: overlap });
+    reveal(button);
   }
 
   const sentenceNodes = (sentence) => [...tokenize(sentence.de).map(({ text: token, isWord }) => {
     if (!isWord) return token;
-    const entry = lookup(token);
-    const button = h('button', { class: 'w', type: 'button', onclick: () => open(button, entry, sentence) }, token);
-    wordButtons.push({ button, entry });
+    const button = h('button', { class: 'w', type: 'button', onclick: () => open(button, token, sentence) }, token);
+    wordButtons.push({ button, token });
     return button;
   }), ' '];
+
+  const listen = (sentences) => (canSpeak ? h('button', { class: 'link', type: 'button',
+    onclick: () => speak(sentences.map((s) => s.de).join(' ')) }, 'Послухати') : null);
+
+  const ownParagraph = (sentences) => h('div', { class: 'paragraph' },
+    h('p', { lang: 'de' }, sentences.flatMap(sentenceNodes)),
+    h('div', { class: 'paragraph-tools' },
+      h('a', { class: 'link', target: '_blank', rel: 'noopener noreferrer',
+        href: translateUrl(sentences.map((s) => s.de).join(' ').slice(0, 1500)) }, 'Google Перекладач'),
+      listen(sentences)));
 
   const paragraph = (sentences) => {
     const translation = h('p', { class: 'paragraph-uk', hidden: true }, sentences.map((s) => s.uk).join(' '));
@@ -561,9 +681,7 @@ function reader(partId) {
     return h('div', { class: 'paragraph' },
       h('p', { lang: 'de' }, sentences.flatMap(sentenceNodes)),
       translation,
-      h('div', { class: 'paragraph-tools' }, toggle,
-        canSpeak ? h('button', { class: 'link', type: 'button',
-          onclick: () => speak(sentences.map((s) => s.de).join(' ')) }, 'Послухати') : null));
+      h('div', { class: 'paragraph-tools' }, toggle, listen(sentences)));
   };
 
   const finishPart = () => {
@@ -578,9 +696,10 @@ function reader(partId) {
       h('span', { class: 'counter reader-place' }, text.isBook ? `Розділ ${index + 1} з ${text.parts.length}` : text.level)),
     h('article', { class: 'reader' },
       h('h1', { lang: 'de' }, part.title),
-      part.paragraphs.map(paragraph)),
+      part.paragraphs.map(own ? ownParagraph : paragraph)),
     h('button', { class: 'primary', type: 'button', onclick: finishPart },
       nextPart ? 'Наступний розділ' : 'Прочитано'),
+    own ? h('a', { class: 'secondary', href: `#/edit-text/${own.id}` }, 'Змінити або видалити текст') : null,
     sheet);
   markSaved();
 }
@@ -639,7 +758,7 @@ function editWord(id) {
     const data = Object.fromEntries(
       [...new FormData(event.target)].map(([key, value]) => [key, value.trim().replace(/\s+/g, ' ')]));
     if (!data.de || !data.uk) return toast('Заповни слово і переклад.');
-    const saved = { ...data, topic: 'own', id: existing?.id ?? `own-${Date.now()}` };
+    const saved = { ...existing, ...data, topic: 'own', id: existing?.id ?? `own-${Date.now()}` };
     state.own = existing ? state.own.map((w) => (w === existing ? saved : w)) : [saved, ...state.own];
     persist();
     toast('Слово збережено.');
@@ -728,7 +847,7 @@ function settings() {
       direction('de', 'Німецьке слово'),
       direction('uk', 'Український переклад')),
     h('h2', {}, 'Резервна копія'),
-    h('p', {}, 'Прогрес зберігається лише на цьому телефоні. Збережи копію, щоб перенести його на інший.'),
+    h('p', {}, 'Прогрес, твої слова і тексти зберігаються лише на цьому телефоні. Збережи копію, щоб перенести його на інший.'),
     h('div', { class: 'backup' },
       h('button', { class: 'secondary', type: 'button', onclick: exportBackup }, 'Зберегти копію'),
       h('label', { class: 'secondary file' }, 'Відновити з копії',
@@ -741,13 +860,14 @@ const route = () => location.hash.replace(/^#\/?/, '');
 
 function render() {
   const [page, param] = route().split('/');
-  const read = param ? () => reader(param) : library;
+  const isReader = page === 'read' && Boolean(param) && param !== 'new';
+  const read = isReader ? () => reader(param) : param === 'new' ? () => editText() : library;
   const session = { cards: cardsSession, articles: articlesSession, sentences: sentencesSession }[page];
-  const view = session ?? { read, words: dictionary, edit: () => editWord(param), settings }[page] ?? home;
+  const view = session ?? { read, words: dictionary, edit: () => editWord(param), 'edit-text': () => editText(param), settings }[page] ?? home;
   if (canSpeak) speechSynthesis.cancel();
 
-  document.body.classList.toggle('in-session', Boolean(session) || (page === 'read' && Boolean(param)));
-  const section = page === 'edit' ? 'words' : page;
+  document.body.classList.toggle('in-session', Boolean(session) || isReader);
+  const section = { edit: 'words', 'edit-text': 'read' }[page] ?? page;
   for (const tab of tabs.children) {
     if (tab.hash === `#/${section}`) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');

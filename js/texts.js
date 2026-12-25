@@ -201,6 +201,21 @@ export const TEXTS = RAW.map((text) => ({
   parts: text.parts.map((part) => ({ ...part, paragraphs: parseBody(part.body) })),
 }));
 
+/** Готує вставлений текст: прибирає м’які переноси та зайві пробіли, рядок стає абзацом. */
+export function cleanText(raw) {
+  return raw.normalize('NFC').replace(/[\u00AD\u200B\uFEFF]/g, '')
+    .split(/\r?\n/).map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+}
+
+/** Абзаци й речення власного тексту в тому самому вигляді, що й у вбудованих, але без перекладу. */
+export function ownParagraphs(body) {
+  const segmenter = 'Segmenter' in Intl ? new Intl.Segmenter('de', { granularity: 'sentence' }) : null;
+  return body.split('\n').map((line) => {
+    const sentences = segmenter ? [...segmenter.segment(line)].map((s) => s.segment) : line.split(/(?<=[.!?]) /);
+    return sentences.map((s) => ({ de: s.trim(), uk: '' })).filter((s) => s.de);
+  });
+}
+
 /** Ділить речення на слова та розділові знаки: [{ text, isWord }]. */
 export function tokenize(sentence) {
   return sentence.split(/(\p{L}+)/u).filter(Boolean)

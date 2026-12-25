@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { TOPICS, WORDS } from '../js/words.js';
 import { dayNumber, schedule, splitByDue, streak } from '../js/srs.js';
-import { TEXTS, tokenize } from '../js/texts.js';
+import { TEXTS, cleanText, ownParagraphs, tokenize } from '../js/texts.js';
 import { lookup } from '../js/glossary.js';
 import { articleHint } from '../js/hints.js';
 import { normalize, parseBackup, serialize } from '../js/store.js';
@@ -74,6 +74,27 @@ test('форма слова з тексту веде до словникової
   assert.equal(lookup('Café').article, 'das');
   assert.equal(lookup('Jeden').de, 'jeder');
   assert.equal(lookup('Straße').id, 'Straße');
+});
+
+test('утворені форми теж знаходяться, а незнайоме слово ні', () => {
+  assert.equal(lookup('gegangen').de, 'gehen');
+  assert.equal(lookup('lernst').de, 'lernen');
+  assert.equal(lookup('Hauses').de, 'Haus');
+  assert.equal(lookup('Weg').article, 'der');
+  assert.equal(lookup('weg').article, '');
+  assert.equal(lookup('Quarkstrudel'), undefined);
+});
+
+test('вставлений текст ділиться на абзаци й речення', () => {
+  const body = cleanText('  Hallo,  Welt! Wie geht es?\r\n\r\nGu\u00ADten Tag.  ');
+  assert.equal(body, 'Hallo, Welt! Wie geht es?\nGuten Tag.');
+  assert.deepEqual(ownParagraphs(body).map((p) => p.map((s) => s.de)),
+    [['Hallo, Welt!', 'Wie geht es?'], ['Guten Tag.']]);
+});
+
+test('власні тексти потрапляють у копію, а пошкоджені відкидаються', () => {
+  const texts = [{ id: 'text-1', title: 'A', body: 'Hallo.' }, { id: 'text-2', title: 'B' }];
+  assert.deepEqual(parseBackup(serialize(normalize({ texts }))).texts, [texts[0]]);
 });
 
 test('копія прогресу відновлюється, а сміття відкидається', () => {
