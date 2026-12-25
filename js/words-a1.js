@@ -694,4 +694,326 @@ die|Idee|Ideen|ідея|Das ist eine sehr gute Idee.|Це дуже гарна і
 -|okay||гаразд|Ist das für dich okay?|Тебе це влаштовує?
 -|willkommen||ласкаво просимо|Herzlich willkommen in unserer Stadt!|Ласкаво просимо до нашого міста!
 `],
+  ['a1-countries', 'Країни та мови', `
+das|Deutschland|–|Німеччина|Ich wohne seit einem Jahr in Deutschland.|Я живу в Німеччині вже рік.
+das|Österreich|–|Австрія|Wien liegt in Österreich.|Відень розташований в Австрії.
+die|Schweiz|–|Швейцарія|Wir fahren im Winter in die Schweiz.|Узимку ми їдемо до Швейцарії.
+die|Ukraine|–|Україна|Meine Familie kommt aus der Ukraine.|Моя родина з України.
+die|Türkei|–|Туреччина|Mehmet kommt aus der Türkei.|Мехмет із Туреччини.
+das|Polen|–|Польща|Meine Tante arbeitet in Polen.|Моя тітка працює в Польщі.
+das|Italien|–|Італія|In Italien ist das Eis sehr gut.|В Італії дуже смачне морозиво.
+das|Frankreich|–|Франція|Paris ist die Hauptstadt von Frankreich.|Париж — столиця Франції.
+das|Spanien|–|Іспанія|Im Sommer fliegen wir nach Spanien.|Улітку ми летимо до Іспанії.
+das|England|–|Англія|Sie studiert in England.|Вона навчається в Англії.
+das|Europa|–|Європа|Europa hat viele Sprachen.|У Європі багато мов.
+das|Französisch|–|французька мова|Sprichst du Französisch?|Ти розмовляєш французькою?
+das|Spanisch|–|іспанська мова|Mein Freund lernt Spanisch.|Мій друг вчить іспанську.
+das|Italienisch|–|італійська мова|Italienisch klingt sehr schön.|Італійська звучить дуже гарно.
+der|Deutsche|Deutschen|німець|Mein Nachbar ist Deutscher.|Мій сусід — німець.
+der|Österreicher|Österreicher|австрієць|Der neue Lehrer ist Österreicher.|Новий учитель — австрієць.
+der|Ukrainer|Ukrainer|українець|Viele Ukrainer leben in Wien.|Багато українців живуть у Відні.
+die|Ukrainerin|Ukrainerinnen|українка|Meine Kollegin ist Ukrainerin.|Моя колега — українка.
+der|Europäer|Europäer|європеєць|Viele Europäer sprechen zwei Sprachen.|Багато європейців розмовляють двома мовами.
+die|Hauptstadt|Hauptstädte|столиця|Die Hauptstadt der Schweiz ist Bern.|Столиця Швейцарії — Берн.
+das|Ausland|–|закордон|Sie arbeitet seit Mai im Ausland.|Від травня вона працює за кордоном.
+der|Ausländer|Ausländer|іноземець|Viele Ausländer lernen hier Deutsch.|Багато іноземців вчать тут німецьку.
+die|Heimat|–|батьківщина, рідний край|Meine Heimat fehlt mir oft.|Мені часто бракує батьківщини.
+die|Welt|Welten|світ|Sie will die ganze Welt sehen.|Вона хоче побачити весь світ.
+der|Norden|–|північ|Im Norden ist es windig.|На півночі вітряно.
+der|Süden|–|південь|Die Vögel fliegen in den Süden.|Птахи летять на південь.
+der|Osten|–|схід|Die Sonne geht im Osten auf.|Сонце сходить на сході.
+der|Westen|–|захід|Köln liegt im Westen Deutschlands.|Кельн лежить на заході Німеччини.
+-|ausländisch||іноземний|Das ist ein ausländischer Name.|Це іноземне ім’я.
+`],
+  ['a1-forms', 'Анкета й документи', `
+-|geboren||народжений|Ich bin in Kyjiw geboren.|Я народився в Києві.
+das|Geburtsjahr|Geburtsjahre|рік народження|Schreiben Sie hier Ihr Geburtsjahr.|Напишіть тут свій рік народження.
+die|Papiere|nur Plural|документи|Haben Sie Ihre Papiere dabei?|У вас документи з собою?
+der|Familienstand|–|сімейний стан|Der Familienstand steht im Formular.|Сімейний стан вказано в бланку.
+der|Geburtsort|Geburtsorte|місце народження|Bitte nennen Sie Ihren Geburtsort.|Назвіть, будь ласка, місце народження.
+der|Ausweis|Ausweise|посвідчення|Haben Sie Ihren Ausweis dabei?|Ваше посвідчення при вас?
+das|Formular|Formulare|бланк, формуляр|Füllen Sie bitte dieses Formular aus.|Заповніть, будь ласка, цей бланк.
+-|ausfüllen|füllt aus, füllte aus, hat ausgefüllt|заповнювати|Füllen Sie bitte dieses Blatt aus.|Заповніть, будь ласка, цей аркуш.
+die|Unterschrift|Unterschriften|підпис|Hier fehlt noch Ihre Unterschrift.|Тут ще бракує вашого підпису.
+-|unterschreiben|unterschreibt, unterschrieb, hat unterschrieben|підписувати|Bitte unterschreiben Sie hier unten.|Підпишіть, будь ласка, тут унизу.
+die|Anmeldung|Anmeldungen|реєстрація|Die Anmeldung ist nur online möglich.|Реєстрація можлива лише онлайн.
+-|anmelden|meldet an, meldete an, hat angemeldet|реєструвати, записувати|Ich melde meinen Sohn in der Schule an.|Я записую сина до школи.
+-|abgeben|gibt ab, gab ab, hat abgegeben|здавати, віддавати|Gib den Schlüssel bitte an der Rezeption ab.|Здай, будь ласка, ключ на рецепції.
+die|Postleitzahl|Postleitzahlen|поштовий індекс|Die Postleitzahl hat vier Ziffern.|Поштовий індекс має чотири цифри.
+-|weiblich||жіночий, жіночої статі|Das Wort „Lampe“ ist weiblich.|Слово «Lampe» жіночого роду.
+-|männlich||чоловічий, чоловічої статі|Das Wort „Tisch“ ist männlich.|Слово «Tisch» чоловічого роду.
+-|gültig|gültiger, am gültigsten|чинний, дійсний|Mein Ausweis ist noch zwei Jahre gültig.|Моє посвідчення чинне ще два роки.
+der|Beamte|Beamten|держслужбовець|Der Beamte prüft den Pass.|Службовець перевіряє паспорт.
+die|Auskunft|Auskünfte|довідка, інформація|Können Sie mir eine Auskunft geben?|Чи можете ви надати мені інформацію?
+der|Schalter|Schalter|віконце; вимикач|Bitte gehen Sie zu Schalter drei.|Пройдіть, будь ласка, до віконця три.
+-|ankreuzen|kreuzt an, kreuzte an, hat angekreuzt|позначати хрестиком|Kreuzen Sie die richtige Antwort an.|Позначте правильну відповідь.
+die|Anrede|Anreden|звертання|Welche Anrede passt in diesem Brief?|Яке звертання пасує в цьому листі?
+-|sterben|stirbt, starb, ist gestorben|помирати|Sein Großvater ist letztes Jahr gestorben.|Його дідусь помер торік.
+`],
+  ['a1-travel', 'На вокзалі й у дорозі', `
+die|Bahn|Bahnen|залізниця, поїзд|Ich fahre gern mit der Bahn.|Я люблю їздити поїздом.
+die|Halle|Hallen|зала, хол|Wir treffen uns in der Halle.|Ми зустрічаємося в холі.
+die|Durchsage|Durchsagen|оголошення по гучномовцю|Ich habe die Durchsage nicht verstanden.|Я не зрозумів оголошення.
+die|Ansage|Ansagen|голосове повідомлення|Hören Sie bitte die Ansage.|Послухайте, будь ласка, повідомлення.
+das|Gleis|Gleise|колія|Der Zug fährt heute von Gleis drei.|Поїзд сьогодні відходить із третьої колії.
+der|Bahnsteig|Bahnsteige|перон|Auf dem Bahnsteig warten viele Leute.|На пероні чекає багато людей.
+-|einsteigen|steigt ein, stieg ein, ist eingestiegen|сідати (в транспорт)|Bitte steigen Sie vorne ein.|Сідайте, будь ласка, спереду.
+-|aussteigen|steigt aus, stieg aus, ist ausgestiegen|виходити (з транспорту)|Wir steigen am Rathaus aus.|Ми виходимо біля ратуші.
+-|umsteigen|steigt um, stieg um, ist umgestiegen|пересідати|In Linz müssen wir umsteigen.|У Лінці нам треба пересісти.
+die|Ankunft|Ankünfte|прибуття|Die Ankunft verspätet sich etwas.|Прибуття трохи затримується.
+die|Abfahrt|Abfahrten|відправлення|Die Abfahrt ist um acht Uhr zehn.|Відправлення о восьмій десять.
+der|Anschluss|Anschlüsse|пересадка, підключення|Wir haben den Anschluss in Salzburg verpasst.|Ми не встигли на пересадку в Зальцбурзі.
+die|Verspätung|Verspätungen|запізнення|Entschuldigen Sie bitte die Verspätung.|Перепрошую за запізнення.
+der|Automat|Automaten|автомат|Am Automaten gibt es Getränke.|В автоматі є напої.
+die|Autobahn|Autobahnen|автобан|Auf der Autobahn war nichts los.|На автобані було вільно.
+die|S-Bahn|S-Bahnen|міська електричка|Die S-Bahn fährt alle zehn Minuten.|Міська електричка ходить що десять хвилин.
+der|Lkw|Lkws|вантажівка|Der Lkw steht vor der Fabrik.|Вантажівка стоїть перед фабрикою.
+das|Gepäck|–|багаж|Mein Gepäck ist noch im Zug.|Мій багаж ще в поїзді.
+der|Fahrer|Fahrer|водій|Der Fahrer kennt den Weg nicht.|Водій не знає дороги.
+der|Ausflug|Ausflüge|екскурсія, вилазка|Am Sonntag machen wir einen Ausflug.|У неділю ми вирушаємо на екскурсію.
+-|besichtigen|besichtigt, besichtigte, hat besichtigt|оглядати (визначне)|Am Vormittag besichtigen wir das Schloss.|До обіду ми оглядаємо замок.
+die|Sehenswürdigkeit|Sehenswürdigkeiten|визначна пам’ятка|Welche Sehenswürdigkeit gefällt dir am besten?|Яка пам’ятка тобі найбільше подобається?
+die|Führung|Führungen|екскурсія з гідом|Die Führung beginnt um elf.|Екскурсія починається об одинадцятій.
+der|Eintritt|–|вхід (плата)|Der Eintritt ist für Kinder frei.|Вхід для дітей безкоштовний.
+das|Doppelzimmer|Doppelzimmer|двомісний номер|Ein Doppelzimmer für zwei Nächte, bitte.|Двомісний номер на дві ночі, будь ласка.
+das|Einzelzimmer|Einzelzimmer|одномісний номер|Das Einzelzimmer kostet achtzig Euro.|Одномісний номер коштує вісімдесят євро.
+die|Halbpension|–|напівпансіон|Halbpension heißt Frühstück und Abendessen.|Напівпансіон — це сніданок і вечеря.
+die|Rezeption|Rezeptionen|рецепція|Der Schlüssel liegt an der Rezeption.|Ключ на рецепції.
+-|übernachten|übernachtet, übernachtete, hat übernachtet|ночувати|Wir übernachten bei Freunden.|Ми ночуємо в друзів.
+der|Prospekt|Prospekte|буклет|Im Prospekt sah das Hotel größer aus.|У буклеті готель здавався більшим.
+der|Zoll|Zölle|митниця, мито|Der Zoll kontrolliert das Gepäck.|Митниця перевіряє багаж.
+-|wandern|wandert, wanderte, ist gewandert|ходити в походи|Im Herbst wandern wir gern.|Восени ми любимо ходити в походи.
+-|abholen|holt ab, holte ab, hat abgeholt|забирати, зустрічати|Ich hole dich vom Bahnhof ab.|Я заберу тебе з вокзалу.
+`],
+  ['a1-home2', 'Житло й оренда', `
+das|Apartment|Apartments|невелика квартира|Das Apartment hat eine kleine Küche.|У квартирі є маленька кухня.
+der|Raum|Räume|приміщення, кімната|Der Raum ist groß und hell.|Приміщення велике й світле.
+-|mieten|mietet, mietete, hat gemietet|орендувати|Am Wochenende mieten wir ein Auto.|На вихідні ми орендуємо авто.
+-|vermieten|vermietet, vermietete, hat vermietet|здавати в оренду|Er vermietet ein Zimmer an Studenten.|Він здає кімнату студентам.
+der|Vermieter|Vermieter|орендодавець|Der Vermieter wohnt im selben Haus.|Орендодавець живе в тому самому будинку.
+-|umziehen|zieht um, zog um, ist umgezogen|переїжджати|Im Herbst ziehen wir nach Bonn um.|Восени ми переїжджаємо до Бонна.
+das|Möbel|Möbel|меблі (зазвичай у множині)|Die Möbel kommen nächste Woche.|Меблі привезуть наступного тижня.
+der|Aufzug|Aufzüge|ліфт|Der Aufzug ist wieder kaputt.|Ліфт знову зламався.
+der|Stock|Stockwerke|поверх|Unsere Wohnung ist im vierten Stock.|Наша квартира на п’ятому поверсі.
+das|Erdgeschoss|Erdgeschosse|перший поверх|Die Praxis ist im Erdgeschoss.|Кабінет на першому поверсі.
+die|Ordnung|Ordnungen|порядок|Mit dem Auto ist alles in Ordnung.|З машиною все гаразд.
+die|Reparatur|Reparaturen|ремонт|Die Reparatur dauert zwei Tage.|Ремонт триватиме два дні.
+-|reparieren|repariert, reparierte, hat repariert|ремонтувати|Mein Bruder repariert Fahrräder.|Мій брат ремонтує велосипеди.
+der|Quadratmeter|Quadratmeter|квадратний метр|Die Wohnung hat achtzig Quadratmeter.|Квартира має вісімдесят квадратних метрів.
+-|ruhig|ruhiger, am ruhigsten|спокійний, тихий|Unsere Straße ist sehr ruhig.|Наша вулиця дуже тиха.
+`],
+  ['a1-post', 'Пошта, телефон, банк', `
+das|Fax|Faxe|факс|Schicken Sie uns bitte ein Fax.|Надішліть нам, будь ласка, факс.
+die|Karte|Karten|картка, листівка|Ich zahle mit Karte.|Я плачу карткою.
+-|bar||готівкою|Kann ich bar bezahlen?|Можна заплатити готівкою?
+die|CD|CDs|компакт-диск|Die CD liegt im Auto.|Диск лежить у машині.
+-|anklicken|klickt an, klickte an, hat angeklickt|натискати мишкою, клікати|Bitte klicken Sie hier an.|Натисніть, будь ласка, тут.
+der|Absender|Absender|відправник|Der Absender ist unbekannt.|Відправник невідомий.
+der|Empfänger|Empfänger|одержувач|Der Empfänger war nicht zu Hause.|Одержувача не було вдома.
+die|Briefmarke|Briefmarken|поштова марка|Ich brauche eine Briefmarke für diesen Brief.|Мені потрібна марка для цього листа.
+der|Anruf|Anrufe|телефонний дзвінок|Ich warte auf einen wichtigen Anruf.|Я чекаю на важливий дзвінок.
+der|Anrufbeantworter|Anrufbeantworter|автовідповідач|Bitte sprechen Sie auf den Anrufbeantworter.|Залиште, будь ласка, повідомлення на автовідповідачі.
+-|telefonieren|telefoniert, telefonierte, hat telefoniert|говорити по телефону|Sie telefoniert stundenlang mit ihrer Mutter.|Вона годинами говорить по телефону з мамою.
+die|Vorwahl|Vorwahlen|телефонний код|Welche Vorwahl hat Salzburg?|Який телефонний код Зальцбурга?
+die|Nachricht|Nachrichten|новина, повідомлення|Hast du meine Nachricht gelesen?|Ти прочитав моє повідомлення?
+das|Konto|Konten|рахунок (у банку)|Ich möchte ein Konto eröffnen.|Я хочу відкрити рахунок.
+-|überweisen|überweist, überwies, hat überwiesen|переказувати (гроші)|Ich überweise Ihnen das Geld morgen.|Я перекажу вам гроші завтра.
+der|Drucker|Drucker|принтер|Der Drucker hat kein Papier mehr.|У принтері закінчився папір.
+-|drucken|druckt, druckte, hat gedruckt|друкувати|Der Laden druckt auch Fotos.|Крамниця друкує й фотографії.
+-|schicken|schickt, schickte, hat geschickt|надсилати|Schick mir bitte die Adresse.|Надішли мені, будь ласка, адресу.
+`],
+  ['a1-jobs', 'Робота, навчання, іспит', `
+der|Doktor|Doktoren|лікар, доктор|Ich muss heute zum Doktor gehen.|Мені сьогодні треба до лікаря.
+die|Stelle|Stellen|посада, місце|Die Stelle ist leider schon besetzt.|Ця посада, на жаль, уже зайнята.
+der|Arbeitsplatz|Arbeitsplätze|робоче місце|Mein Arbeitsplatz ist am Fenster.|Моє робоче місце біля вікна.
+-|arbeitslos||безробітний|Seit einem Monat ist er arbeitslos.|Він уже місяць безробітний.
+das|Praktikum|Praktika|практика, стажування|Sie macht ein Praktikum im Krankenhaus.|Вона проходить практику в лікарні.
+die|Praxis|Praxen|лікарський кабінет, практика|Die Praxis ist mittwochs geschlossen.|Кабінет щосереди зачинений.
+das|Studium|Studien|навчання в університеті|Das Studium dauert mindestens drei Jahre.|Навчання триває щонайменше три роки.
+die|Prüfung|Prüfungen|іспит|Die Prüfung war nicht schwer.|Іспит був неважкий.
+die|Aufgabe|Aufgaben|завдання|Diese Aufgabe ist schwieriger als gedacht.|Це завдання складніше, ніж здавалося.
+die|Aussage|Aussagen|висловлювання; свідчення|Seine Aussage klingt nicht glaubwürdig.|Його свідчення звучить непереконливо.
+die|Lösung|Lösungen|розв’язання, рішення|Wir finden bestimmt eine Lösung.|Ми точно знайдемо рішення.
+das|Ergebnis|Ergebnisse|результат|Das Ergebnis kommt nächste Woche.|Результат буде наступного тижня.
+das|Thema|Themen|тема|Das Thema ist für alle wichtig.|Ця тема важлива для всіх.
+der|Teil|Teile|частина|Der letzte Teil gefällt mir besonders.|Остання частина мені особливо подобається.
+die|Gruppe|Gruppen|група|Unsere Gruppe trifft sich um neun.|Наша група зустрічається о дев’ятій.
+der|Plan|Pläne|план|Was ist dein Plan für heute?|Який у тебе план на сьогодні?
+die|Maschine|Maschinen|машина, верстат|Wie funktioniert diese Maschine?|Як працює ця машина?
+das|Gespräch|Gespräche|розмова|Das Gespräch dauerte eine halbe Stunde.|Розмова тривала пів години.
+die|Anzeige|Anzeigen|оголошення; заява в поліцію|Ich habe Ihre Anzeige gelesen.|Я прочитав ваше оголошення.
+-|verdienen|verdient, verdiente, hat verdient|заробляти|Wie viel verdient man dort?|Скільки там заробляють?
+-|anfangen|fängt an, fing an, hat angefangen|починати(ся)|Der Unterricht fängt um acht an.|Заняття починається о восьмій.
+-|aufhören|hört auf, hörte auf, hat aufgehört|припиняти(ся)|Der Regen hört gleich auf.|Дощ зараз припиниться.
+der|Anfang|Anfänge|початок|Am Anfang war alles neu.|Спочатку все було новим.
+das|Ende|Enden|кінець|Das Ende des Films ist traurig.|Кінець фільму сумний.
+-|pünktlich|pünktlicher, am pünktlichsten|пунктуальний, вчасно|Der Zug war heute pünktlich.|Поїзд сьогодні прибув вчасно.
+-|selbstständig|selbstständiger, am selbstständigsten|самостійний|Sie arbeitet seit Mai selbstständig.|Від травня вона працює сама на себе.
+die|Hausfrau|Hausfrauen|домогосподарка|Meine Oma war immer Hausfrau.|Моя бабуся завжди була домогосподаркою.
+`],
+  ['a1-family2', 'Близькі, свята, запрошення', `
+die|Partnerin|Partnerinnen|партнерка|Seine Partnerin heißt Olena.|Його партнерку звати Олена.
+-|gratulieren|gratuliert, gratulierte, hat gratuliert|вітати|Wir gratulieren dir zum Geburtstag!|Вітаємо тебе з днем народження!
+-|herzlich||сердечний|Vielen herzlichen Dank für die Blumen!|Щиро дякую за квіти!
+die|Ehefrau|Ehefrauen|дружина|Seine Ehefrau kommt aus Spanien.|Його дружина з Іспанії.
+der|Ehemann|Ehemänner|чоловік (у шлюбі)|Ihr Ehemann arbeitet bei der Bahn.|Її чоловік працює на залізниці.
+die|Großeltern|nur Plural|дідусь і бабуся|Meine Großeltern wohnen auf dem Land.|Мої дідусь і бабуся живуть у селі.
+der|Jugendliche|Jugendlichen|підліток|Viele Jugendliche treffen sich im Park.|Багато підлітків зустрічаються в парку.
+der|Erwachsene|Erwachsenen|дорослий|Erwachsene zahlen zehn Euro.|Дорослі платять десять євро.
+der|Junge|Jungen|хлопець|Der Junge hat einen Hund.|У хлопця є собака.
+die|Dame|Damen|дама, пані|Die Dame dort wartet auf Sie.|Та пані чекає на вас.
+der|Bekannte|Bekannten|знайомий|Ein Bekannter hat mir geholfen.|Мені допоміг один знайомий.
+der|Partner|Partner|партнер|Ihr Partner kommt aus Italien.|Її партнер з Італії.
+der|Verwandte|Verwandten|родич|Am Sonntag besuchen uns Verwandte.|У неділю до нас приїдуть родичі.
+die|Hochzeit|Hochzeiten|весілля|Die Hochzeit ist im Juni.|Весілля в червні.
+die|Party|Partys|вечірка|Die Party war bis drei Uhr.|Вечірка тривала до третьої.
+die|Einladung|Einladungen|запрошення|Vielen Dank für die Einladung!|Щиро дякую за запрошення!
+-|einladen|lädt ein, lud ein, hat eingeladen|запрошувати|Sie lädt alle Nachbarn ein.|Вона запрошує всіх сусідів.
+der|Glückwunsch|Glückwünsche|вітання|Herzlichen Glückwunsch zur Prüfung!|Щирі вітання зі складеним іспитом!
+der|Gruß|Grüße|привіт, вітання|Viele Grüße an deine Eltern!|Вітання твоїм батькам!
+das|Glück|–|щастя, удача|Du hast wirklich Glück gehabt.|Тобі справді пощастило.
+-|kennenlernen|lernt kennen, lernte kennen, hat kennengelernt|знайомитися|Wo habt ihr euch kennengelernt?|Де ви познайомилися?
+-|mitbringen|bringt mit, brachte mit, hat mitgebracht|приносити з собою|Bring bitte einen Salat mit!|Принеси з собою салат!
+-|mitnehmen|nimmt mit, nahm mit, hat mitgenommen|брати з собою|Nimm lieber einen Schirm mit.|Краще візьми з собою парасольку.
+-|mitmachen|macht mit, machte mit, hat mitgemacht|брати участь|Hast du Lust mitzumachen?|Хочеш узяти участь?
+die|Freizeit|–|вільний час|In meiner Freizeit male ich gern.|У вільний час я люблю малювати.
+der|Verein|Vereine|товариство, клуб|Sie spielt Fußball in einem Verein.|Вона грає у футбол у клубі.
+die|Disco|Discos|дискотека|Früher ging sie jeden Samstag in die Disco.|Раніше вона щосуботи ходила на дискотеку.
+-|gewinnen|gewinnt, gewann, hat gewonnen|вигравати|Unsere Schule hat das Spiel gewonnen.|Наша школа виграла матч.
+-|sich freuen|freut sich, freute sich, hat sich gefreut|радіти (über, auf + Akk.)|Ich freue mich auf das Wochenende.|Я з нетерпінням чекаю вихідних.
+`],
+  ['a1-shopping2', 'Покупки: ще слова', `
+die|Zigarette|Zigaretten|сигарета|Hier sind Zigaretten verboten.|Тут сигарети заборонені.
+das|Lokal|Lokale|заклад, ресторанчик|Das Lokal ist heute geschlossen.|Заклад сьогодні зачинено.
+die|Kleidung|–|одяг|Warme Kleidung ist im Winter wichtig.|Узимку важливий теплий одяг.
+die|Größe|Größen|розмір|Welche Größe haben Sie?|Який у вас розмір?
+das|Angebot|Angebote|пропозиція|Das Angebot gilt bis Freitag.|Пропозиція діє до п’ятниці.
+die|Rechnung|Rechnungen|рахунок|Die Rechnung, bitte!|Рахунок, будь ласка!
+-|günstig|günstiger, am günstigsten|вигідний, недорогий|Das war ein günstiges Angebot.|Це була вигідна пропозиція.
+-|zahlen|zahlt, zahlte, hat gezahlt|платити|Wir möchten bitte zahlen.|Ми хочемо розрахуватися.
+-|bekommen|bekommt, bekam, hat bekommen|отримувати|Ich bekomme heute Besuch.|До мене сьогодні прийдуть гості.
+-|anziehen|zieht an, zog an, hat angezogen|одягати|Zieh dir etwas Warmes an.|Одягни щось тепле.
+-|ausziehen|zieht aus, zog aus, hat ausgezogen|роздягати; виїжджати|Zieh bitte die Schuhe aus.|Роззуйся, будь ласка.
+das|Lebensmittel|Lebensmittel|продукт харчування|Lebensmittel werden immer teurer.|Продукти харчування дедалі дорожчають.
+das|Öl|Öle|олія|Gib etwas Öl in die Pfanne.|Налий трохи олії на сковорідку.
+-|grillen|grillt, grillte, hat gegrillt|смажити на грилі|Im Sommer grillen wir im Garten.|Улітку ми смажимо на грилі в саду.
+der|Appetit|–|апетит|Heute habe ich keinen Appetit.|Сьогодні в мене немає апетиту.
+das|Gewicht|Gewichte|вага|Das Gewicht des Koffers ist zu hoch.|Вага валізи завелика.
+-|holen|holt, holte, hat geholt|приносити, іти по щось|Ich hole schnell Brot.|Я швиденько сходжу по хліб.
+-|gehören|gehört, gehörte, hat gehört|належати|Wem gehört dieser Schirm?|Чия це парасолька?
+-|breit|breiter, am breitesten|широкий|Der Fluss ist hier sehr breit.|Річка тут дуже широка.
+-|bitter|bitterer, am bittersten|гіркий|Die Medizin schmeckt sehr bitter.|Ліки дуже гіркі на смак.
+`],
+  ['a1-signs', 'Знаки й правила', `
+-|Achtung!||Увага!|Achtung, der Zug fährt ein!|Увага, поїзд прибуває!
+die|Öffnungszeiten|nur Plural|години роботи|Wie sind die Öffnungszeiten?|Які години роботи?
+das|Schild|Schilder|вивіска, знак|Auf dem Schild steht „Kein Eingang“.|На табличці написано «Входу немає».
+die|Vorsicht|–|обережність|Vorsicht, frisch gestrichen!|Обережно, пофарбовано!
+-|verboten||заборонений|Rauchen ist hier verboten.|Курити тут заборонено.
+-|erlauben|erlaubt, erlaubte, hat erlaubt|дозволяти|Meine Eltern haben mir das nie erlaubt.|Мої батьки ніколи мені цього не дозволяли.
+-|drücken|drückt, drückte, hat gedrückt|натискати|Sie müssen auf den Knopf drücken.|Треба натиснути на кнопку.
+-|halten|hält, hielt, hat gehalten|тримати; зупинятися|Der Bus hält direkt vor der Schule.|Автобус зупиняється просто перед школою.
+-|anmachen|macht an, machte an, hat angemacht|вмикати|Machst du bitte das Radio an?|Увімкнеш, будь ласка, радіо?
+-|ausmachen|macht aus, machte aus, hat ausgemacht|вимикати; домовлятися|Mach bitte den Fernseher aus.|Вимкни, будь ласка, телевізор.
+das|Feuer|Feuer|вогонь|Das Feuer ist noch warm.|Вогонь ще теплий.
+-|besetzt||зайнятий|Dieser Platz ist leider besetzt.|Це місце, на жаль, зайняте.
+-|automatisch||автоматичний|Die Tür schließt automatisch.|Двері зачиняються автоматично.
+die|Ecke|Ecken|ріг, кут|Das Café ist gleich um die Ecke.|Кафе одразу за рогом.
+die|Mitte|–|середина|In der Mitte steht ein Brunnen.|Посередині стоїть фонтан.
+der|Schluss|Schlüsse|кінець, висновок|Zum Schluss sangen alle zusammen.|Наприкінці всі співали разом.
+`],
+  ['a1-verbs3', 'Дієслова: ще', `
+-|baden|badet, badete, hat gebadet|купатися|Die Kinder baden im See.|Діти купаються в озері.
+-|enden|endet, endete, hat geendet|закінчуватися|Der Kurs endet um zwölf Uhr.|Курс закінчується о дванадцятій.
+-|kriegen|kriegt, kriegte, hat gekriegt|отримувати (розмовне)|Ich kriege heute Besuch.|До мене сьогодні прийдуть гості.
+-|anbieten|bietet an, bot an, hat angeboten|пропонувати|Darf ich Ihnen etwas zu trinken anbieten?|Можна запропонувати вам щось випити?
+-|aussehen|sieht aus, sah aus, hat ausgesehen|мати вигляд|Du siehst heute müde aus.|Ти сьогодні маєш утомлений вигляд.
+-|bedeuten|bedeutet, bedeutete, hat bedeutet|означати|Was bedeutet dieses Wort?|Що означає це слово?
+-|benutzen|benutzt, benutzte, hat benutzt|користуватися|Darf ich dein Telefon benutzen?|Можна скористатися твоїм телефоном?
+-|bitten|bittet, bat, hat gebeten|просити (um + Akk.)|Ich bitte dich um einen Gefallen.|Я прошу тебе про послугу.
+-|dauern|dauert, dauerte, hat gedauert|тривати|Wie lange dauert die Fahrt?|Скільки триває поїздка?
+-|danken|dankt, dankte, hat gedankt|дякувати|Ich danke Ihnen für alles.|Дякую вам за все.
+-|sich entschuldigen|entschuldigt sich, entschuldigte sich, hat sich entschuldigt|вибачатися|Er entschuldigt sich bei seiner Frau.|Він вибачається перед дружиною.
+-|empfehlen|empfiehlt, empfahl, hat empfohlen|рекомендувати|Was können Sie uns heute empfehlen?|Що ви можете нам порадити сьогодні?
+-|erzählen|erzählt, erzählte, hat erzählt|розповідати|Erzähl mir von deinem Urlaub!|Розкажи мені про свою відпустку!
+-|fehlen|fehlt, fehlte, hat gefehlt|бракувати, бути відсутнім|In der Suppe fehlt Salz.|У супі бракує солі.
+-|lachen|lacht, lachte, hat gelacht|сміятися|Über den Witz lachen alle.|З цього жарту всі сміються.
+-|riechen|riecht, roch, hat gerochen|пахнути; нюхати|Hier riecht es nach frischem Brot.|Тут пахне свіжим хлібом.
+-|scheinen|scheint, schien, hat geschienen|світити; здаватися|Endlich scheint wieder die Sonne.|Нарешті знову світить сонце.
+-|stellen|stellt, stellte, hat gestellt|ставити|Er stellt die Blumen ans Fenster.|Він ставить квіти на вікно.
+-|sich kümmern|kümmert sich, kümmerte sich, hat sich gekümmert|дбати (um + Akk.)|Er kümmert sich um seine kranke Mutter.|Він дбає про свою хвору маму.
+-|sich vorstellen|stellt sich vor, stellte sich vor, hat sich vorgestellt|уявляти собі; представлятися|Das kann ich mir gut vorstellen.|Я можу собі це добре уявити.
+-|vorstellen|stellt vor, stellte vor, hat vorgestellt|знайомити, представляти; уявляти|Darf ich Ihnen meine Kollegin vorstellen?|Дозвольте познайомити вас із моєю колегою.
+-|weh tun|tut weh, tat weh, hat weh getan|боліти|Mir tut der Fuß weh.|У мене болить нога.
+`],
+  ['a1-small', 'Малі слова: ще', `
+-|daneben||поруч|Das Hotel ist am Bahnhof, daneben ist ein Café.|Готель біля вокзалу, поруч є кафе.
+-|gerade||саме зараз|Ich koche gerade.|Я саме готую.
+-|euer|eure|ваш (до друзів)|Ist das euer Hund?|Це ваш собака?
+-|lange||довго|Wie lange dauert der Film?|Скільки триває фільм?
+-|eilig||терміновий, поспішний|Ich habe es heute eilig.|Я сьогодні поспішаю.
+-|Lieblings-||улюблений|Blau ist meine Lieblingsfarbe.|Синій — мій улюблений колір.
+der|Zentimeter|Zentimeter|сантиметр|Der Tisch ist achtzig Zentimeter hoch.|Стіл заввишки вісімдесят сантиметрів.
+der|Tagesablauf|Tagesabläufe|розпорядок дня|Mein Tagesablauf ist immer gleich.|Мій розпорядок дня завжди однаковий.
+das|Frühjahr|–|весна|Im Frühjahr ist es oft windig.|Навесні часто вітряно.
+-|ab||від, починаючи з|Ab morgen habe ich Urlaub.|Від завтра в мене відпустка.
+-|allein||сам, наодинці|Ich reise gern allein.|Я люблю подорожувати сам.
+-|also||отже|Es regnet, also bleiben wir zu Hause.|Іде дощ, отже, ми лишаємося вдома.
+-|beide||обидва|Beide Schwestern sind Ärztinnen.|Обидві сестри — лікарки.
+-|bekannt|bekannter, am bekanntesten|відомий|Das Lied ist in ganz Europa bekannt.|Ця пісня відома в усій Європі.
+-|böse|böser, am bösesten|злий|Mama ist böse auf mich.|Мама на мене сердита.
+-|circa||близько, приблизно|Die Fahrt dauert circa drei Stunden.|Поїздка триває близько трьох годин.
+-|da||оскільки|Da es spät war, fuhren wir heim.|Оскільки було пізно, ми поїхали додому.
+-|dieser||цей|Dieser Kuchen ist von meiner Oma.|Цей пиріг від моєї бабусі.
+-|draußen||надворі|Die Kinder spielen gern draußen.|Діти люблять гратися надворі.
+-|durch||через, крізь|Wir gehen durch den Park.|Ми йдемо через парк.
+-|einmal||один раз; колись|Einmal pro Woche gehe ich schwimmen.|Раз на тиждень я ходжу плавати.
+-|fremd|fremder, am fremdesten|чужий, незнайомий|Am Anfang war mir hier alles fremd.|Спочатку мені тут усе було чуже.
+-|früher||раніше|Früher habe ich viel geraucht.|Раніше я багато курив.
+-|gegen||проти; близько|Ich brauche etwas gegen Kopfschmerzen.|Мені потрібно щось від головного болю.
+der|Grad|Grade|градус|Heute haben wir dreißig Grad.|Сьогодні тридцять градусів.
+-|hinten||ззаду|Hinten im Garten steht ein Baum.|У глибині саду стоїть дерево.
+-|klar|klarer, am klarsten|ясний, зрозумілий|Ist jetzt alles klar?|Тепер усе зрозуміло?
+-|kulturell||культурний|Die Stadt hat kulturell viel zu bieten.|Місто пропонує багато культурних подій.
+die|Milliarde|Milliarden|мільярд|Auf der Erde leben acht Milliarden Menschen.|На Землі живе вісім мільярдів людей.
+-|möglich||можливий|Ist es heute noch möglich?|Це можливо ще сьогодні?
+der|Moment|Momente|мить, момент|Einen Moment, bitte!|Одну хвилинку, будь ласка!
+-|normal|normaler, am normalsten|нормальний|Das ist ganz normal.|Це цілком нормально.
+-|so||так|Bitte schreib es so.|Напиши це, будь ласка, так.
+-|tot||мертвий|Der Fisch ist leider tot.|Рибка, на жаль, мертва.
+-|über||над; про|Die Lampe hängt über dem Tisch.|Лампа висить над столом.
+-|weiter||далі|Lesen Sie bitte weiter.|Читайте, будь ласка, далі.
+-|wunderbar|wunderbarer, am wunderbarsten|чудовий|Das war ein wunderbarer Abend.|Це був чудовий вечір.
+-|zufrieden|zufriedener, am zufriedensten|задоволений|Der Kunde ist mit allem zufrieden.|Клієнт усім задоволений.
+-|zurück||назад|Ich bin um zehn zurück.|Я повернуся о десятій.
+-|zurzeit||наразі|Zurzeit wohne ich bei meinen Eltern.|Наразі я живу в батьків.
+-|zwischen||між|Die Post ist zwischen der Bank und dem Hotel.|Пошта між банком і готелем.
+-|ein bisschen||трохи|Ich spreche ein bisschen Deutsch.|Я трохи говорю німецькою.
+die|Bitte|Bitten|прохання|Ich habe eine kleine Bitte.|У мене маленьке прохання.
+die|Entschuldigung|Entschuldigungen|вибачення|Seine Entschuldigung klang ehrlich.|Його вибачення прозвучало щиро.
+der|Dank|–|подяка|Vielen Dank für Ihre Geduld.|Дуже дякую за терпіння.
+der|Blick|Blicke|погляд, вид|Ein Blick genügte ihr.|Їй вистачило одного погляду.
+`],
+  ['a1-phrases2', 'Фрази для розмови на іспиті', `
+-|Sehr geehrte Damen und Herren||Шановні пані та панове|Sehr geehrte Damen und Herren, ich habe eine Frage.|Шановні пані та панове, я маю запитання.
+-|Auf Wiederhören!||До побачення! (по телефону)|Vielen Dank für den Anruf. Auf Wiederhören!|Дякую за дзвінок. До побачення!
+-|Ich heiße …||Мене звати …|Ich heiße Olena und komme aus Lwiw.|Мене звати Олена, я зі Львова.
+-|Ich komme aus …||Я з … (звідки)|Ich komme aus der Ukraine.|Я з України.
+-|Wie alt sind Sie?||Скільки вам років?|Wie alt sind Sie, Herr Klein?|Скільки вам років, пане Кляйн?
+-|Was sind Sie von Beruf?||Хто ви за професією?|Was sind Sie von Beruf, Frau Lang?|Хто ви за професією, пані Ланг?
+-|Können Sie das buchstabieren?||Можете сказати це по літерах?|Können Sie das bitte buchstabieren?|Можете, будь ласка, сказати це по літерах?
+-|Können Sie das wiederholen?||Можете це повторити?|Können Sie das bitte wiederholen?|Можете це, будь ласка, повторити?
+-|Sprechen Sie bitte langsam.||Говоріть, будь ласка, повільно.|Sprechen Sie bitte etwas langsamer.|Говоріть, будь ласка, трохи повільніше.
+-|Was bedeutet das?||Що це означає?|Was bedeutet das Wort?|Що означає це слово?
+-|Wie heißt das auf Deutsch?||Як це буде німецькою?|Wie heißt das auf Deutsch, bitte?|Як це буде німецькою?
+-|Ich möchte einen Termin.||Я хочу записатися на прийом.|Ich möchte bitte einen Termin am Montag.|Я хочу записатися на понеділок.
+-|Wie komme ich zum …?||Як мені дістатися до …?|Wie komme ich zum Bahnhof?|Як мені дістатися до вокзалу?
+-|Haben Sie …?||У вас є …?|Haben Sie das Hemd auch in Blau?|У вас є ця сорочка ще й у синьому кольорі?
+-|Zahlen, bitte!||Рахунок, будь ласка!|Zahlen, bitte! Wir möchten gehen.|Рахунок, будь ласка! Ми хочемо йти.
+-|Zusammen oder getrennt?||Разом чи окремо? (про рахунок)|Zahlen Sie zusammen oder getrennt?|Ви платите разом чи окремо?
+-|Hier, bitte.||Ось, прошу.|Ihr Kaffee! Hier, bitte.|Ваша кава! Ось, прошу.
+-|Kann ich Ihnen helfen?||Чим можу допомогти?|Guten Tag, kann ich Ihnen helfen?|Добрий день, чим можу допомогти?
+-|Liebe Grüße||З найкращими вітаннями (другові)|Liebe Grüße aus Berlin!|Сердечні вітання з Берліна!
+-|Ich kann leider nicht kommen.||На жаль, я не можу прийти.|Ich kann morgen leider nicht kommen.|На жаль, я не можу завтра прийти.
+`],
 ];

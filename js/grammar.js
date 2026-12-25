@@ -10,6 +10,7 @@
 // *зірочки* виділяють важливе.
 
 import { CASES } from './grammar-cases.js';
+import { BASICS } from './grammar-basics.js';
 
 const RAW = [
   ['sein-haben', 'A1', 'sein і haben', 'Дієслова «бути» і «мати»', `
@@ -286,7 +287,7 @@ Akkusativ відповідає на питання *wen?* (кого?) або *wa
 ? Es gibt hier ___ Supermarkt. | einen | ein | einem :: Після es gibt — Akkusativ, рід чоловічий.
 ? Der Hund läuft um ___ Haus. | das | dem | den :: Після um — Akkusativ, середній рід: das.
 `],
-  ['dativ', 'A2', 'Dativ', 'Давальний відмінок', `
+  ['dativ', 'A1', 'Dativ', 'Давальний відмінок', `
 Якщо Akkusativ — це річ, яку передають, то Dativ — це *той, хто її отримує*. Ich gebe *dem Kind* einen Apfel: яблуко переходить з рук у руки, а дитина — його адресат.
 Звідси й решта значень. Допомога, подяка, відповідь теж «адресовані» комусь: helfen, danken, antworten.
 Крім того, Dativ узяв на себе роботу українських орудного й місцевого відмінків. «З другом», «у школі», «після роботи» — усе це Dativ: mit *dem* Freund, in *der* Schule, nach *der* Arbeit.
@@ -492,7 +493,7 @@ Müssen чи sollen? *Müssen* — необхідність, яку ти сам 
 ? Ich verstehe dich ___. | nicht | kein | nichts :: Заперечуємо дієслово: nicht у кінці.
 ? Sie hat ___ Zeit. | keine | nicht | kein :: die Zeit без артикля: keine.
 `],
-  ['perfekt', 'A2', 'Perfekt', 'Минулий час', `
+  ['perfekt', 'A1', 'Perfekt', 'Минулий час', `
 Perfekt складається з *двох частин*. Перша (habe, bin) каже, хто діяв. Друга (gemacht, gegangen) каже, що саме зробили. Разом це знайома рамка: допоміжне на другому місці, Partizip у кінці.
 Допоміжне слово тут не перекладається. Ich *habe* gekauft — не «маю куплене», а просто «я купив».
 Коли sein? Постав питання: чи людина після дії опинилася *в іншому місці або в іншому стані*? Поїхав, прийшов — інше місце. Прокинувся, виріс — інший стан. Тоді *sein*. Якщо ж дія спрямована на щось інше (купив, прочитав, побачив), — *haben*.
@@ -533,7 +534,7 @@ Perfekt складається з *двох частин*. Перша (habe, bin
 ? Gestern ___ ich müde. | war | habe | hatte :: Для sein вживаємо war.
 ? Ich habe in Kyjiw ___. | studiert | gestudiert | studieren :: Дієслова на -ieren не мають ge.
 `],
-  ['wechsel', 'A2', 'in, an, auf …', 'Прийменники місця', `
+  ['wechsel', 'A1', 'in, an, auf …', 'Прийменники місця', `
 Ці дев’ять прийменників самі відмінка не вирішують. Вони чекають на *сенс речення*.
 Уяви фотографію і відео. На фото все стоїть на своїх місцях: книжка *на столі*. Це Dativ, питання *Wo?* На відео щось змінює місце: книжка летить *на стіл*. Це Akkusativ, питання *Wohin?*
 Українська робить те саме, тільки іншими закінченнями: «на стол*і*» і «на сті*л*», «у школ*і*» і «в школ*у*». Тож підказка завжди під рукою: якщо українською місцевий відмінок, німецькою Dativ.
@@ -710,7 +711,7 @@ Präteritum — це минулий час оповідань, новин і к�
 ? Als wir ankamen, ___ alle schon gegessen. | hatten | waren | haben :: essen — haben: hatten gegessen.
 ? Er fand den Schlüssel, den er ___. | verloren hatte | verloren war | verlieren hatte :: Partizip II від verlieren — verloren.
 `],
-  ['adjektive', 'B1', 'Adjektivendungen', 'Закінчення прикметників', `
+  ['adjektive', 'A2', 'Adjektivendungen', 'Закінчення прикметників', `
 Усе тримається на одній ідеї: *хтось один* перед іменником має чітко показати рід і відмінок. Назвімо це «сигналом».
 Якщо сигнал уже дав артикль (*der*, *dem*, *einen*), прикметнику лишається нейтральне закінчення -e або -en. Він ніби каже: «усе вже зрозуміло».
 Якщо артикль сигналу *не дав*, його дає прикметник. Ein може бути й чоловічим, і середнім родом, тому: ein neu*er* Tisch (сигнал від de*r*), ein neu*es* Buch (сигнал від da*s*).
@@ -754,7 +755,7 @@ Ein не показує роду, тому рід показує прикмет�
 ? Die ___ Frau ist meine Nachbarin. | alte | alten | alter :: die + жіночий рід: -e.
 ? Er hat keine ___ Schuhe. | warmen | warme | warmer :: Множина після keine: -en.
 `],
-  ['relativsaetze', 'B1', 'Relativsätze', 'Означальні речення', `
+  ['relativsaetze', 'A2', 'Relativsätze', 'Означальні речення', `
 Означальне речення — це довгий прикметник. Замість «*знайомий* чоловік» кажемо «чоловік, *якого я знаю*». Воно пояснює іменник, тому й стоїть одразу після нього.
 Насправді тут зливаються два речення: Das ist der Mann. Ich kenne *den Mann*. Друге den Mann скорочується до *den* і пересувається наперед: Das ist der Mann, *den* ich kenne.
 Звідси й обидва правила. *Рід і число* — від іменника, бо займенник говорить про нього. *Відмінок* — від ролі в другому реченні, бо він звідти прийшов.
@@ -791,7 +792,7 @@ Ein не показує роду, тому рід показує прикмет�
 ? Das ist alles, ___ ich weiß. | was | das | die :: Після alles — was.
 ? Die Firma, für ___ sie arbeitet, ist groß. | die | der | den :: für + Akkusativ, жіночий рід: die.
 `],
-  ['konjunktiv', 'B1', 'Konjunktiv II', 'Умовний спосіб', `
+  ['konjunktiv', 'A2', 'Konjunktiv II', 'Умовний спосіб', `
 Konjunktiv II переносить нас *із реальності в уяву*. Ich habe Zeit — факт. Ich *hätte* Zeit — уявна картина: «я б мав час».
 Українською для цього є «б» або «би». Тому перша перевірка проста: якщо в українському реченні є *би*, німецькою потрібен Konjunktiv II.
 Чому ним передають ввічливість? Könn*ten* Sie … ? звучить так, ніби я лише *припускаю*, що ви можете, і лишаю вам вибір. Українською теж: «чи не могли *б* ви».
@@ -828,7 +829,7 @@ Konjunktiv II переносить нас *із реальності в уяву
 ? Du ___ weniger arbeiten. | solltest | sollst würdest | wärst :: Порада — solltest.
 ? Ohne dich ___ ich den Zug verpasst. | hätte | wäre | würde :: Минуле: hätte + Partizip II (verpassen — haben).
 `],
-  ['passiv', 'B1', 'Passiv', 'Пасивний стан', `
+  ['passiv', 'A2', 'Passiv', 'Пасивний стан', `
 У звичайному реченні в центрі той, хто діє: *Der Bäcker* backt das Brot. А якщо пекар нікого не цікавить? Тоді в центр ставимо хліб: *Das Brot* wird gebacken.
 Те, що було в Akkusativ (на що спрямована дія), стає *підметом* у Nominativ. Той, хто діяв, зникає або стає доповненням з von.
 Werden тут не перекладається. Воно лише показує, що з підметом *щось роблять*. Українською ми зазвичай кажемо безособово: «хліб *печуть*», «дім *збудували*».
@@ -937,7 +938,7 @@ Genitiv з’єднує два іменники й показує, що один
 ? Während ___ Pause trinke ich Kaffee. | der | die | des :: die Pause у Genitiv: der Pause.
 ? Die Eltern meiner ___ wohnen in Linz. | Freundin | Freundins | Freundinnens :: Жіночий рід закінчення не отримує.
 `],
-  ['verben-praepositionen', 'B1', 'warten auf, denken an …', 'Дієслова з прийменниками', `
+  ['verben-praepositionen', 'A2', 'warten auf, denken an …', 'Дієслова з прийменниками', `
 Українською кажемо «чекати *на* когось», «мріяти *про*», «залежати *від*». Дієслово само обирає прийменник, і ми не питаємо, чому саме такий. Німецькою так само, тільки пари інші.
 Тут прийменник утрачає буквальний сенс. *Auf* у warten auf не означає «на поверхні». Тому правило «де чи куди» не діє, і відмінок треба запам’ятати разом із парою: warten auf *+ Akkusativ*.
 А навіщо da- і wo-? Німецька не любить казати «на це», «про нього» про речі. Замість auf es береться одне слово *darauf*. *Wo-* утворює питання, *da-* — відповідь: Wo*rauf*? — Da*rauf*.
@@ -1049,15 +1050,16 @@ function parse(source) {
 
 // Розділи й порядок уроків у них, від простішого до складнішого. Новий урок треба додати сюди.
 const SECTIONS = [
-  ['Відмінки', ['artikel', 'plural', 'faelle', 'akkusativ', 'dativ', 'deklination', 'dativ-verben', 'zwei-objekte', 'genitiv', 'n-deklination']],
+  ['Відмінки', ['artikel', 'plural', 'komposita', 'faelle', 'akkusativ', 'dativ', 'deklination', 'dativ-verben', 'zwei-objekte', 'genitiv', 'n-deklination']],
   ['Займенники', ['personalpronomen', 'possessiv', 'possessiv-faelle', 'demonstrativ', 'wer-wen-wem', 'welcher', 'jeder-alle', 'reflexiv', 'man-es', 'einer-keiner', 'jemand-niemand', 'derselbe']],
-  ['Прийменники', ['praep-zeit', 'praep-akkusativ', 'praep-dativ', 'wechsel', 'legen-liegen', 'wohin', 'praep-zeit-2', 'praep-genitiv', 'verben-praepositionen', 'verben-praep-2', 'adjektive-praep']],
+  ['Числа, час, країни', ['zahlen', 'uhrzeit', 'datum', 'laender']],
+  ['Прийменники', ['praep-zeit', 'praep-akkusativ', 'praep-dativ', 'wechsel', 'legen-liegen', 'wohin', 'hin-her', 'praep-zeit-2', 'praep-genitiv', 'verben-praepositionen', 'verben-praep-2', 'adjektive-praep']],
   ['Прикметники', ['komparation', 'adjektive', 'adjektive-alle', 'adjektiv-substantiv']],
-  ['Дієслова', ['sein-haben', 'praesens', 'modalverben', 'trennbar', 'imperativ', 'perfekt', 'praeteritum', 'plusquamperfekt', 'futur', 'konjunktiv', 'passiv']],
-  ['Речення', ['wortstellung', 'fragen', 'negation', 'nebensatz', 'temporal', 'relativsaetze', 'relativ-genitiv', 'indirekte-fragen', 'infinitiv-zu']],
+  ['Дієслова', ['sein-haben', 'praesens', 'modalverben', 'trennbar', 'imperativ', 'war-hatte', 'perfekt', 'konnte-musste', 'praeteritum', 'plusquamperfekt', 'futur', 'konjunktiv', 'passiv']],
+  ['Речення', ['wortstellung', 'fragen', 'negation', 'und-aber', 'nebensatz', 'deshalb-trotzdem', 'temporal', 'relativsaetze', 'relativ-genitiv', 'indirekte-fragen', 'infinitiv-zu']],
 ];
 
-const byId = new Map([...RAW, ...CASES].map((lesson) => [lesson[0], lesson]));
+const byId = new Map([...RAW, ...CASES, ...BASICS].map((lesson) => [lesson[0], lesson]));
 
 export const LESSONS = SECTIONS.flatMap(([section, ids]) => ids.map((id) => {
   const [, level, title, titleUk, source] = byId.get(id);
