@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { TOPICS, WORDS } from '../js/words.js';
 import { dayNumber, schedule, splitByDue, streak } from '../js/srs.js';
 import { TEXTS, cleanText, ownParagraphs, tokenize } from '../js/texts.js';
+import { LESSONS } from '../js/grammar.js';
 import { lookup } from '../js/glossary.js';
 import { articleHint } from '../js/hints.js';
 import { normalize, parseBackup, serialize } from '../js/store.js';
@@ -95,6 +96,23 @@ test('вставлений текст ділиться на абзаци й ре
 test('власні тексти потрапляють у копію, а пошкоджені відкидаються', () => {
   const texts = [{ id: 'text-1', title: 'A', body: 'Hallo.' }, { id: 'text-2', title: 'B' }];
   assert.deepEqual(parseBackup(serialize(normalize({ texts }))).texts, [texts[0]]);
+});
+
+test('уроки граматики мають рівні таблиці та повні вправи', () => {
+  assert.equal(new Set(LESSONS.map((l) => l.id)).size, LESSONS.length);
+  for (const { id, blocks, quiz } of LESSONS) {
+    assert.ok(quiz.length >= 7, id);
+    for (const block of blocks) {
+      const text = block.rows?.flat() ?? [block.text ?? block.uk];
+      for (const part of text) assert.equal(part.split('*').length % 2, 1, `${id}: ${part}`);
+      if (block.rows) assert.equal(new Set(block.rows.map((row) => row.length)).size, 1, `${id}: ${block.rows[0]}`);
+    }
+    for (const item of quiz) {
+      assert.equal(item.sentence.split('___').length, 2, item.sentence);
+      assert.equal(new Set(item.options).size, 3, item.sentence);
+      assert.ok(item.why, item.sentence);
+    }
+  }
 });
 
 test('копія прогресу відновлюється, а сміття відкидається', () => {
