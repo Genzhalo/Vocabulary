@@ -10,6 +10,7 @@ const NEW_PER_SESSION = 10;
 const CARDS_PER_SESSION = 20;
 const ROUND_LENGTH = 10;
 const MAX_TILES = 12;
+const WORDS_PER_PAGE = 100;
 const MAX_TEXT_LENGTH = 30000;
 
 const app = document.getElementById('app');
@@ -59,9 +60,12 @@ const daysCount = (n) => count(n, 'день', 'дні', 'днів');
 
 const allWords = () => [...WORDS, ...state.own];
 const LEVELS = [
-  { id: 'level-a', title: 'Усі теми A1–A2', level: 'A1–A2' },
-  { id: 'level-b1', title: 'Усі теми B1', level: 'B1' },
+  { id: 'level-a1', title: 'Усі слова A1', level: 'A1' },
+  { id: 'level-a2', title: 'Усі слова A2', level: 'A2' },
+  { id: 'level-b1', title: 'Усі слова B1', level: 'B1' },
 ].map((l) => ({ ...l, topics: TOPICS.filter((t) => t.level === l.level) }));
+const WORDS_BY_TOPIC = new Map(TOPICS.map((t) => [t.id, []]));
+for (const word of WORDS) WORDS_BY_TOPIC.get(word.topic).push(word);
 
 const myWords = () => [...state.own, ...WORDS.filter((w) => state.saved.includes(w.id))];
 
@@ -69,7 +73,7 @@ function topicWords(id) {
   if (id === 'all') return allWords();
   const level = LEVELS.find((l) => l.id === id);
   if (level) return level.topics.flatMap((t) => topicWords(t.id));
-  return id === 'own' ? myWords() : WORDS.filter((w) => w.topic === id);
+  return id === 'own' ? myWords() : WORDS_BY_TOPIC.get(id) ?? [];
 }
 const hasGender = (w) => w.article !== '' && w.forms !== 'nur Plural';
 const isLearned = (w) => (state.cards[w.id]?.box ?? 0) >= LEARNED_BOX;
@@ -246,7 +250,10 @@ function home() {
     h('ul', { class: 'topics' }, generalTopics().map(topicRow)),
     LEVELS.flatMap((level) => [
       h('h3', {}, `Рівень ${level.level}`),
-      h('ul', { class: 'topics' }, [level, ...level.topics].map(topicRow)),
+      h('ul', { class: 'topics' }, topicRow(level)),
+      h('details', { class: 'topic-group', open: level.topics.some((t) => t.id === topic.id) },
+        h('summary', {}, `Окремі теми (${level.topics.length})`),
+        h('ul', { class: 'topics' }, level.topics.map(topicRow))),
     ]));
 }
 
@@ -489,9 +496,9 @@ function grammarList() {
       h('h1', {}, 'Граматика'),
       h('a', { class: 'secondary', href: '#/' }, 'На головну')),
     h('p', { class: 'note' }, 'Число показує твій найкращий результат у вправах.'),
-    ['A1–A2', 'B1'].flatMap((level) => [
+    LEVELS.flatMap(({ level }) => [
       h('h2', {}, `Рівень ${level}`),
-      h('ul', { class: 'texts' }, LESSONS.filter((l) => (l.level === 'B1') === (level === 'B1')).map(lessonRow)),
+      h('ul', { class: 'texts' }, LESSONS.filter((l) => l.level === level).map(lessonRow)),
     ]));
 }
 
@@ -834,14 +841,27 @@ const fold = (text) => text.toLowerCase()
 function dictionary() {
   const list = h('ul', { class: 'word-list' });
   const summary = h('p', { class: 'note', role: 'status' });
+  const more = h('button', { class: 'secondary', type: 'button', onclick: () => addPage() }, 'Показати ще');
+  let found = [];
 
   function fill() {
     const query = fold(search.trim());
     const mine = myWords();
     const rest = WORDS.filter((w) => !mine.includes(w));
-    const found = [...mine, ...rest].filter((w) => fold(`${fullForm(w)} ${w.uk}`).includes(query));
+    const matches = [...mine, ...rest].filter((w) => fold(`${fullForm(w)} ${w.uk}`).includes(query));
+    // Спершу слова, які починаються з набраного: «ei» має показати das Ei, а не arbeiten.
+    const startsWithQuery = (w) => [w.de, fullForm(w), w.uk].some((text) => fold(text).startsWith(query));
+    found = [...matches.filter(startsWithQuery), ...matches.filter((w) => !startsWithQuery(w))];
     summary.textContent = found.length ? wordsCount(found.length) : 'Нічого не знайдено. Можеш додати це слово сам.';
-    list.replaceChildren(...found.map((w) => h('li', {}, h('details', {},
+    list.replaceChildren();
+    addPage();
+  }
+
+  /** Тисячі рядків одразу гальмували б телефон, тому додаємо їх частинами. */
+  function addPage() {
+    const shown = list.children.length;
+    more.hidden = shown + WORDS_PER_PAGE >= found.length;
+    list.append(...found.slice(shown, shown + WORDS_PER_PAGE).map((w) => h('li', {}, h('details', {},
       h('summary', {},
         w.article ? shield(w.article) : h('span', { class: 'shield none' }),
         h('span', { class: 'word-de', lang: 'de' }, w.de),
@@ -862,7 +882,8 @@ function dictionary() {
       autocapitalize: 'off', autocomplete: 'off', value: search,
       oninput: (event) => { search = event.target.value; fill(); } }),
     summary,
-    list);
+    list,
+    more);
   fill();
 }
 

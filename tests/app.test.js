@@ -22,6 +22,16 @@ test('кожне слово заповнене і не повторюється'
   }
 });
 
+test('кожен рівень має обіцяну кількість слів', () => {
+  const size = (level) => {
+    const topics = TOPICS.filter((t) => t.level === level).map((t) => t.id);
+    return WORDS.filter((w) => topics.includes(w.topic)).length;
+  };
+  assert.ok(size('A1') >= 600);
+  assert.ok(size('A2') >= 1000);
+  assert.ok(size('B1') >= 1950);
+});
+
 test('відповіді зсувають картку на правильний день', () => {
   assert.deepEqual(schedule(undefined, 'good', 100), { box: 1, due: 101 });
   assert.deepEqual(schedule(undefined, 'easy', 100), { box: 2, due: 103 });
@@ -53,7 +63,9 @@ test('підказки пояснюють артикль', () => {
   assert.match(hint('Wohnung'), /-ung/);
   assert.match(hint('Mädchen'), /-chen/);
   assert.match(hint('Montag'), /Дні тижня/);
+  assert.match(hint('Notausgang'), /der Ausgang/);
   assert.equal(hint('Tisch'), '');
+  assert.equal(hint('Preis'), '');
 });
 
 test('кожне речення в текстах має переклад, а кожне слово є у словнику', () => {

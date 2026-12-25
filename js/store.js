@@ -29,7 +29,7 @@ export function normalize(data) {
     saved: Array.isArray(source.saved) ? source.saved.filter(isText) : [], // слова зі словника застосунку, які додано до «Моїх слів»
     read: cleanMap(source.read, (v) => v === true),
     grammar: cleanMap(source.grammar, isCount), // найкращий результат вправ кожного уроку
-    topic: isText(source.topic) ? source.topic : 'level-a',
+    topic: isText(source.topic) ? source.topic : 'level-a1',
     direction: source.direction === 'uk' ? 'uk' : 'de',
   };
 }

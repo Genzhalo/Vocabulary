@@ -18,6 +18,14 @@ const PEOPLE = {
   die: new Set(['Mutter', 'Schwester', 'Tochter', 'Frau']),
 };
 
+// Лише збіг літер: Preis не складається з Reis, а Sport не має нічого спільного з Ort.
+const NOT_COMPOUND = new Set([
+  'Alarm', 'Bahnsteig', 'Beschwerde', 'Brand', 'Brauch', 'Bürgersteig', 'Decke', 'Diebstahl', 'Export', 'Fotoapparat',
+  'Gast', 'Gegenwart', 'Gleis', 'Import', 'Klage', 'Komfort', 'Kontrolle', 'Kreis', 'Langeweile', 'Mitglied', 'Palast',
+  'Preis', 'Programm', 'Protest', 'Reform', 'Rente', 'Rohr', 'Schriftsteller', 'Sport', 'Strand', 'Strauch', 'Strecke',
+  'Sturm', 'Transport', 'Uniform', 'Verbrauch', 'Verbraucher', 'Zebrastreifen', 'Zeile', 'Zeitraum',
+]);
+
 /** Коротке пояснення або порожній рядок, якщо надійного правила немає. */
 export function articleHint(word, allWords) {
   const { de, article } = word;
@@ -27,9 +35,10 @@ export function articleHint(word, allWords) {
   if (PEOPLE[article]?.has(de)) {
     return article === 'der' ? 'Чоловіки зазвичай мають артикль der.' : 'Жінки зазвичай мають артикль die.';
   }
-  const base = allWords.find(
-    (w) => w !== word && w.article === article && w.de.length > 2 && de.endsWith(w.de.toLowerCase()),
-  );
+  // Найдовша остання частина найточніша: Notausgang — це Ausgang, а не Gang.
+  const base = NOT_COMPOUND.has(de) ? undefined : allWords
+    .filter((w) => w !== word && w.article === article && w.de.length > 2 && de.endsWith(w.de.toLowerCase()))
+    .sort((a, b) => b.de.length - a.de.length)[0];
   if (base) return `У складеному слові вирішує остання частина: ${base.article} ${base.de}.`;
 
   const endings = ENDINGS.find(([a]) => a === article)?.[1] ?? [];
