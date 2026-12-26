@@ -559,6 +559,12 @@ function sentencesSession(id) {
 /** «Ich *bin* müde» → текст, у якому «bin» виділено. */
 const rich = (text) => text.split('*').map((part, i) => (i % 2 ? h('strong', {}, part) : part));
 
+/** Клітинка таблиці: «mich ~ мене» показує переклад під словом. */
+function cellContent(text) {
+  const [word, translation] = text.split(' ~ ');
+  return [...rich(word), translation && h('small', { class: 'gloss' }, translation)];
+}
+
 function lessonRow(lesson) {
   const best = state.grammar[lesson.id];
   return h('li', {}, h('a', { href: `#/grammar/${lesson.id}` },
@@ -604,8 +610,8 @@ function lessonBlock(block) {
   return h('div', { class: 'table-scroll', tabindex: '0', role: 'group', 'aria-label': 'Таблиця' }, h('table', {},
     h('thead', {}, h('tr', {}, head.map((cell) => h('th', { scope: 'col' }, rich(cell))))),
     h('tbody', {}, rows.map(([first, ...cells]) => h('tr', {},
-      h('th', { scope: 'row' }, rich(first)),
-      cells.map((cell) => h('td', {}, rich(cell))))))));
+      h('th', { scope: 'row' }, cellContent(first)),
+      cells.map((cell) => h('td', {}, cellContent(cell))))))));
 }
 
 function lessonPage(id) {

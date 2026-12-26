@@ -231,15 +231,15 @@ Ich gebe dem Kind *einen Apfel*: новина — яблуко, воно в кі
 # Правило
 Займенник змінюється за відмінком так само, як артикль.
 | хто? | кого? | кому?
-| ich | mich | mir
-| du | dich | dir
-| er | ihn | ihm
-| sie (вона) | sie | ihr
-| es | es | ihm
-| wir | uns | uns
-| ihr | euch | euch
-| sie (вони) | sie | ihnen
-| Sie (Ви) | Sie | Ihnen
+| ich ~ я | mich ~ мене | mir ~ мені
+| du ~ ти | dich ~ тебе | dir ~ тобі
+| er ~ він | ihn ~ його | ihm ~ йому
+| sie ~ вона | sie ~ її | ihr ~ їй
+| es ~ воно | es ~ його | ihm ~ йому
+| wir ~ ми | uns ~ нас | uns ~ нам
+| ihr ~ ви | euch ~ вас | euch ~ вам
+| sie ~ вони | sie ~ їх | ihnen ~ їм
+| Sie ~ Ви | Sie ~ Вас | Ihnen ~ Вам
 Порівняй кінцівки з артиклями: de*n* — ih*n*, de*m* — ih*m*, de*r* — ih*r*.
 > Ich liebe dich. | Я тебе кохаю.
 > Ich helfe dir. | Я тобі допомагаю.
@@ -276,15 +276,15 @@ Ich gebe dem Kind *einen Apfel*: новина — яблуко, воно в кі
 # Правило
 Усі присвійні займенники (*mein, dein, sein, ihr, unser, euer, Ihr*) відмінюються однаково, як *kein*.
 | | чол. | сер.
-| Nom. | mein Sohn | mein Kind
-| Akk. | mein*en* Sohn | mein Kind
-| Dat. | mein*em* Sohn | mein*em* Kind
-| Gen. | mein*es* Sohn*es* | mein*es* Kind*es*
-| | жін. | множина
-| Nom. | mein*e* Tochter | mein*e* Kinder
-| Akk. | mein*e* Tochter | mein*e* Kinder
-| Dat. | mein*er* Tochter | mein*en* Kinder*n*
-| Gen. | mein*er* Tochter | mein*er* Kinder
+| Nom. | mein Sohn ~ мій син | mein Kind ~ моя дитина
+| Akk. | mein*en* Sohn ~ мого сина | mein Kind ~ мою дитину
+| Dat. | mein*em* Sohn ~ моєму синові | mein*em* Kind ~ моїй дитині
+| Gen. | mein*es* Sohn*es* ~ мого сина | mein*es* Kind*es* ~ моєї дитини
+| | *жін.* | *множина*
+| Nom. | mein*e* Tochter ~ моя донька | mein*e* Kinder ~ мої діти
+| Akk. | mein*e* Tochter ~ мою доньку | mein*e* Kinder ~ моїх дітей
+| Dat. | mein*er* Tochter ~ моїй доньці | mein*en* Kinder*n* ~ моїм дітям
+| Gen. | mein*er* Tochter ~ моєї доньки | mein*er* Kinder ~ моїх дітей
 # Два кроки
 Спершу питаємо, *чиє* це: він — sein, вона — ihr. Потім дивимося на рід і відмінок *наступного* слова й додаємо закінчення.
 > Paul fährt mit seiner Schwester. | Пауль їде зі своєю сестрою.
@@ -318,15 +318,15 @@ Dieser — це «посилений» артикль. Коли der недост
 # Правило
 *Dieser* (цей) має ті самі закінчення, що й означений артикль.
 | | чол. | сер.
-| Nom. | dies*er* Mann | dies*es* Bild
-| Akk. | dies*en* Mann | dies*es* Bild
-| Dat. | dies*em* Mann | dies*em* Bild
-| Gen. | dies*es* Mannes | dies*es* Bildes
-| | жін. | множина
-| Nom. | dies*e* Frau | dies*e* Leute
-| Akk. | dies*e* Frau | dies*e* Leute
-| Dat. | dies*er* Frau | dies*en* Leuten
-| Gen. | dies*er* Frau | dies*er* Leute
+| Nom. | dies*er* Mann ~ цей чоловік | dies*es* Bild ~ ця картина
+| Akk. | dies*en* Mann ~ цього чоловіка | dies*es* Bild ~ цю картину
+| Dat. | dies*em* Mann ~ цьому чоловікові | dies*em* Bild ~ цій картині
+| Gen. | dies*es* Mannes ~ цього чоловіка | dies*es* Bildes ~ цієї картини
+| | *жін.* | *множина*
+| Nom. | dies*e* Frau ~ ця жінка | dies*e* Leute ~ ці люди
+| Akk. | dies*e* Frau ~ цю жінку | dies*e* Leute ~ цих людей
+| Dat. | dies*er* Frau ~ цій жінці | dies*en* Leuten ~ цим людям
+| Gen. | dies*er* Frau ~ цієї жінки | dies*er* Leute ~ цих людей
 > Ich nehme diesen Pullover. | Я беру цей светр.
 > In diesem Haus wohnt mein Chef. | У цьому будинку живе мій начальник.
 # Der замість «цей» і «він»
@@ -362,10 +362,10 @@ Welcher відмінюється, як dieser, бо стоїть на місці
 # Правило
 *Welcher* питає про вибір із відомого: котрий саме? Закінчення такі, як у dieser.
 | | хто? що? | кого? що? | кому?
-| чол. | welch*er* | welch*en* | welch*em*
-| жін. | welch*e* | welch*e* | welch*er*
-| сер. | welch*es* | welch*es* | welch*em*
-| мн. | welch*e* | welch*e* | welch*en*
+| чол. | welch*er* ~ який | welch*en* ~ який, якого | welch*em* ~ якому
+| жін. | welch*e* ~ яка | welch*e* ~ яку | welch*er* ~ якій
+| сер. | welch*es* ~ яке | welch*es* ~ яке | welch*em* ~ якому
+| мн. | welch*e* ~ які | welch*e* ~ які, яких | welch*en* ~ яким
 > Welchen Bus nimmst du? — Den um acht. | Котрим автобусом ти їдеш? — Тим, що о восьмій.
 # Was für ein …?
 Питає про *вид або якість*: що за? Відповідь зазвичай із неозначеним артиклем.
@@ -436,13 +436,13 @@ Jeder і alle описують ту саму групу, але дивлятьс
 # Правило
 *Jeder* вживаємо лише в однині, *alle* — у множині. Закінчення такі, як в означеного артикля.
 | | чол. | жін. | сер.
-| Nom. | jed*er* | jed*e* | jed*es*
-| Akk. | jed*en* | jed*e* | jed*es*
-| Dat. | jed*em* | jed*er* | jed*em*
-| | alle | viele | einige
-| Nom. | all*e* | viel*e* | einig*e*
-| Akk. | all*e* | viel*e* | einig*e*
-| Dat. | all*en* | viel*en* | einig*en*
+| Nom. | jed*er* ~ кожен | jed*e* ~ кожна | jed*es* ~ кожне
+| Akk. | jed*en* ~ кожного | jed*e* ~ кожну | jed*es* ~ кожне
+| Dat. | jed*em* ~ кожному | jed*er* ~ кожній | jed*em* ~ кожному
+| | *alle* | *viele* | *einige*
+| Nom. | all*e* ~ усі | viel*e* ~ багато | einig*e* ~ деякі
+| Akk. | all*e* ~ усіх | viel*e* ~ багатьох | einig*e* ~ деяких
+| Dat. | all*en* ~ усім | viel*en* ~ багатьом | einig*en* ~ деяким
 > Jeder Schüler bekommt ein Buch. | Кожен учень отримує книжку.
 > Ich habe mit allen Nachbarn gesprochen. | Я поговорив з усіма сусідами.
 «Щодня», «щотижня» — Akkusativ без прийменника: *jeden* Tag, *jede* Woche, *jedes* Jahr.
@@ -475,12 +475,12 @@ Jeder і alle описують ту саму групу, але дивлятьс
 # Правило
 Українське «-ся» німецькою — окреме слово, яке змінюється за особою.
 | | Akkusativ | Dativ
-| ich | mich | *mir*
-| du | dich | *dir*
-| er, sie, es | sich | sich
-| wir | uns | uns
-| ihr | euch | euch
-| sie, Sie | sich | sich
+| ich ~ я | mich ~ себе | *mir* ~ собі
+| du ~ ти | dich ~ себе | *dir* ~ собі
+| er, sie, es ~ він, вона, воно | sich ~ себе | sich ~ собі
+| wir ~ ми | uns ~ себе | uns ~ собі
+| ihr ~ ви | euch ~ себе | euch ~ собі
+| sie, Sie ~ вони, Ви | sich ~ себе | sich ~ собі
 > Ich freue mich. | Я радію.
 > Wir treffen uns um acht. | Ми зустрічаємося о восьмій.
 # Akkusativ чи Dativ
@@ -521,18 +521,18 @@ Jeder і alle описують ту саму групу, але дивлятьс
 > Hier darf man nicht rauchen. | Тут не можна курити.
 > Wie sagt man das auf Deutsch? | Як це сказати німецькою?
 | Відмінок | Форма
-| Nom. | man
-| Akk. | einen
-| Dat. | einem
+| Nom. | man ~ людина, люди
+| Akk. | einen ~ людину
+| Dat. | einem ~ людині
 > Das kann einem schon Angst machen. | Таке може й налякати.
 Займенник *man* пишемо з малої літери й однією n. *Der Mann* — це чоловік.
 # Es
 Німецьке речення не буває без підмета, тому часто його місце займає *es*.
 | Коли | Приклад
-| погода | Es regnet.
-| час | Es ist spät.
-| наявність | Es gibt hier einen Park.
-| самопочуття | Es geht mir gut.
+| погода | Es regnet. ~ Іде дощ.
+| час | Es ist spät. ~ Уже пізно.
+| наявність | Es gibt hier einen Park. ~ Тут є парк.
+| самопочуття | Es geht mir gut. ~ У мене все добре.
 > Es gibt keinen Kaffee mehr. | Кави більше немає.
 > Es ist wichtig, viel zu schlafen. | Важливо багато спати.
 # Розбір речення
@@ -561,16 +561,16 @@ Jeder і alle описують ту саму групу, але дивлятьс
 # Правило
 Коли іменник уже зрозумілий, його пропускаємо. Тоді *ein, kein, mein* беруть закінчення артикля, бо рід більше нічим показати.
 | | чол. | жін. | сер.
-| Nom. | ein*er* | ein*e* | ein*s*
-| Akk. | ein*en* | ein*e* | ein*s*
-| Dat. | ein*em* | ein*er* | ein*em*
+| Nom. | ein*er* ~ один | ein*e* ~ одна | ein*s* ~ одне
+| Akk. | ein*en* ~ один, одного | ein*e* ~ одну | ein*s* ~ одне
+| Dat. | ein*em* ~ одному | ein*er* ~ одній | ein*em* ~ одному
 > Hast du einen Stift? — Ja, hier ist einer. | Маєш ручку? — Так, ось одна.
 > Ist das dein Auto? — Nein, meins ist rot. | Це твоя машина? — Ні, моя червона.
 | з іменником | без іменника
-| mein Tisch | mein*er*
-| mein Buch | mein*s*
-| keine Lampe | kein*e*
-| meine Bücher | mein*e*
+| mein Tisch ~ мій стіл | mein*er* ~ мій
+| mein Buch ~ моя книжка | mein*s* ~ моя
+| keine Lampe ~ жодної лампи | kein*e* ~ жодної
+| meine Bücher ~ мої книжки | mein*e* ~ мої
 # Множина
 Для *ein* у множині кажемо *welche*, а заперечення — *keine*.
 > Brauchst du Eier? — Nein, ich habe noch welche. | Потрібні яйця? — Ні, у мене ще є.
@@ -602,18 +602,18 @@ Jeder і alle описують ту саму групу, але дивлятьс
 Закінчення -es у Neues — та сама кінцівка, що в das: середній рід, бо йдеться про «щось».
 # Правило
 | хтось / щось | ніхто / ніщо
-| jemand | niemand
-| etwas | nichts
-| irgendwo | nirgendwo
-| immer, einmal | nie
+| jemand ~ хтось | niemand ~ ніхто
+| etwas ~ щось | nichts ~ нічого
+| irgendwo ~ десь | nirgendwo ~ ніде
+| immer, einmal ~ завжди, колись | nie ~ ніколи
 Німецькою в реченні лише *одне* заперечення: «Ніхто *не* прийшов» — *Niemand* ist gekommen.
 > Ich habe nichts gesagt. | Я нічого не сказав.
 # Відмінювання
 Закінчення для jemand і niemand необов’язкові, але на письмі бажані.
 | Відмінок | jemand | niemand
-| Nom. | jemand | niemand
-| Akk. | jemand*en* | niemand*en*
-| Dat. | jemand*em* | niemand*em*
+| Nom. | jemand ~ хтось | niemand ~ ніхто
+| Akk. | jemand*en* ~ когось | niemand*en* ~ нікого
+| Dat. | jemand*em* ~ комусь | niemand*em* ~ нікому
 > Ich kenne hier niemanden. | Я тут нікого не знаю.
 # Etwas Gutes
 Після *etwas, nichts, viel, wenig* прикметник стає іменником: велика літера і закінчення *-es*. Після *alles* — закінчення -e: alles Gute.
@@ -646,9 +646,9 @@ Derselbe склеєне з двох слів: *der* + *selbe*. Перша час
 # Правило
 *Derselbe* пишемо разом, але відмінюються обидві частини: перша як артикль, друга як прикметник після нього.
 | | чол. | жін. | сер.
-| Nom. | *der*selbe | *die*selbe | *das*selbe
-| Akk. | *den*selb*en* | *die*selbe | *das*selbe
-| Dat. | *dem*selb*en* | *der*selb*en* | *dem*selb*en*
+| Nom. | *der*selbe ~ той самий | *die*selbe ~ та сама | *das*selbe ~ те саме
+| Akk. | *den*selb*en* ~ того самого | *die*selbe ~ ту саму | *das*selbe ~ те саме
+| Dat. | *dem*selb*en* ~ тому самому | *der*selb*en* ~ тій самій | *dem*selb*en* ~ тому самому
 У множині: *die*selb*en*, а в Dativ *den*selb*en*.
 > Wir wohnen in derselben Straße. | Ми живемо на тій самій вулиці.
 > Er trägt jeden Tag denselben Pullover. | Він щодня носить той самий светр.
@@ -685,10 +685,10 @@ Derselbe склеєне з двох слів: *der* + *selbe*. Перша час
 # Правило
 *Dessen* і *deren* означають «чий, чия, чиє» в підрядному реченні.
 | Про кого йдеться | Займенник
-| чоловічий рід | dessen
-| середній рід | dessen
-| жіночий рід | deren
-| множина | deren
+| чоловічий рід | dessen ~ якого, чий
+| середній рід | dessen ~ якого, чий
+| жіночий рід | deren ~ якої, чия
+| множина | deren ~ яких, чиї
 Форма залежить від слова *перед комою*, а не від того, що стоїть після неї.
 > Der Mann, dessen Tochter hier lernt, ist Arzt. | Чоловік, чия донька тут навчається, — лікар.
 > Die Frau, deren Auto kaputt ist, wartet draußen. | Жінка, чия машина зламалася, чекає надворі.
