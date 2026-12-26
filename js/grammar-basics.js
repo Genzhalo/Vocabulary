@@ -5,14 +5,31 @@ export const BASICS = [
 Числа до двадцяти треба просто вивчити, а далі працює система. Вона має одну несподіванку: одиниці називають *перед* десятками.
 Українською кажемо «двадцять один», а німецькою ніби «один-і-двадцять»: *einundzwanzig*. Тому, коли чуєш число, не поспішай записувати першу цифру: спершу прозвучить друга.
 Усе число до мільйона пишемо одним словом, навіть якщо воно дуже довге.
+# Числа від 1 до 20
+| № | Словами | № | Словами
+| 1 | eins | 11 | elf
+| 2 | zwei | 12 | zwölf
+| 3 | drei | 13 | drei*zehn*
+| 4 | vier | 14 | vier*zehn*
+| 5 | fünf | 15 | fünf*zehn*
+| 6 | sechs | 16 | *sech*zehn
+| 7 | sieben | 17 | *sieb*zehn
+| 8 | acht | 18 | acht*zehn*
+| 9 | neun | 19 | neun*zehn*
+| 10 | zehn | 20 | zwanzig
+Від 13 до 19 до одиниць додаємо *-zehn*, це наше «-надцять». Увага на два винятки: sech*s* втрачає -s (*sechzehn*), а sieb*en* втрачає -en (*siebzehn*).
+Elf і zwölf особливі, їх просто запам’ятай. Нуль — *null*.
+# Десятки
+| № | Словами | № | Словами
+| 20 | zwan*zig* | 60 | *sech*zig
+| 30 | drei*ßig* | 70 | *sieb*zig
+| 40 | vier*zig* | 80 | acht*zig*
+| 50 | fünf*zig* | 90 | neun*zig*
 # Правило
 | Число | Словами
-| 13 | drei*zehn*
-| 16 | *sech*zehn
-| 17 | *sieb*zehn
 | 21 | *ein*und*zwanzig*
-| 30 | drei*ßig*
 | 45 | fünfund*vierzig*
+| 99 | neunund*neunzig*
 | 100 | (ein)hundert
 | 350 | dreihundertfünfzig
 | 2000 | zweitausend

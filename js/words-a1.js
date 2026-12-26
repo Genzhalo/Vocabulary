@@ -314,7 +314,14 @@ die|Luft|Lüfte|повітря|Die Luft ist hier sauber.|Повітря тут �
 -|elf||одинадцять|Wir essen um elf.|Ми їмо об одинадцятій.
 -|zwölf||дванадцять|Es ist schon zwölf Uhr.|Уже дванадцята година.
 -|dreizehn||тринадцять|Mein Sohn ist dreizehn.|Моєму синові тринадцять.
+-|vierzehn||чотирнадцять|Der Urlaub dauert vierzehn Tage.|Відпустка триває чотирнадцять днів.
+-|fünfzehn||п’ятнадцять|Ich warte schon fünfzehn Minuten.|Я чекаю вже п’ятнадцять хвилин.
+-|sechzehn||шістнадцять|Meine Tochter wird sechzehn.|Моїй доньці виповнюється шістнадцять.
+-|siebzehn||сімнадцять|In der Gruppe sind siebzehn Personen.|У групі сімнадцять осіб.
+-|achtzehn||вісімнадцять|Mit achtzehn ist man erwachsen.|У вісімнадцять людина вже доросла.
+-|neunzehn||дев’ятнадцять|Der Film beginnt um neunzehn Uhr.|Фільм починається о дев’ятнадцятій.
 -|zwanzig||двадцять|Sie ist zwanzig Jahre alt.|Їй двадцять років.
+-|einundzwanzig||двадцять один|Heute ist es einundzwanzig Grad warm.|Сьогодні двадцять один градус тепла.
 -|dreißig||тридцять|Der Bus kommt in dreißig Minuten.|Автобус буде за тридцять хвилин.
 -|vierzig||сорок|Mein Vater wird heute vierzig.|Моєму батькові сьогодні сорок.
 -|fünfzig||п’ятдесят|Hier wohnen fünfzig Leute.|Тут живе п’ятдесят людей.
@@ -346,7 +353,7 @@ die|Nummer|Nummern|номер|Wie ist deine Nummer?|Який у тебе ном�
 -|dunkel|dunkler, am dunkelsten|темний|Im Zimmer ist es dunkel.|У кімнаті темно.
 -|hell|heller, am hellsten|світлий|Die Küche ist schön hell.|Кухня гарна й світла.
 `],
-  ['a1-pronouns', 'Займенники й малі слова', `
+  ['a1-pronouns', 'Займенники', `
 -|ich||я|Ich komme aus Kyjiw.|Я з Києва.
 -|du||ти|Bist du müde?|Ти втомився?
 -|er||він|Er heißt Paul.|Його звати Пауль.
@@ -355,11 +362,35 @@ die|Nummer|Nummern|номер|Wie ist deine Nummer?|Який у тебе ном�
 -|wir||ми|Wir wohnen in Wien.|Ми живемо у Відні.
 -|ihr||ви (до кількох друзів); їй|Kommt ihr mit?|Ви йдете з нами?
 -|Sie||Ви (ввічливо)|Woher kommen Sie, Frau Weber?|Звідки ви, пані Вебер?
+-|mich||мене (кого?)|Hörst du mich?|Ти мене чуєш?
+-|dich||тебе (кого?)|Ich sehe dich nicht.|Я тебе не бачу.
+-|ihn||його (кого?)|Das ist Paul. Kennst du ihn?|Це Пауль. Ти його знаєш?
+-|uns||нас; нам|Besucht ihr uns am Sonntag?|Ви відвідаєте нас у неділю?
+-|euch||вас; вам (до друзів)|Ich rufe euch morgen an.|Я подзвоню вам завтра.
+-|mir||мені (кому?)|Kannst du mir helfen?|Ти можеш мені допомогти?
+-|dir||тобі (кому?)|Ich schreibe dir heute Abend.|Я напишу тобі сьогодні ввечері.
+-|ihm||йому (кому?)|Ich gebe ihm das Buch.|Я даю йому книжку.
+-|ihnen||їм (кому?)|Die Kinder sind müde. Ich lese ihnen etwas vor.|Діти втомлені. Я їм щось читаю.
+-|Ihnen||Вам (ввічливо)|Wie geht es Ihnen?|Як у Вас справи?
 -|mein||мій|Das ist mein Koffer.|Це моя валіза.
 -|dein||твій|Ist das dein Handy?|Це твій телефон?
+-|sein, seine||його (чий?)|Paul sucht seine Brille.|Пауль шукає свої окуляри.
+-|ihr, ihre||її; їхній (чий?)|Anna besucht ihre Mutter.|Анна відвідує свою маму.
 -|unser||наш|Unser Haus ist klein.|Наш будинок маленький.
+-|euer|eure|ваш (до друзів)|Ist das euer Hund?|Це ваш собака?
+-|Ihr, Ihre||Ваш (ввічливо)|Ist das Ihr Koffer?|Це Ваша валіза?
+-|dieser||цей|Dieser Kuchen ist von meiner Oma.|Цей пиріг від моєї бабусі.
 -|man||(безособове) люди, хтось|Hier spricht man Deutsch.|Тут розмовляють німецькою.
 -|wer||хто|Wer ist das?|Хто це?
+-|wen||кого|Wen rufst du an?|Кому ти телефонуєш?
+-|wem||кому|Wem gehört das Auto?|Кому належить ця машина?
+-|alle||усі|Alle sind schon da.|Усі вже тут.
+-|alles||усе|Ist alles in Ordnung?|Усе гаразд?
+-|jeder||кожен|Jeder Tag ist anders.|Кожен день інакший.
+-|etwas||щось; трохи|Möchtest du etwas essen?|Хочеш щось з’їсти?
+-|nichts||нічого|Ich sehe nichts.|Я нічого не бачу.
+`],
+  ['a1-questions', 'Питання й малі слова', `
 -|was||що|Was ist das?|Що це?
 -|wo||де|Wo ist mein Schlüssel?|Де мій ключ?
 -|woher||звідки|Woher kommt der Zug?|Звідки їде поїзд?
@@ -383,11 +414,6 @@ die|Nummer|Nummern|номер|Wie ist deine Nummer?|Який у тебе ном�
 -|viel||багато|Er arbeitet viel.|Він багато працює.
 -|wenig||мало|Sie isst sehr wenig.|Вона їсть дуже мало.
 -|mehr||більше|Ich möchte mehr lernen.|Я хочу більше вчитися.
--|alles||усе|Ist alles in Ordnung?|Усе гаразд?
--|etwas||щось; трохи|Möchtest du etwas essen?|Хочеш щось з’їсти?
--|nichts||нічого|Ich sehe nichts.|Я нічого не бачу.
--|alle||усі|Alle sind schon da.|Усі вже тут.
--|jeder||кожен|Jeder Tag ist anders.|Кожен день інакший.
 -|andere||інший|Ich nehme die andere Jacke.|Я візьму іншу куртку.
 -|mit||з (кимось, чимось)|Ich fahre mit dem Zug.|Я їду поїздом.
 -|ohne||без|Tee ohne Zucker, bitte.|Чай без цукру, будь ласка.
@@ -949,7 +975,6 @@ der|Schluss|Schlüsse|кінець, висновок|Zum Schluss sangen alle zus
   ['a1-small', 'Малі слова: ще', `
 -|daneben||поруч|Das Hotel ist am Bahnhof, daneben ist ein Café.|Готель біля вокзалу, поруч є кафе.
 -|gerade||саме зараз|Ich koche gerade.|Я саме готую.
--|euer|eure|ваш (до друзів)|Ist das euer Hund?|Це ваш собака?
 -|lange||довго|Wie lange dauert der Film?|Скільки триває фільм?
 -|eilig||терміновий, поспішний|Ich habe es heute eilig.|Я сьогодні поспішаю.
 -|Lieblings-||улюблений|Blau ist meine Lieblingsfarbe.|Синій — мій улюблений колір.
@@ -964,7 +989,6 @@ das|Frühjahr|–|весна|Im Frühjahr ist es oft windig.|Навесні ча
 -|böse|böser, am bösesten|злий|Mama ist böse auf mich.|Мама на мене сердита.
 -|circa||близько, приблизно|Die Fahrt dauert circa drei Stunden.|Поїздка триває близько трьох годин.
 -|da||оскільки|Da es spät war, fuhren wir heim.|Оскільки було пізно, ми поїхали додому.
--|dieser||цей|Dieser Kuchen ist von meiner Oma.|Цей пиріг від моєї бабусі.
 -|draußen||надворі|Die Kinder spielen gern draußen.|Діти люблять гратися надворі.
 -|durch||через, крізь|Wir gehen durch den Park.|Ми йдемо через парк.
 -|einmal||один раз; колись|Einmal pro Woche gehe ich schwimmen.|Раз на тиждень я ходжу плавати.
