@@ -314,7 +314,14 @@ die|Luft|Lüfte|повітря|Die Luft ist hier sauber.|Повітря тут �
 -|elf||одинадцять|Wir essen um elf.|Ми їмо об одинадцятій.
 -|zwölf||дванадцять|Es ist schon zwölf Uhr.|Уже дванадцята година.
 -|dreizehn||тринадцять|Mein Sohn ist dreizehn.|Моєму синові тринадцять.
+-|vierzehn||чотирнадцять|Der Urlaub dauert vierzehn Tage.|Відпустка триває чотирнадцять днів.
+-|fünfzehn||п’ятнадцять|Ich warte schon fünfzehn Minuten.|Я чекаю вже п’ятнадцять хвилин.
+-|sechzehn||шістнадцять|Meine Tochter wird sechzehn.|Моїй доньці виповнюється шістнадцять.
+-|siebzehn||сімнадцять|In der Gruppe sind siebzehn Personen.|У групі сімнадцять осіб.
+-|achtzehn||вісімнадцять|Mit achtzehn ist man erwachsen.|У вісімнадцять людина вже доросла.
+-|neunzehn||дев’ятнадцять|Der Film beginnt um neunzehn Uhr.|Фільм починається о дев’ятнадцятій.
 -|zwanzig||двадцять|Sie ist zwanzig Jahre alt.|Їй двадцять років.
+-|einundzwanzig||двадцять один|Heute ist es einundzwanzig Grad warm.|Сьогодні двадцять один градус тепла.
 -|dreißig||тридцять|Der Bus kommt in dreißig Minuten.|Автобус буде за тридцять хвилин.
 -|vierzig||сорок|Mein Vater wird heute vierzig.|Моєму батькові сьогодні сорок.
 -|fünfzig||п’ятдесят|Hier wohnen fünfzig Leute.|Тут живе п’ятдесят людей.
