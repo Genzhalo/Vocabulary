@@ -76,6 +76,7 @@ function topicWords(id) {
   return id === 'own' ? myWords() : WORDS_BY_TOPIC.get(id) ?? [];
 }
 const hasGender = (w) => w.article !== '' && w.forms !== 'nur Plural';
+const nounsOf = (id) => topicWords(id).filter(hasGender);
 const isLearned = (w) => (state.cards[w.id]?.box ?? 0) >= LEARNED_BOX;
 const fullForm = (w) => (w.article ? `${w.article} ${w.de}` : w.de);
 
@@ -275,6 +276,7 @@ function topicPage(id) {
   if (!topic) return home();
   const words = topicWords(id);
   const seen = words.filter((w) => state.cards[w.id]).length;
+  const hasNouns = nounsOf(id).length > 0;
   const parent = LEVELS.find((l) => l.level === topic.level && l !== topic);
 
   const mode = (page, title, ...text) => h('a', { class: 'mode', href: `#/${page}/${id}` },
@@ -294,10 +296,12 @@ function topicPage(id) {
       h('span', { class: 'plate-word medium' }, 'Повторити'),
       h('span', { class: 'plate-sub' }, `Усі слова: ${words.length}`)),
     h('div', { class: 'modes' },
-      mode('articles', 'Артиклі', 'der, die чи das'),
+      hasNouns ? mode('articles', 'Артиклі', 'der, die чи das') : null,
       mode('sentences', 'Речення', 'Склади зі слів'),
       seen > 0 && seen < words.length
         ? mode('review-seen', 'Лише знайомі', `${wordsCount(seen)}, які вже були на картках`) : null),
+    hasNouns || !words.length ? null
+      : h('p', { class: 'note' }, 'Вправи з артиклями тут немає: артикль der, die, das мають лише іменники, а в цій темі їх нема.'),
     id === currentTopic().id
       ? h('p', { class: 'note' }, 'Цю тему вибрано для щоденних карток на головній.')
       : h('button', { class: 'secondary', type: 'button', onclick: select }, 'Вибрати для щоденних карток'),
@@ -409,8 +413,11 @@ function flashcards(words, exit, onDone) {
 
 function articlesSession(id) {
   const back = sessionBack(id);
-  const nouns = topicWords(findTopic(id)?.id ?? currentTopic().id).filter(hasGender);
-  if (!nouns.length) return emptySession('У цій темі немає іменників, тож артиклі тренувати ні на чому.', back);
+  const topic = findTopic(id) ?? currentTopic();
+  // У дієсловах, займенниках чи фразах артиклів немає: беремо іменники того самого рівня.
+  const level = LEVELS.find((l) => l.level === topic.level) ?? LEVELS[0];
+  const own = nounsOf(topic.id);
+  const nouns = own.length ? own : nounsOf(level.id);
 
   // Частіше даємо слова, у яких було більше помилок.
   const weight = (w) => {
