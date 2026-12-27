@@ -306,7 +306,7 @@ progress::-moz-progress-bar { background: var(--das); }
 .finish > p { font-size: 1.125rem; }
 
 /* Граматика */
-.modes .mode:nth-child(3) { grid-column: 1 / -1; }
+.modes .mode:nth-child(3), .modes .mode:only-child { grid-column: 1 / -1; }
 .lesson { display: flex; flex-direction: column; gap: 0.875rem; margin-bottom: 0.5rem; }
 .lesson h1 { font: 700 2.25rem/1.1 var(--sign-font); }
 .lesson h1 small { display: block; margin-top: 0.25rem; color: var(--muted); font: 400 1.125rem/1.3 'Sofia Sans', sans-serif; }
